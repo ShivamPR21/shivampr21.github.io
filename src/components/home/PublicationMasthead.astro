@@ -1,0 +1,60 @@
+<section class="im-masthead shell" aria-labelledby="publication-title">
+  <div class="im-title">
+    <p class="im-byline">A technical publication by Shivam Pandey</p>
+    <h2 id="publication-title">Show the mechanism.<br/><em>Keep the uncertainty.</em></h2>
+    <p class="im-intro">Essays, experiments and code on how machines learn, adapt and act.</p>
+    <a href="/ashby/" class="enter-room">Explore the reading room <span aria-hidden="true">↗</span></a>
+  </div>
+  <figure class="attractor" aria-labelledby="lorenz-label">
+    <div class="lorenz-stage" aria-hidden="true">
+      <svg viewBox="0 0 660 390" preserveAspectRatio="none" fill="none" stroke-width="1">
+        <path stroke="currentColor" stroke-dasharray="2 7" opacity=".45" d="M0 195H660M330 4V386"/>
+        <path stroke="currentColor" d="M10 14h10m-5-5v10M640 14h10m-5-5v10M10 376h10m-5-5v10M640 376h10m-5-5v10M325 195h10m-5-5v10"/>
+      </svg>
+      <canvas id="lorenz-base"></canvas>
+      <canvas id="lorenz-light"></canvas>
+    </div>
+    <figcaption id="lorenz-label"><span>Fig. 01</span> Lorenz attractor
+      <button type="button" aria-label="Pause attractor" aria-pressed="false" hidden>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h2.75v10H2zm5.25 0H10v10H7.25z"/><path d="M2 1l9 5-9 5Z"/></svg>
+      </button>
+    </figcaption>
+  </figure>
+</section>
+<script>import '../../scripts/home/attractor';</script>
+<style>
+  .im-masthead {border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:3vw;padding-block:clamp(1.85rem,2.7vw,3rem)}
+  .im-title {padding-block:1.15rem}
+  .im-byline {font:650 clamp(.62rem,.85vw,.75rem)/1.4 var(--font-sans);letter-spacing:.125em;text-transform:uppercase;color:var(--sun)}
+  h2 {font-size:clamp(2.15rem,4.3vw,4.1rem);font-weight:600;letter-spacing:-.062em;line-height:1.02;margin:1.55rem 0 1.45rem -.055em}
+  h2 em {display:inline-block;font-family:var(--font-editorial);font-weight:440;font-size:1.015em;letter-spacing:-.058em;color:var(--coral);transform:translateY(.07em)}
+  .im-intro {color:var(--muted);font-size:clamp(1rem,1.5vw,1.32rem);max-width:38ch;line-height:1.55;text-wrap:pretty}
+  .enter-room {display:inline-flex;align-items:center;gap:.75rem;margin-top:1.15rem;text-decoration:none;color:var(--text);font-size:.9rem;font-weight:650}
+  .enter-room span {color:var(--sun);font-size:1.2rem;transition:transform .25s}
+  .enter-room:hover {color:var(--sun)}
+  .enter-room:hover span {transform:translate(3px,-3px)}
+  .attractor {position:relative;min-width:0}
+  .lorenz-stage {position:relative;aspect-ratio:660/390;isolation:isolate;color:#916348;cursor:crosshair;touch-action:pan-y}
+  .lorenz-stage::before {content:'';position:absolute;inset:-4%;z-index:-1;background:radial-gradient(circle,#f693643c .72px,transparent 1px) center / 15px 15px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 76%)}
+  .lorenz-stage>* {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  figcaption {display:flex;justify-content:center;align-items:center;gap:.8rem;font:500 .65rem/1.2 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--muted)}
+  figcaption span {color:var(--coral)}
+  figcaption button {display:grid;place-items:center;background:none;border:1px solid var(--line);width:2rem;height:2rem;cursor:pointer;color:inherit;border-radius:50%}
+  figcaption button:hover {color:var(--sun);border-color:currentColor}
+  figcaption button[hidden],button[aria-pressed=false] path+path,button[aria-pressed=true] path:first-child {display:none}
+  @media(scripting:none) {
+    .attractor {display:none}
+    .im-masthead {grid-template-columns:1fr;text-align:center}
+    .im-intro {margin:auto}
+  }
+  @media(max-width:780px) {
+    .im-masthead {grid-template-columns:1fr;gap:.7rem;padding:2.2rem 0 1rem}
+    .im-title {padding:0;text-align:center}
+    h2 {font-size:min(8.3vw,3.4rem);margin:1.1rem 0 1rem}
+    .im-byline {font-size:clamp(.54rem,2.5vw,.67rem)}
+    .im-intro {margin:auto;font-size:clamp(.94rem,3.35vw,1.1rem)}
+    .enter-room {margin:.55rem auto 0;font-size:.82rem}
+    .attractor {width:min(100%,27rem);margin:auto}
+    figcaption {font-size:.58rem}
+  }
+</style>

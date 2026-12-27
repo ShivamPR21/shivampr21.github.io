@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import MermaidDiagrams from './MermaidDiagrams.astro';
 import ArticleContents from './ArticleContents.astro';
+import ArticleNotes from './ArticleNotes.astro';
 import { PERSONAL_ORIGIN } from '../lib/publication';
 
 interface Props { post: CollectionEntry<'writing'>; canonical: string; }
@@ -34,5 +35,6 @@ const articleJsonLd = {
     <ArticleContents headings={headings} />
     <div class="prose"><Content /></div>
   </div>
+  <ArticleNotes title={post.data.title} />
 </article>
 <MermaidDiagrams />

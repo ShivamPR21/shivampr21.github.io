@@ -1,0 +1,83 @@
+---
+import { highlights, type Update } from '../../lib/home-feed';
+import type { SiteTarget } from '../../lib/publication';
+interface Props { site: SiteTarget; items: Update[] }
+const links = highlights(Astro.props.site, Astro.props.items);
+---
+<section id="hot-hits" class="shell" aria-labelledby="hits-title">
+  <h2 id="hits-title" title="Editor’s picks">
+    <svg viewBox="0 0 24 26" width="20" height="22" aria-hidden="true" fill="currentColor">
+      <path d="M13 .8c1 5-3.5 6.8-2.5 12-2.2-.9-3.3-2.9-3.2-5.3C-2 17.4 6.3 25 12 25c8 0 13-9 5.8-15.9.2 3-1 4.3-1.7 4.6C18 7 16.4 3.4 13 .8Z"/>
+      <path d="M12.8 15c-.1 3-3.6 3.7-3.6 6.3a3.1 3.1 0 1 0 6.2-.2c0-2.2-1.7-3.3-2.6-6.1Z" fill="var(--ink)"/>
+    </svg>
+    Hot Hits
+  </h2>
+  <div id="hits-track" aria-label="Editor’s picks" role="group">
+    <div class="hit-list">
+      {links.map(({title,href}) => <a href={href}>{title}<span aria-hidden="true">↗</span></a>)}
+    </div>
+  </div>
+  <div class="hit-controls" hidden>
+    <button type="button" id="hits-previous" aria-label="Previous hit" aria-controls="hits-track"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button>
+    <button type="button" id="hits-pause" aria-label="Pause Hot Hits" aria-pressed="false" aria-controls="hits-track">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path class="pause" d="M5 4h3v12H5zm7 0h3v12h-3z"/><path class="play" d="m6 3 10 7-10 7z"/></svg>
+    </button>
+    <button type="button" id="hits-next" aria-label="Next hit" aria-controls="hits-track"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button>
+  </div>
+</section>
+<script>import '../../scripts/home/hot-hits';</script>
+<style is:global>
+  body:has(#hot-hits) {--shell:min(100% - clamp(2.5rem,9vw,10rem),86rem)}
+  body:has(#hot-hits) .site-header {min-height:4.8rem;border-bottom:1px solid var(--line)}
+  body:has(#hot-hits) .identity-copy {font-size:.91rem}
+  body:has(#hot-hits) .identity-copy small {margin-top:3px}
+  body:has(#hot-hits) .site-header nav a {font-size:.825rem;font-weight:600}
+  #hot-hits {display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--line);min-height:3.85rem}
+  #hits-title {display:flex;align-items:center;gap:.48rem;white-space:nowrap;letter-spacing:.085em;
+    font-size:.74rem;font-weight:820;text-transform:uppercase;color:var(--coral)}
+  #hits-title svg {margin-top:-3px}
+  #hits-track {min-width:0;flex:1;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;
+    overscroll-behavior-x:contain;mask-image:linear-gradient(to right,transparent,#000 2.1rem,#000 calc(100% - 2.1rem),transparent)}
+  #hits-track::-webkit-scrollbar {display:none}
+  .hit-list {display:flex;flex:none;width:max-content;align-items:center;padding-inline:0}
+  .hit-list a {position:relative;display:flex;align-items:center;padding:.9rem 1.55rem;text-decoration:none;
+    font-size:.875rem;font-weight:610;line-height:1.4;white-space:nowrap;gap:.5rem;color:var(--text)}
+  .hit-list a::after {content:"";position:absolute;right:-2px;width:5px;height:5px;transform:rotate(45deg);background:var(--sun)}
+  .hit-list a span {font-size:.8rem;color:var(--muted)}
+  .hit-list a:hover,.hit-list a:hover span,.hit-list a:focus-visible {color:var(--sun)}
+  .hit-list a:focus-visible {outline-offset:-4px}
+  .hit-controls:not([hidden]) {display:flex;align-items:center}
+  .hit-controls button {display:grid;place-items:center;cursor:pointer;width:2.15rem;height:2.25rem;border:none;
+    background:transparent;color:var(--muted);border-radius:50%;padding:0;touch-action:manipulation}
+  .hit-controls button:hover,.hit-controls #hits-pause {color:var(--text)}
+  .hit-controls button:hover {background:var(--surface)}
+  .hit-controls svg {width:1.15rem;height:1.15rem}
+  .hit-controls button:not(#hits-pause) svg {fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  #hits-pause[aria-pressed=false] .play,#hits-pause[aria-pressed=true] .pause {display:none}
+  @media(max-width:980px) {
+    body:has(#hot-hits) .site-header nav {position:static;inset:auto;background:none;border:none;backdrop-filter:none;padding:0;gap:clamp(1rem,3vw,1.8rem)}
+  }
+  @media(max-width:720px) {
+    body:has(#hot-hits) {--shell:calc(100% - 2.25rem)}
+    body:has(#hot-hits) .site-header {min-height:4rem;gap:.6rem}
+    body:has(#hot-hits) .site-header nav {position:fixed;inset:auto .6rem max(.6rem,env(safe-area-inset-bottom));
+      background:color-mix(in srgb,var(--ink) 95%,transparent);border:1px solid var(--line);padding:.5rem .65rem;
+      backdrop-filter:blur(15px);justify-content:space-around;gap:.35rem}
+    body:has(#hot-hits) .site-header nav a {font-size:clamp(.6rem,2.87vw,.8rem);padding:.4rem 0;white-space:nowrap}
+    body:has(#hot-hits) .im-link {display:inline-flex;font-size:.63rem;letter-spacing:0;gap:.25rem}
+    #hot-hits {min-height:3.4rem;gap:.35rem}
+    #hits-title {font-size:.65rem;gap:.23rem;letter-spacing:.05em}
+    #hits-title svg {width:16px}
+    #hits-track {mask-image:linear-gradient(to right,transparent,#000 1rem,#000 calc(100% - 1rem),transparent)}
+    .hit-list a {font-size:.82rem;padding-inline:1rem}
+    .hit-controls button {width:1.8rem;height:2.6rem}
+  }
+  @media(max-width:600px) {
+    #hot-hits {display:grid;grid-template-columns:1fr auto;gap:0;padding-block:.24rem .35rem}
+    #hits-title {font-size:.67rem;gap:.33rem}
+    #hits-track {grid-column:1/-1;grid-row:2;max-width:100%}
+    .hit-controls {grid-area:1 / 2;margin-right:-.48rem}
+    .hit-controls button {height:2.2rem;width:2.5rem}
+    .hit-list a {padding-block:.42rem;font-size:.88rem}
+  }
+</style>

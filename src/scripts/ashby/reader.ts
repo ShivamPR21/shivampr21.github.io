@@ -269,7 +269,10 @@ function controls(spot: Spot, chapterIndex:number) {
     else { toast(isBook ? 'No such page in this edition. Blank pages are skipped.' : 'Choose a chapter from 1 to ' + max); pageInput.select(); }
   };
   applyZoom();
-  notes.bind(id,mode === 'guide' ? chapters[chapterIndex].page : page,mode,isBook ? leaf.label : String(chapters[chapterIndex].page));
+  // Shared annotations from restricted pages open alongside the public guide.
+  const exact = notes.hasEntry(id,page)?.mode === 'guide';
+  const notePage = isBook || exact ? page : chapters[chapterIndex].page;
+  notes.bind(id,notePage,mode,isBook ? leaf.label : String(notePage));
 }
 
 async function display() {
@@ -305,6 +308,10 @@ async function display() {
     el('library-link').setAttribute('aria-current','page');
     document.title = startTitle;
     updateShelf();
+    if (name === 'notebook') {
+      history.replaceState(null,'','#library');
+      openPanel('saved');
+    }
     window.scrollTo(0,0);
     return;
   }

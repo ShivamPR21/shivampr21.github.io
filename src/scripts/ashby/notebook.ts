@@ -1,8 +1,6 @@
 import { books, bookIDs, leaves, type Book } from '../../lib/ashby';
+import { getPostNotes, readBooks, saveBooks, type BookNote } from '../../lib/reading-notes';
 
-type Mode = 'book' | 'guide' | 'text';
-interface Entry { page: number; mode: Mode; pinned: boolean; text: string }
-type Notes = Record<string, Entry>;
 const el = (id: string) => document.getElementById(id)!;
 const key = (id: Book, page: number) => id + '/' + page;
 export function load<T>(id: string, fallback: T): T {
@@ -41,26 +39,36 @@ export function row(hash: string, label: string, name: string, detail = '', end 
   return link;
 }
 export function notebook(open: (id: 'writing') => void) {
-  const notes = load<Notes>('notes', {});
+  let notes = readBooks();
   const field = el('thought') as HTMLTextAreaElement;
   const panel = el('panel') as HTMLDialogElement;
   const hasEntry = (id: Book, page: number) => notes[key(id, page)];
+  let sync = () => {};
   function list() {
+    notes = readBooks();
     const list = el('saved-list');
     list.replaceChildren();
     let markdown = '# Immortal Machine reading notebook\n';
+    const history: { updated:number; star:string; title:string; href:string; text:string }[] = [];
+    for (const post of getPostNotes()) {
+      history.push({updated:post.updated, star:'✎', title:post.title + ' · ' + post.heading,
+        href:post.path + '#' + encodeURIComponent(post.anchor), text:post.text});
+    }
     for (const id of bookIDs) {
       for (const leaf of leaves[id]) {
         const note = hasEntry(id, leaf.page);
         if (!note) continue;
         const href = '#' + key(id, note.page) + '/' + note.mode;
         const title = books[id].title + ' · p. ' + leaf.label;
-        list.append(row(href, note.pinned ? '★' : '✎', title, note.text));
-        markdown += '\n## ' + title + '\n\n' + location.origin + location.pathname + href + '\n\n' + note.text + '\n';
+        history.push({ updated: note.updated ?? 0, star: note.pinned ? '★' : '✎', title, href, text:note.text });
       }
     }
+    for (const item of history.sort((a,b) => b.updated - a.updated)) {
+      list.append(row(item.href,item.star,item.title,item.text));
+      markdown += '\n## ' + item.title + '\n\n' + new URL(item.href,location.href).href + '\n\n' + item.text + '\n';
+    }
     el('export').hidden = !list.childElementCount;
-    if (!list.childElementCount) list.textContent = 'Open a book or chapter guide to bookmark a page or add a note.';
+    if (!list.childElementCount) list.textContent = 'Save a page, chapter or article note to find it here.';
     el('export').onclick = () => {
       const a = document.createElement('a');
       a.download = 'Ashby-notebook.md';
@@ -69,44 +77,52 @@ export function notebook(open: (id: 'writing') => void) {
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     };
   }
-  function bind(id: Book, page: number, mode: Mode, label: string) {
-    const entry = hasEntry(id, page) || { page, mode, text:'', pinned:false };
-    const sync = () => {
+  function refresh() {
+    notes = readBooks();
+    sync();
+    if (panel.open && !el('saved').hidden) list();
+  }
+  window.addEventListener('reading-notes-changed',refresh);
+  window.addEventListener('storage',refresh);
+  function bind(id: Book, page: number, mode: BookNote['mode'], label: string) {
+    const current = (): BookNote => hasEntry(id,page) || {page,mode,text:'',pinned:false};
+    sync = () => {
+      const entry = current();
       el('mark').setAttribute('aria-pressed', String(entry.pinned));
       el('note').classList.toggle('active', !!entry.text);
       el('mark').title = entry.pinned ? 'Remove bookmark' : 'Bookmark this page';
     };
-    const update = (message: string) => {
-      entry.mode = mode;
+    const update = (change: Partial<BookNote>, message: string) => {
+      notes = readBooks();
+      const entry = {...current(),...change,mode,updated:Date.now()};
       if (entry.pinned || entry.text) notes[key(id,page)] = entry;
       else delete notes[key(id,page)];
       sync();
-      if (save('notes',notes)) toast(message);
+      toast(saveBooks(notes) ? message : 'Storage unavailable. Saved on this page only.');
     };
     sync();
     el('mark').onclick = () => {
-      entry.pinned = !entry.pinned;
-      update(entry.pinned ? 'Page bookmarked' : 'Bookmark removed');
+      const pinned = !current().pinned;
+      update({pinned},pinned ? 'Page bookmarked' : 'Bookmark removed');
     };
     el('note').onclick = () => {
       el('note-title').textContent = books[id].title + ' · p. ' + label;
+      const entry = current();
       field.value = entry.text;
       el('clear').hidden = !entry.text;
       open('writing');
       field.focus();
       el('save').onclick = () => {
-        entry.text = field.value.trim();
         panel.close();
-        update('Notebook updated');
+        update({text:field.value.trim()},'Notebook updated');
       };
       el('clear').onclick = () => {
         if (confirm('Delete this note?')) {
-          entry.text = '';
           panel.close();
-          update('Note deleted');
+          update({text:''},'Note deleted');
         }
       };
     };
   }
-  return { bind, list };
+  return { bind, list, hasEntry };
 }

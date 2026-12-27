@@ -2,6 +2,7 @@
 import { PERSONAL_ORIGIN } from '../../../src/lib/publication';
 const currentPath = Astro.url.pathname;
 const nav = [
+  ...(currentPath === '/' ? [{href:'#updates', label:'Updates'}] : []),
   { href: '/ashby/', label: 'Reading room' },
   { href: '/writing/', label: 'Writing' },
   { href: '/#foundations', label: 'Foundations' },

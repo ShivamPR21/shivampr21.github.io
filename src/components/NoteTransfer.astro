@@ -1,0 +1,85 @@
+---
+import { getCollection, render } from 'astro:content';
+import { isPublicationPost, postPath } from '../lib/publication';
+
+// Give the importer a list of real destinations, never links from untrusted HTML.
+const publication = Astro.site?.hostname !== 'shivampr21.com';
+const site = publication ? 'immortalmachine.co' : 'shivampr21.com';
+const posts = (await getCollection('writing',({data}) => !data.draft))
+  .filter(post => isPublicationPost(post) === publication);
+const catalog = Object.fromEntries(await Promise.all(posts.map(async post => {
+  const {headings} = await render(post);
+  const sections = Object.fromEntries([['','Article opening'],...headings.map(h => [h.slug,h.text])]);
+  return [postPath(post),{title:post.data.title,sections}];
+})));
+---
+<dialog id="note-transfer" aria-labelledby="transfer-heading" data-site={site} data-catalog={JSON.stringify(catalog)}>
+  <div class="transfer-top">
+    <h2 id="transfer-heading">Share or import notes</h2>
+    <button id="transfer-close" type="button" aria-label="Close sharing">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+    </button>
+  </div>
+  <div class="transfer-actions" role="group" aria-label="Choose an action">
+    <button id="share-tab" aria-pressed="true" aria-controls="notes-send">Share notes</button>
+    <button id="import-tab" aria-pressed="false" aria-controls="notes-receive">Import notes</button>
+  </div>
+  <section id="notes-send">
+    <p>Choose notes from {site}. Anyone with the message can read the selected text and follow its page links.</p>
+    <div data-outgoing class="note-choices"></div>
+    <div class="transfer-actions">
+      <button id="notes-share" hidden>Share…</button>
+      <button id="notes-copy">Copy text</button>
+      <button id="notes-download">Download .txt</button>
+    </div>
+    <textarea id="notes-copy-fallback" readonly hidden rows="4" aria-label="Select and copy your message"></textarea>
+  </section>
+  <section id="notes-receive" hidden>
+    <p>Paste the whole message from WhatsApp or choose a shared text file. You can review each note before saving.</p>
+    <textarea id="notes-paste" rows="4" placeholder="Paste a Reading notes message" spellcheck="false" aria-label="Paste shared notes"></textarea>
+    <div class="transfer-actions">
+      <button id="notes-preview">Preview notes</button>
+      <label class="file-select">Open .txt<input type="file" id="notes-file" accept=".txt,text/plain"/></label>
+    </div>
+    <div id="transfer-review" hidden>
+      <p>Existing notes stay in place. New text at the same spot is appended. Exact duplicates are skipped.</p>
+      <div data-incoming class="note-choices"></div>
+      <button id="notes-import">Import selected</button>
+    </div>
+  </section>
+  <p id="transfer-status" role="status"></p>
+</dialog>
+<script>import '../scripts/note-transfer';</script>
+<style>
+  #note-transfer {
+    --bg:var(--paper,var(--ink-soft));--fg:var(--text,var(--ink));--highlight:var(--sun,var(--accent));
+    width:min(33rem,100% - 1.5rem);max-width:none;max-height:88dvh;overflow:auto;margin:auto;
+    padding:0 clamp(1rem,4vw,1.65rem) 1rem;color:var(--fg);background:var(--bg);
+    border:1px solid var(--line);font:500 .91rem/1.55 var(--sans,var(--font-sans));overscroll-behavior:contain;
+  }
+  #note-transfer [hidden] {display:none!important}
+  #note-transfer::backdrop {background:rgb(10 7 4 / 70%)}
+  .transfer-top,.transfer-actions {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .transfer-top {position:sticky;top:0;z-index:1;justify-content:space-between;padding:.85rem 0 .5rem;background:var(--bg)}
+  h2 {font-size:clamp(1.25rem,5vw,1.6rem);letter-spacing:-.04em;line-height:1.15}
+  #note-transfer button,.file-select {display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+    background:none;color:var(--fg);border:1px solid var(--line);min-height:2.65rem;padding:.45rem .85rem;
+    font:inherit;font-weight:700;font-size:.83rem;border-radius:.3rem}
+  #note-transfer button:enabled:hover,.file-select:hover {color:var(--highlight);border-color:var(--highlight)}
+  #note-transfer #transfer-close {padding:.45rem;border:none;margin-right:-.45rem}
+  #note-transfer button:disabled {opacity:.48;cursor:default}
+  #note-transfer button[aria-pressed=true],#note-transfer #notes-import {background:var(--highlight);border-color:var(--highlight);color:var(--bg)}
+  #note-transfer p {margin:.85rem 0;font-size:.86rem;color:var(--muted)}
+  #note-transfer textarea {width:100%;padding:.65rem;margin:.4rem 0 .85rem;background:var(--bg);color:var(--fg);
+    border:1px solid var(--line);resize:vertical;font:inherit;font-size:1rem}
+  .file-select {position:relative;overflow:hidden}
+  .file-select input {position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+  .file-select:focus-within {outline:2px solid var(--highlight);outline-offset:3px}
+  .note-choices {max-height:34dvh;overflow:auto;margin:.8rem 0 1rem;border-block:1px solid var(--line)}
+  .note-choices :global(label) {display:flex;align-items:baseline;gap:.8rem;cursor:pointer;padding:.8rem .25rem;overflow-wrap:anywhere}
+  .note-choices :global(label+label) {border-top:1px solid var(--line)}
+  .note-choices :global(input) {width:1.08rem;height:1.08rem;flex-shrink:0;accent-color:var(--highlight);margin:0}
+  .note-choices :global(strong) {display:block;font-size:.87rem;margin-bottom:.25rem}
+  .note-choices :global(span) {min-width:0;white-space:pre-wrap}
+  #note-transfer #transfer-status {color:var(--highlight);margin-bottom:0}
+</style>

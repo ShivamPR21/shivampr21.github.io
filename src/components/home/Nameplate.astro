@@ -1,0 +1,18 @@
+---
+import type { SiteTarget } from '../../lib/publication';
+interface Props {site:SiteTarget}
+const machine = Astro.props.site === 'publication';
+---
+<h1 class="nameplate shell" aria-label={machine ? 'Immortal Machine' : 'Shivam Pandey'}>
+  <svg width="1200" height="130" viewBox="0 0 1200 130" aria-hidden="true">
+    <text x="-8" y="112" textLength={machine ? 601 : 575} lengthAdjust="spacingAndGlyphs">{machine ? 'IMMORTAL' : 'SHIVAM'}</text>
+    <text class="second" x={machine ? 625 : 593} y="112" textLength={machine ? 560 : 579} lengthAdjust="spacingAndGlyphs" fill={machine ? 'var(--coral)' : 'var(--sun)'}>{machine ? 'MACHINE' : 'PANDEY'}</text>
+  </svg>
+</h1>
+<style>
+  .nameplate {padding-block:clamp(1rem,1.72vw,1.7rem);border-bottom:1px solid var(--line);line-height:1;color:var(--text)}
+  svg {display:block;width:100%;height:auto;overflow:visible}
+  text {font:680 132px var(--font-sans);letter-spacing:-7.5px}
+  text:first-child {fill:currentColor}
+  .second {font:italic 450 142px var(--font-editorial);letter-spacing:-7px}
+</style>
