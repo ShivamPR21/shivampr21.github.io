@@ -35,7 +35,7 @@ h1,h2,h3 {font-family:var(--serif);font-weight:440;letter-spacing:-.032em;line-h
 .hero {display:grid;grid-template-columns:1.14fr 1fr;gap:3%;align-items:center;padding:clamp(48px,5.15vw,80px) 0}
 .eyeline,.overline {display:flex;align-items:center;gap:11px;color:var(--accent);font:600 11px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.12em}
 .overline span {width:26px;height:1.5px;background:currentColor}
-.hero h1 {font-size:clamp(62px,7.05vw,102px);font-weight:415;letter-spacing:-.046em;margin:22px 0 8px}
+.hero h1 {font-size:clamp(46px,6.5vw,92px);font-weight:415;letter-spacing:-.046em;margin:22px 0 8px}
 .hero h1 i {font-weight:395}
 .deck {max-width:490px;color:var(--muted);font-size:clamp(16px,1.3vw,18px);line-height:1.65;letter-spacing:-.01em}
 .hero .plate {width:100%;max-width:515px;justify-self:end}
@@ -154,7 +154,7 @@ dialog h2 {font-size:33px;letter-spacing:-.035em}
   .mast nav button[data-panel=search]:before {display:none}
   .mast nav button[data-panel=saved] span {display:none}
   .hero {display:block;padding:42px 0 29px;position:relative}
-  .hero h1 {font-size:clamp(47px,12vw,76px);margin:24px 0 12px}
+  .hero h1 {font-size:clamp(38px,11.7vw,76px);margin:24px 0 12px}
   .hero .plate {display:block;width:26%;position:absolute;right:1%;top:18px}
   .shelf article {grid-template-columns:34% auto;gap:6vw;padding-block:32px}
   .details h2 {font-size:clamp(27px,6.4vw,34px);margin:12px 0 8px}
@@ -294,3 +294,26 @@ mjx-container[display=true] {display:block;text-align:center;margin:1em 0}
 #md-source summary {cursor:pointer;font-size:13px;color:var(--teal);font-weight:650}
 #md-source pre {white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);font:13px/1.65 var(--mono);padding:18px}
 .immersive #md-source {display:none}
+
+.companion {display:grid;grid-template-columns:minmax(120px,17%) 1fr minmax(220px,28%);gap:clamp(25px,4vw,66px);align-items:center;border-block:1px solid var(--line);padding:44px 0}
+.companion .details>p:not(.eyeline) {max-width:48ch}
+.companion .eyeline {color:#783255}
+[data-theme=night] .companion .eyeline {color:#f4bcda}
+.guide-link,.pairing a {font:650 13px/1.4 var(--sans)}
+.pairing {border-left:1px solid var(--line);padding:12px 0 12px clamp(24px,3vw,50px)}
+.pairing h3 {font-size:28px}
+.pairing p {font-size:15px;color:var(--muted);margin:14px 0 20px;max-width:31ch}
+.pairing a {display:block;margin-top:14px}
+.pairing svg {color:var(--accent)}
+#cc-note a {text-decoration:underline}
+@media(max-width:940px) {
+  .companion {grid-template-columns:26% 1fr;gap:6vw}
+  .pairing {display:none}
+}
+@media(max-width:540px) {
+  .companion {grid-template-columns:36% 1fr;row-gap:0;align-items:start;padding:32px 0}
+  .companion .shelf-actions {grid-template-columns:36% auto 1fr;gap:3vw}
+  .companion .guide-link {font-size:12px}
+  .companion .shelf-actions button svg {display:none}
+  .companion .archive {display:block}
+}

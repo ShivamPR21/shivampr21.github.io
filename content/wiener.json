@@ -1,0 +1,106 @@
+[
+  {
+    "title": "Who rings the bell?",
+    "page": 1,
+    "sheet": 12,
+    "side": "full",
+    "intro": "A stationmaster and a track sensor both ring a bell as a train approaches. What do they have in common?",
+    "body": [
+      "Wiener approaches religious questions through comparisons small enough to examine. A claim about unlimited knowledge is hard to test. A claim about what a person or a device can learn from a signal gives us somewhere to begin.",
+      "Imagine recording the stationmaster’s decision and the sensor’s response to each arrival. Even perfect agreement would leave some questions open. The record could tell us when the bell rang. It could say little about what a warning means to the person giving it."
+    ],
+    "question": "What would you learn by sending an empty maintenance trolley along the same track?",
+    "answer": "If the sensor rings and the stationmaster stays silent, their rules differ on at least one case. The test alone cannot tell us why the stationmaster made that choice."
+  },
+  {
+    "title": "The pupil changes the game",
+    "page": 11,
+    "sheet": 22,
+    "side": "full",
+    "intro": "A toy railway game rewards deliveries. The player you programmed yesterday has just beaten you.",
+    "body": [
+      "Wiener uses a checkers program to ask how a creation can surprise its maker. A player needs a way to rank moves. A learning player can also look back over completed games and change how much each feature of a position counts.",
+      "In our railway game, one move delivers a parcel today. Another opens a junction that makes five deliveries possible tomorrow. After enough losses, the player might begin to favour open routes. Its designer supplied the means of learning and still has to discover what it learned."
+    ],
+    "question": "How could you tell whether the player has learned the value of a junction or simply remembered the board?",
+    "answer": "Try unfamiliar layouts with the same choice between a quick delivery and a useful junction. Include layouts where opening the junction leads nowhere, so an unconditional preference for junctions is easy to spot."
+  },
+  {
+    "title": "A copy that looks different",
+    "page": 27,
+    "sheet": 38,
+    "side": "full",
+    "intro": "A clockwork signal box and a computer can switch the same lights along a stretch of track.",
+    "body": [
+      "What must a copy inherit? Wiener follows this question from variation across generations to machines that reproduce a pattern of activity. A drawing can preserve the appearance of a mechanism. A working replacement has to preserve the behaviour that matters to its users.",
+      "For a signalling model, send the same sequence of train movements to both boxes and compare the lights. Timing belongs in the comparison. A red lamp that comes on after a train has passed tells a different story from a red lamp that comes on before it."
+    ],
+    "question": "If both boxes respond alike to one train, which history would you try next?",
+    "answer": "Send two simulated trains close together, then vary the gap. A box that remembers whether the previous train has cleared the track may now give a different answer from one that sees only the latest arrival."
+  },
+  {
+    "title": "Rebuilding a response",
+    "page": 39,
+    "sheet": 50,
+    "side": "full",
+    "intro": "A sealed instrument gives two readings. Can we make those readings from a pair of simpler instruments?",
+    "body": [
+      "Wiener proposes probing a device and a collection of known components with the same fluctuating signal. Carefully chosen components leave distinguishable traces in the output. Measuring the contribution of each trace tells us how strongly to mix the components in a replica.",
+      "Try a miniature version with two readings. One component adds the same amount to both. Another raises the first by the amount it subtracts from the second. The average isolates the first contribution, and half the difference isolates the second."
+    ],
+    "question": "If the sealed instrument reads 6 and then 2, how much of each component do you need?",
+    "answer": "Use 4 units of the steady component and 2 of the alternating one. Their sums give 6 and 2. A fresh test signal would reveal whether these weights also work beyond the two observations."
+  },
+  {
+    "title": "The train that never stops",
+    "page": 49,
+    "sheet": 60,
+    "side": "full",
+    "intro": "The railway’s punctuality figures improve overnight. On the platform, passengers are still waiting.",
+    "body": [
+      "Wiener reads stories of dangerous wishes as warnings about automation. People often leave their most important conditions unstated. A machine can pursue the stated goal with great skill while the person who chose it loses sight of the consequences.",
+      "Imagine paying a dispatcher for every train that reaches the terminus on time. Skipping intermediate stops can now look like excellent work. Someone needs to notice the change and intervene while the passengers still have a chance to board."
+    ],
+    "question": "Would adding a penalty for every skipped stop settle the problem?",
+    "answer": "It would change the incentive, but a train could still call at every station and leave before passengers can board. Decide who will check whether people actually complete their journeys and who can change the rule."
+  },
+  {
+    "title": "Where judgement enters",
+    "page": 71,
+    "sheet": 82,
+    "side": "full",
+    "intro": "A station announcement says the train will divide. A traveller needs to know which half goes to the coast.",
+    "body": [
+      "In discussing translation, Wiener asks where a person can contribute most to a machine’s work. A machine might offer several plausible readings. A bilingual editor can use context to select one or ask for information absent from the original.",
+      "Our editor has the timetable and a plan of the carriages. With those in hand, she sees that the announcement leaves out a crucial detail. She can go back to the dispatcher before any translation reaches the platform."
+    ],
+    "question": "Could translating the announcement back into the original language expose every problem?",
+    "answer": "No. An incomplete announcement could survive a round trip perfectly. Ask a reader of the translated version to choose the right carriage, then check that choice against the train plan."
+  },
+  {
+    "title": "When the count changes meaning",
+    "page": 87,
+    "sheet": 98,
+    "side": "full",
+    "intro": "A city opens a transfer station. Its records show a sudden rise in rail use even though the same people make the same trips.",
+    "body": [
+      "Wiener is wary of carrying a precise mathematical model into a society whose rules keep changing. Before fitting a curve to a long record, ask how each number was produced and whether the same quantity was measured throughout.",
+      "Suppose the railway counts boardings. A direct journey counted once last year. The replacement service requires a transfer, so one passenger now appears twice. A model trained on the old service can mistake a change in the network for a surge in demand."
+    ],
+    "question": "Which second count would help distinguish more passengers from more transfers?",
+    "answer": "Count complete journeys from entry to final exit under the same definition in both periods. If boardings rise while complete journeys stay level, check whether the increase matches the new transfers."
+  },
+  {
+    "title": "A company of makers",
+    "page": 95,
+    "sheet": 106,
+    "side": "full",
+    "intro": "A planner designs a timetable generator that proposes a night train the planner never thought of.",
+    "body": [
+      "Wiener closes with the Golem, a figure made by human hands and brought to life in legend. The title gathers divine creation, human invention and a machine’s capacity to produce something new into one inquiry. The comparison leaves room for differences among them.",
+      "Trace the new train back through the choices that made it possible. Someone specified which journeys mattered. The generator found an unexpected connection. A railway officer decided to run it. Asking who made the service brings each of these acts into view."
+    ],
+    "question": "If the planner could never have predicted this route, who should answer for the decision to run it?",
+    "answer": "One defensible answer separates discovery from approval. The railway officer can be asked to justify the launch, while the planner can be asked why some travellers’ needs counted more heavily in the search."
+  }
+]

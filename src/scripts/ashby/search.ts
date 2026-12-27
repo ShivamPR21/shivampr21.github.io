@@ -1,19 +1,20 @@
-import { bookIDs, books, leaves } from '../../lib/ashby';
+import { bookIDs, books, leaves, type OpenBook } from '../../lib/ashby';
 import { row } from './notebook';
 import type { Pages } from './typeset';
 
-export function search(hasIntro: boolean, getBrain: () => Pages | undefined) {
+export function search(openEditions: boolean, getBrain: () => Pages | undefined) {
   const query = document.querySelector<HTMLInputElement>('#query')!;
   const results = document.getElementById('results')!;
   const status = document.getElementById('search-status')!;
-  let text: Pages | undefined;
+  const text: Partial<Record<OpenBook,Pages>> = {};
   let indexing = false;
-  let unavailable = false;
+  const unavailable: string[] = [];
+  let indexed = false;
   const update = async () => {
     const term = query.value.trim().normalize('NFKC').toLowerCase();
     results.replaceChildren();
     if (term.length < 2) {
-      status.textContent = 'Search both guides' + (hasIntro ? ' and Cybernetics' : '') + (getBrain() ? ', including the unlocked Brain transcription.' : '.');
+      status.textContent = 'Search all three guides' + (openEditions ? ' and both open texts' : '') + (getBrain() ? ', including the unlocked Brain transcription.' : '.');
       return;
     }
     for (const id of bookIDs) {
@@ -24,18 +25,21 @@ export function search(hasIntro: boolean, getBrain: () => Pages | undefined) {
         }
       });
     }
-    if (hasIntro && !text && !unavailable) {
-      status.textContent = 'Searching the original edition…';
+    if (openEditions && !indexed) {
+      status.textContent = 'Searching the original editions…';
       if (!indexing) {
         indexing = true;
-        try { text = await (await import('./typeset')).cyberText(); }
-        catch { unavailable = true; }
+        await Promise.all((['cybernetics','wiener'] as const).map(async id => {
+          try { text[id] = await (await import('./typeset')).publicText(id); }
+          catch { unavailable.push(books[id].title); }
+        }));
+        indexed = true;
         await update();
       }
       return;
     }
     for (const id of bookIDs) {
-      const pages = id === 'brain' ? getBrain() : text;
+      const pages = id === 'brain' ? getBrain() : text[id];
       if (!pages) continue;
       for (const {page, label} of leaves[id]) {
         const content = (pages[page] || '').replace(/\{\{scan\}\}|[#*_]/g,'').replace(/\s+/g,' ');
@@ -46,7 +50,7 @@ export function search(hasIntro: boolean, getBrain: () => Pages | undefined) {
       }
     }
     const count = results.childElementCount;
-    status.textContent = count + (count === 1 ? ' match' : ' matches') + (unavailable ? ' · Cybernetics text unavailable.' : '');
+    status.textContent = count + (count === 1 ? ' match' : ' matches') + (unavailable.length ? ' · Text unavailable for ' + unavailable.join(', ') : '');
   };
   query.oninput = update;
   return () => { query.focus(); query.select(); void update(); };

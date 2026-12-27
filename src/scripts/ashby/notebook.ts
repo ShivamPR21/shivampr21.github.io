@@ -48,7 +48,7 @@ export function notebook(open: (id: 'writing') => void) {
   function list() {
     const list = el('saved-list');
     list.replaceChildren();
-    let markdown = '# Reading W. Ross Ashby\n';
+    let markdown = '# Immortal Machine reading notebook\n';
     for (const id of bookIDs) {
       for (const leaf of leaves[id]) {
         const note = hasEntry(id, leaf.page);

@@ -26,7 +26,7 @@ class EditionAssets {
 export async function openPDF(id: Book, data: Uint8Array<ArrayBuffer>): Promise<PDFDocumentProxy> {
   const edition = books[id];
   if (new TextDecoder().decode(data.subarray(0, 5)) !== '%PDF-') {
-    throw new Error('Choose the PDF from the W. Ross Ashby Digital Archive.');
+    throw new Error('This file is not a PDF.');
   }
   const task = getDocument({
     data, BinaryDataFactory: EditionAssets, useSystemFonts: true,
@@ -35,7 +35,7 @@ export async function openPDF(id: Book, data: Uint8Array<ArrayBuffer>): Promise<
   try {
     const doc = await task.promise;
     const view = (await doc.getPage(1)).getViewport({ scale: 1 });
-    const [width, height] = id === 'brain' ? [337, 536] : [842, 595];
+    const [width, height] = id === 'brain' ? [337, 536] : id === 'wiener' ? [364, 576] : [842, 595];
     if (doc.numPages !== edition.sheets || Math.abs(view.width - width) > 1 ||
         Math.abs(view.height - height) > 1) {
       throw new Error(`Please choose the ${edition.sheets}-sheet archive PDF of ${edition.title}.`);

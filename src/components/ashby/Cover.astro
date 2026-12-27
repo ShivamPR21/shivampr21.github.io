@@ -1,6 +1,7 @@
 ---
 import type { Book } from '../../lib/ashby';
 interface Props { id: Book }
+const wiener = Astro.props.id === 'wiener';
 const intro = Astro.props.id === 'cybernetics';
 const waves = Array.from({ length: 43 }, (_, row) => {
   const v = (row - 21) / 21;
@@ -12,12 +13,15 @@ const waves = Array.from({ length: 43 }, (_, row) => {
   }).join('');
 });
 ---
-<div aria-hidden="true" class:list={['jacket', {pacific: !intro}]}>
+<div aria-hidden="true" class:list={['jacket', {pacific: !intro && !wiener, plum:wiener}]}>
   <svg viewBox="0 0 200 296" fill="none" xmlns="http://www.w3.org/2000/svg">
     <g fill="currentColor">
-      <text x="23" y="30" font-size="9.5" letter-spacing="1.4" font-weight="650" font-family="var(--sans)">W. ROSS ASHBY</text>
+      <text x="23" y="30" font-size="9.5" letter-spacing="1.4" font-weight="650" font-family="var(--sans)">{wiener ? 'NORBERT WIENER' : 'W. ROSS ASHBY'}</text>
       <g font-family="var(--serif)" letter-spacing="-.85" font-weight="480">
-        {intro ? <>
+        {wiener ? <>
+          <text x="22" y="71" font-size="35">God &amp;</text>
+          <text x="22" y="104" font-size="33">Golem, Inc.</text>
+        </> : intro ? <>
           <text x="22" y="69" font-size="24">An Introduction</text>
           <text x="22" y="94" font-size="24">to Cybernetics</text>
         </> : <>
@@ -26,7 +30,13 @@ const waves = Array.from({ length: 43 }, (_, row) => {
         </>}
       </g>
     </g>
-    {intro ? <>
+    {wiener ? <>
+      <g stroke="currentColor" stroke-width="1.1">
+        {Array.from({length:27},(_,i) => <rect x={10+i*2.2} y={126+i*2.2} width={180-i*4.4} height={180-i*4.4} transform={`rotate(${i * 3.25} 100 216)`}/>)}
+      </g>
+      <circle cx="100" cy="216" r="20" fill="#ffaf53"/>
+      <circle cx="100" cy="216" r="7" fill="#44253c"/>
+    </> : intro ? <>
       <g stroke="#241d14" stroke-width="1.22">
         {Array.from({length:43},(_,i) => <ellipse cx="114" cy="213" rx="109" ry="43" transform={`rotate(${i * 4.186} 112 220)`}/>)}
       </g>
@@ -46,6 +56,7 @@ const waves = Array.from({ length: 43 }, (_, row) => {
       0 11px 11px -5px #37241266,3px 19px 26px -12px #371c0c66;
     transition:transform .3s;
   }
+  .jacket.plum {background:#542441;color:#ffd794}
   .jacket.pacific { background:#114c50; color:#ffeac6; transform:perspective(1150px) rotateY(-8deg) rotateZ(2.5deg);
     box-shadow:-1px 1px #112726,1px 1px #17312e,0 3px #dbccb4,0 4px #9c907d,0 5px #eadfc9,0 6px #0c302d,
       0 11px 11px -5px #10272466,3px 19px 26px -12px #10272477;

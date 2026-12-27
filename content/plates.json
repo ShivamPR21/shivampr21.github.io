@@ -218,5 +218,55 @@
       "tex": "u(t)=\\mathbf{1}\\{h(t)\\ge H\\}",
       "caption": "Suppose the pump turns on immediately when water height h reaches mark H, and off below it. The indicator u gives the same command for two levels below the mark but different commands once only one reaches it."
     }
+  ],
+  "wiener": [
+    {
+      "title": "How often do they disagree?",
+      "mermaid": "flowchart TD\n T[\"Approach\"] --> S[\"Sensor\"]\n T --> P[\"Stationmaster\"]\n S --> D([\"Compare bells\"])\n P --> D",
+      "tex": "d=\\frac{m}{n}",
+      "caption": "In our bell test, m counts the occasions when just one warning sounds across n trials. A disagreement rate d of zero establishes agreement on the tested occasions alone."
+    },
+    {
+      "title": "How a junction earns its keep",
+      "mermaid": "flowchart TD\n P[\"Parcels\"] --> R[\"Move score\"]\n J[\"Open routes\"] --> R\n R -->|choose| M[\"Move\"]\n M --> G[\"Game result\"]\n G -->|revise weight| R",
+      "tex": "S=p+w r",
+      "caption": "Our game scores a move by adding parcels delivered p to the number of open routes r weighted by w. If a junction gains two routes at a cost of one parcel, it wins the comparison once w exceeds one half."
+    },
+    {
+      "title": "Two boxes, one timetable",
+      "mermaid": "flowchart TD\n H[\"Train history\"] --> A[\"Clockwork\"]\n H --> B[\"Computer\"]\n A --> L([\"Compare lights\"])\n B --> L",
+      "tex": "A(h,t)=B(h,t)",
+      "caption": "Our test compares lamp colours from boxes A and B at time t after the same movement history h and a common reset. A working copy must agree for every history and observation time in the specification."
+    },
+    {
+      "title": "Separate the steady and the changing",
+      "mermaid": "flowchart TD\n R[\"Readings 6 and 2\"] --> M[\"Mean\"]\n R --> D[\"Half difference\"]\n M --> X([\"Steady 4\"])\n D --> Y([\"Alternating 2\"])",
+      "tex": "\\begin{bmatrix}6\\\\2\\end{bmatrix}=4\\begin{bmatrix}1\\\\1\\end{bmatrix}+2\\begin{bmatrix}1\\\\-1\\end{bmatrix}",
+      "caption": "In our two-sample model each column lists the earlier reading above the later one. Adding the two entries cancels the alternating part, while subtracting them cancels the steady part."
+    },
+    {
+      "title": "Which train wins the bonus?",
+      "mermaid": "flowchart TD\n D[\"Dispatcher\"] --> A[\"All stops\"]\n D --> B[\"Skip one stop\"]\n A --> L([\"Late\"])\n B --> T([\"On time\"])",
+      "tex": "S=\\mathbf{1}\\{t\\le D\\}",
+      "caption": "Our dispatcher earns one point when arrival time t is at or before deadline D and zero otherwise. With this score S, the skipped stop costs nothing."
+    },
+    {
+      "title": "A test on the platform",
+      "mermaid": "flowchart TD\n A[\"Drafts\"] --> E[\"Editor\"]\n C[\"Train plan\"] --> E\n E --> T[\"Announcement\"]\n T --> R([\"Carriage choice\"])",
+      "tex": "q=\\frac{c}{n}",
+      "caption": "Our test asks n readers to pick a carriage for the coast using only the announcement. The fraction q who choose correctly, c out of n, measures success on this particular task."
+    },
+    {
+      "title": "One journey, two boardings",
+      "mermaid": "flowchart TD\n A[\"Direct trip\"] --> B([\"One boarding\"])\n C[\"Trip with change\"] --> D([\"Two boardings\"])",
+      "tex": "B=J+T",
+      "caption": "Our railway records one boarding at the start of each journey and another for every transfer. Boardings B therefore equal journeys J plus transfers T, assuming every boarding is counted once."
+    },
+    {
+      "title": "From an idea to a departure",
+      "mermaid": "flowchart TD\n P[\"Planner\"] -->|priorities| G[\"Generator\"]\n G -->|proposal| A[\"Review\"]\n A -->|approve| T([\"Night train\"])\n A -->|revise| P",
+      "tex": "s=G(p),\\qquad a=R(s)",
+      "caption": "In our simplified model, generator G turns priorities p into a proposed service s. The review rule R returns decision a, keeping the choice to run the service visible."
+    }
   ]
 }

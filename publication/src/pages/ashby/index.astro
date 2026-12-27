@@ -24,8 +24,8 @@ const paths = [
     <meta charset="utf-8"/>
     {!import.meta.env.DEV && <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; font-src 'self' blob: data:; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"/>}
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-    <title>Reading W. Ross Ashby · Immortal Machine</title>
-    <meta name="description" content="Explore An Introduction to Cybernetics and Design for a Brain with chapter guides, interactive experiments and a local reading notebook."/>
+    <title>Reading Ashby and Wiener · Immortal Machine</title>
+    <meta name="description" content="Explore An Introduction to Cybernetics, Design for a Brain and God &amp; Golem, Inc. with chapter guides, interactive experiments and a local reading notebook."/>
     <link rel="canonical" href="https://immortalmachine.co/ashby/"/>
     <link rel="icon" href="/favicon.svg"/>
 
@@ -45,13 +45,13 @@ const paths = [
       <section class="hero">
         <div>
           <p class="overline"><span></span> The reading room</p>
-          <h1>W. Ross <i>Ashby</i></h1>
-          <p class="deck">Two books on how machines learn, adapt and stay in control. Read by chapter or test an idea in an experiment.</p>
+          <h1>Ashby &amp; <i>Wiener</i></h1>
+          <p class="deck">Read W. Ross Ashby and Norbert Wiener on learning, control and responsibility. Follow a chapter guide or test an idea in an experiment.</p>
         </div>
         <Figure/>
       </section>
       <section class="shelf" aria-label="Books">
-        {bookIDs.map(id => {
+        {bookIDs.filter(id => id !== 'wiener').map(id => {
           const book = books[id];
           const full = id === 'cybernetics' && introEnabled;
           const start = '#' + id + '/1/' + (full ? 'text' : 'guide');
@@ -72,9 +72,29 @@ const paths = [
         })}
       </section>
       <div class="credit">
-        <span>Digital editions from the <a href="https://ashby.info/" target="_blank" rel="noopener">W. Ross Ashby Digital Archive <Icon name="external" size={14}/></a></span>
+        <span>Ashby editions from the <a href="https://ashby.info/" target="_blank" rel="noopener">W. Ross Ashby Digital Archive <Icon name="external" size={14}/></a></span>
         <button data-panel="sources">Sources &amp; rights</button>
       </div>
+      <article class="companion" data-book="wiener">
+        <a class="cover" href={introEnabled ? '#wiener/1/text' : '#wiener/1/guide'} aria-label="Open God and Golem, Inc."><Cover id="wiener" /></a>
+        <div class="details">
+          <p class="eyeline">Norbert Wiener · 1964 · 8 chapters</p>
+          <h2>God &amp; Golem, Inc.</h2>
+          <p>{books.wiener.description}</p>
+          <div class="shelf-actions">
+            <a class="primary start" href={introEnabled ? '#wiener/1/text' : '#wiener/1/guide'}><span>{introEnabled ? 'Read book' : 'Read guide'}</span><Icon name="arrow"/></a>
+            <a class="guide-link" href="#wiener/1/guide">Explore the guide</a>
+            <button data-contents="wiener"><Icon name="list" size={16}/>Contents</button>
+          </div>
+          <a class="archive" href={books.wiener.url} target="_blank" rel="noopener">MIT Press · CC BY-NC-ND 4.0 <Icon name="external" size={13}/></a>
+        </div>
+        <div class="pairing">
+          <h3>Read with Ashby</h3>
+          <p>A controller can hit its target perfectly. Who chose that target?</p>
+          <a href="#cybernetics/202/guide">Ashby on control <Icon name="arrow" size={15}/></a>
+          <a href="#wiener/49/guide">Wiener on goals <Icon name="arrow" size={15}/></a>
+        </div>
+      </article>
       <section class="paths">
         <p class="overline"><span></span> Reading paths</p>
         <h2>One question, two books</h2>
@@ -105,7 +125,7 @@ const paths = [
         </div>
       </div>
       <section id="reading" class="reading wrap">
-        <div class="page-heading"><span class="eyeline" id="chapter"></span><a id="original" target="_blank" rel="noopener">ashby.info <Icon name="external" size={14}/></a>
+        <div class="page-heading"><span class="eyeline" id="chapter"></span><a id="original" target="_blank" rel="noopener"><span id="archive-label">ashby.info</span> <Icon name="external" size={14}/></a>
           <button id="expand" title="Full-screen reading" aria-label="Full-screen reading"><Icon name="expand" size={21}/></button></div>
         <button id="exit-full" aria-label="Exit full screen" title="Exit full screen" hidden><Icon name="close"/></button>
         <section id="reflow" hidden>
@@ -172,6 +192,7 @@ const paths = [
         <div class="source-line">
           <button data-panel="sources">Sources &amp; rights</button>
           <span id="edition"></span>
+          <p id="cc-note" hidden>Open edition from <a href="https://doi.org/10.7551/mitpress/3316.001.0001">The MIT Press</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Text reflowed by OCR. The guide is independent commentary.</p>
         </div>
       </section>
       <nav class="turn" aria-label="Turn pages">
@@ -203,7 +224,7 @@ const paths = [
           <div id="results"></div>
         </section>
         <section id="sources" hidden>
-          <p>Original books by W. Ross Ashby. The <a href="https://ashby.info/" target="_blank" rel="noopener">W. Ross Ashby Digital Archive (ashby.info)</a> provides the source editions. This independent reading room adds chapter guides, cover designs and experiments.</p>
+          <p>The <a href="https://ashby.info/" target="_blank" rel="noopener">W. Ross Ashby Digital Archive (ashby.info)</a> provides the two Ashby editions. This independent reading room adds chapter guides, cover designs and experiments.</p>
           <h3>An Introduction to Cybernetics</h3>
           <p>Chapman &amp; Hall, 1956. Second impression, 1957. Electronic edition prepared for Principia Cybernetica Web in 1999. The <a target="_blank" rel="noopener" href={books.cybernetics.url+'#page=1'}>Estate’s notice on the first sheet</a> permits nonprofit educational and research distribution with the notice intact.</p>
           <p>Use Text for reflowable Markdown, Scan to check the source, and Guide for commentary. Mathematics and diagrams in the study panels are independent illustrations. Automatic transcriptions can misread formulae, tables and punctuation.</p>
@@ -211,6 +232,10 @@ const paths = [
           {introEnabled && <p><a href="/ashby/edition/cybernetics.md" download>Download the Cybernetics transcription (.md)</a></p>}
           <h3>Design for a Brain</h3>
           <p>First published in 1952. The <a target="_blank" rel="noopener" href="https://ashby.info/bibliography.html">revised second edition</a> is © W. Ross Ashby 1960. The full reader is private. It opens the owner’s encrypted copy on their device. The open companion gives our own readings and examples. Brief quotations are attributed to the 1960 edition by page and section.</p>
+          <h3>God &amp; Golem, Inc.</h3>
+          <p>Norbert Wiener, The MIT Press. © 1964 Massachusetts Institute of Technology. Open access funded by the MIT Libraries Open Monograph Fund. <a href={books.wiener.url}>Publisher’s record</a> · <a href="https://doi.org/10.7551/mitpress/3316.001.0001">Open edition</a> · <a href="https://archive.org/details/mit_press_book_9780262286152">Source PDF</a>.</p>
+          <p><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> permits noncommercial sharing with credit. Do not distribute adaptations under this licence. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en#s5">Disclaimer of warranties</a>. Scan shows the unmodified PDF. Text uses OCR, page markers and reflow for smaller screens. The guide, cover illustration and railway examples are independent work.</p>
+          {introEnabled && <p><a href="/ashby/edition/wiener.md" download>Download the Wiener transcription (.md)</a></p>}
           <p><a href="https://ashby.info/copyright.html" target="_blank" rel="noopener">Archive terms</a> · <a href="/writing/">More writing by Shivam Pandey</a> · <a href="/ashby/notices.txt">Software licences</a></p>
         </section>
       </div>

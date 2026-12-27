@@ -1,5 +1,5 @@
 import './labs';
-import { bookIDs, books, leaves, introFile, type Book } from '../../lib/ashby';
+import { bookIDs, books, leaves, type OpenBook, type Book } from '../../lib/ashby';
 import { askForCopy, clearAccess } from './access';
 import { load, save, row, notebook, toast } from './notebook';
 import { search } from './search';
@@ -12,9 +12,9 @@ const button = (id: string) => el(id) as HTMLButtonElement;
 const panel = el('panel') as HTMLDialogElement;
 const pageInput = el('page') as HTMLInputElement;
 const surface = el('surface');
-const introEnabled = document.documentElement.dataset.intro === 'yes';
+const openEditions = document.documentElement.dataset.intro === 'yes';
 const startTitle = document.title;
-let intro: Promise<PDFDocumentProxy> | undefined;
+const scans: Partial<Record<OpenBook,Promise<PDFDocumentProxy>>> = {};
 let brain: PDFDocumentProxy | undefined;
 let privateText: Record<string,string> | undefined;
 const diagram = el('illustration') as HTMLDetailsElement;
@@ -33,16 +33,13 @@ const zoom = {book:1, guide:1, text:1, ...load('zoom',{})};
 const hash = (id: Book, page:number, mode: Mode) => '#' + id + '/' + page + '/' + mode;
 const two = (n: number) => String(n).padStart(2,'0');
 
-function cybernetics() {
-  if (!intro) {
-    intro = (async () => {
-      const pdf = await import('./pdf');
-      const response = await fetch(introFile, {mode:'same-origin'});
-      if (!response.ok) throw new Error('Archive unavailable.');
-      return pdf.openPDF('cybernetics',new Uint8Array(await response.arrayBuffer()));
-    })().catch(e => { intro = undefined; throw e; });
-  }
-  return intro;
+function openScan(id:OpenBook) {
+  return scans[id] ??= (async () => {
+    const pdf = await import('./pdf');
+    const response = await fetch('/ashby/edition/' + id + '.pdf', {mode:'same-origin'});
+    if (!response.ok) throw new Error('Archive unavailable.');
+    return pdf.openPDF(id,new Uint8Array(await response.arrayBuffer()));
+  })().catch(e => { delete scans[id]; throw e; });
 }
 function focusReading(enabled: boolean) {
   document.documentElement.classList.toggle('immersive',enabled);
@@ -95,7 +92,7 @@ el('forget-file').onclick = () => { lock(); void display(); };
 const panelNames = {labs:'Experiments', saved:'Notebook', chapters:'Contents', writing:'Page note', search:'Search', sources:'Sources & rights'};
 type Panel = keyof typeof panelNames;
 const notes = notebook(openPanel);
-const startSearch = search(introEnabled, () => privateText);
+const startSearch = search(openEditions, () => privateText);
 function openPanel(id: Panel) {
   for (const name of Object.keys(panelNames)) el(name).hidden = name !== id;
   el('panel-title').textContent = panelNames[id];
@@ -121,10 +118,15 @@ function contents(id: Book) {
   const book = books[id];
   el('toc-title').textContent = book.title + ' · ' + book.chapters.length + ' chapters';
   toc.replaceChildren();
-  const mode = active?.id === id ? active.mode : id === 'cybernetics' && introEnabled ? 'text' : 'guide';
+  const mode = active?.id === id ? active.mode : id !== 'brain' && openEditions ? 'text' : 'guide';
   if (mode !== 'guide') {
-    toc.append(row(hash(id,id === 'brain' ? -6 : -7,mode),'—','Title and copyright'));
-    toc.append(row(hash(id,-4,mode),'—','Preface'));
+    if (id === 'wiener') {
+      toc.append(row(hash(id,-10,mode),'—','Cover and title'));
+      toc.append(row(hash(id,-3,mode),'—','Preface'));
+    } else {
+      toc.append(row(hash(id,leaves[id][0].page,mode),'—','Title and copyright'));
+      toc.append(row(hash(id,-4,mode),'—','Preface'));
+    }
   }
   book.chapters.forEach((chapter,i) => {
     const a = row(hash(id, chapter.page, mode), two(i+1), chapter.title, '', 'p. ' + chapter.page);
@@ -138,6 +140,7 @@ function contents(id: Book) {
       toc.append(row(hash(id,n,mode),'—',title,'','p. '+n));
     }
   }
+  if (mode !== 'guide' && id === 'wiener') toc.append(row(hash(id,97,mode),'—','Index','','p. 97'));
   openPanel('chapters');
   toc.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
 }
@@ -209,7 +212,7 @@ function controls(spot: Spot, chapterIndex:number) {
   el('mode-guide').setAttribute('aria-pressed',String(!isBook));
   el('mode-guide').onclick = () => place({...spot,mode:'guide'});
   el('mode-book').onclick = () => place({...spot,mode:'book'});
-  el('open-chapter').hidden = id === 'brain' && !brain;
+  el('open-chapter').hidden = id === 'brain' ? !brain : !openEditions;
   el('open-chapter').onclick = () => place({id,mode:'text',page:chapters[chapterIndex].page});
   el('contents').onclick = () => contents(id);
   el('jump').querySelector('label')!.textContent = isBook ? 'Page' : 'Chapter';
@@ -277,15 +280,21 @@ async function display() {
   document.title = book.title + ' · ' + (mode !== 'guide' ? leaf.label : chapterName) + ' · Immortal Machine';
   el('chapter').textContent = mode === 'guide' ? 'Reading guide · ' + chapterName : page <= 0 ? 'Front matter' :
     id === 'cybernetics' && page >= 273 ? 'References, answers & index' : chapterName + ' · ' + chapter.title;
-  el('edition').textContent = id === 'cybernetics' ? '© 1956, 1999 The Estate of W. Ross Ashby' : '© W. Ross Ashby 1960';
+  if (id === 'wiener' && mode !== 'guide') {
+    el('chapter').textContent = page <= 0 ? 'Front matter' : page >= 97 ? 'Index' : chapterName;
+  }
+  el('edition').textContent = id === 'wiener' ? 'Norbert Wiener · © 1964 Massachusetts Institute of Technology' :
+    id === 'cybernetics' ? '© 1956, 1999 The Estate of W. Ross Ashby' : '© W. Ross Ashby 1960';
+  el('cc-note').hidden = id !== 'wiener';
+  el('archive-label').textContent = id === 'wiener' ? 'MIT Press' : 'ashby.info';
   (el('original') as HTMLAnchorElement).href = book.url + (id === 'cybernetics' ? '#page=' + leaf.sheet : '');
   (el('use-guide') as HTMLAnchorElement).href = hash(id,chapter.page,'guide');
   if (locked) focusReading(false);
   el('reflow').hidden = mode !== 'text' || locked;
   el('chapter-source').textContent = mode === 'guide' ?
-    'Reading ' + book.title + ' · ' + (id === 'brain' ? '1960' : '1956') + ' · Chapter ' + (chapterIndex+1) + ', p. ' + chapter.page + ' onwards' : '';
+    'Reading ' + book.title + ' · ' + (id === 'brain' ? 1960 : book.year) + ' · Chapter ' + (chapterIndex+1) + ', p. ' + chapter.page + ' onwards' : '';
   el('chapter-source').hidden = mode !== 'guide';
-  diagram.hidden = locked || mode === 'book' || (mode === 'text' && page !== chapter.page);
+  diagram.hidden = locked || mode === 'book' || (mode === 'text' && (page !== chapter.page || id === 'wiener'));
   diagram.open = mode === 'guide';
   diagram.ontoggle = () => { if (diagram.open && !diagram.hidden) void showPlate(id,chapterIndex); };
   if (diagram.open) void showPlate(id,chapterIndex);
@@ -314,10 +323,12 @@ async function display() {
       el('citation').textContent = 'W. Ross Ashby, Design for a Brain (1960), §' + reading.section + ', p. ' + chapter.page;
       el('commentary').textContent = reading.commentary;
     }
-    el('solution').hidden = !guide;
+    const answer = 'answer' in chapter ? chapter.answer : '';
+    el('solution').hidden = !answer;
     (el('solution') as HTMLDetailsElement).open = false;
-    el('answer').textContent = guide?.answer || '';
+    el('answer').textContent = answer;
 
+    el('try-lab').hidden = id === 'wiener';
     el('try-lab').onclick = () => {
       const variety = id === 'cybernetics' ? [6,7,8,9,10,11].includes(chapterIndex+1) : [10,11,15,16].includes(chapterIndex+1);
       (el('variety-lab') as HTMLDetailsElement).open = variety;
@@ -332,19 +343,19 @@ async function display() {
   }
   el('pdf-status').textContent = 'Opening page ' + leaf.label + '…';
   try {
-    if (id === 'cybernetics' && !introEnabled) throw new Error('Use the archive');
+    if (id !== 'brain' && !openEditions) throw new Error('Use the archive');
     if (mode === 'text') {
       el('prose').textContent = 'Opening text…';
       const type = await import('./typeset');
       if (ticket !== version) return;
-      const source = id === 'brain' ? privateText! : await type.cyberText();
+      const source = id === 'brain' ? privateText! : await type.publicText(id);
       if (ticket !== version) return;
       el('raw-md').textContent = source[page] || '';
       const prose = await type.pageText(source[page] || '{{scan}}', () => place({...spot, mode:'book'}));
       if (ticket === version) el('prose').replaceChildren(prose);
       return;
     }
-    const doc = id === 'brain' ? brain! : await cybernetics();
+    const doc = id === 'brain' ? brain! : await openScan(id);
     const pdf = await import('./pdf');
     if (ticket !== version) return;
     const element = await pdf.renderLeaf(doc,leaf);
@@ -360,7 +371,7 @@ async function display() {
     el('access-title').textContent = 'Page unavailable';
     el('load-instructions').textContent = 'This page could not be displayed. Try reloading or use the chapter guide.';
     el('get-pdf').hidden = id === 'brain';
-    (el('get-pdf') as HTMLAnchorElement).href = books.cybernetics.url + '#page=' + leaf.sheet;
+    (el('get-pdf') as HTMLAnchorElement).href = book.url + (id === 'cybernetics' ? '#page=' + leaf.sheet : '');
   }
 }
 

@@ -1,7 +1,7 @@
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import mathjaxURL from 'mathjax/es5/tex-svg.js?url';
-import type { Book } from '../../lib/ashby';
+import type { Book, OpenBook } from '../../lib/ashby';
 
 interface MathEngine {
   startup: { promise: Promise<void> };
@@ -34,10 +34,10 @@ async function equation(source:string, display:boolean) {
 }
 
 export type Pages = Record<string,string>;
-let source: Promise<Pages> | undefined;
-export function cyberText() {
-  return source ??= (async () => {
-    const response = await fetch('/ashby/edition/cybernetics.md',{mode:'same-origin'});
+const sources: Partial<Record<OpenBook,Promise<Pages>>> = {};
+export function publicText(id: OpenBook) {
+  return sources[id] ??= (async () => {
+    const response = await fetch('/ashby/edition/'+id+'.md',{mode:'same-origin'});
     if (!response.ok) throw new Error('Transcription unavailable');
     const parts = (await response.text()).split(/<!-- printed-page: (-?\d+) -->/);
     const pages: Pages = {};
@@ -46,7 +46,7 @@ export function cyberText() {
   })();
 }
 
-// Markdown comes from the two pinned editions. Treat text as untrusted and
+// Markdown comes from the pinned editions. Treat text as untrusted and
 // constrain the output to typesetting elements without links or active content.
 export async function pageText(source: string, showScan: () => void) {
   const article = document.createElement('div');

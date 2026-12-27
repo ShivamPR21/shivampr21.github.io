@@ -4,7 +4,7 @@
 # ///
 """Extract the 1999 educational edition. Run uv run scripts/ashby-cybernetics.py.
 
-Requires tmp/pdfs/cybernetics.pdf from the W. Ross Ashby Digital Archive.
+Requires content/editions/cybernetics.pdf from the W. Ross Ashby Digital Archive.
 On macOS, Vision reads the scanned answer key. Elsewhere its pages link
 back to the original. Keep the permission statement with any distribution.
 """
@@ -22,7 +22,7 @@ from pathlib import Path
 import pymupdf as fitz
 
 ROOT = Path(__file__).resolve().parents[1]
-PDF = ROOT / 'tmp/pdfs/cybernetics.pdf'
+PDF = ROOT / 'content/editions/cybernetics.pdf'
 CACHE = ROOT / 'tmp/cyber/answers'
 OUT = ROOT / 'tmp/cybernetics.json'
 SHA = '26bd434d9b5d8e430c9b6aea107983249a7196b438502d4624847ab7b8c15da6'

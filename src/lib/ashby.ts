@@ -1,4 +1,5 @@
 import cybernetics from '../../content/cybernetics.json' with { type: 'json' };
+import wiener from '../../content/wiener.json' with { type: 'json' };
 import brain from '../../content/brain.json' with { type: 'json' };
 
 export const books = {
@@ -14,10 +15,16 @@ export const books = {
     url: 'https://ashby.info/bibliography.html',
     sheets: 293, last: 286,
   },
+  wiener: {
+    title: 'God & Golem, Inc.', year: 1964, chapters: wiener,
+    description: 'If a machine learns to win by doing something its maker never imagined, who is responsible for the outcome?',
+    url: 'https://mitpress.mit.edu/9780262730112/god-and-golem-inc/',
+    sheets: 111, last: 99,
+  },
 };
 export type Book = keyof typeof books;
 export const bookIDs = Object.keys(books) as Book[];
-export const introFile = '/ashby/edition/cybernetics.pdf';
+export type OpenBook = Exclude<Book,'brain'>;
 
 export interface Leaf {
   page: number;
@@ -34,6 +41,17 @@ const front = {
 // Negative/zero page IDs identify the front matter. Positive IDs are printed folios.
 // The double-page PDF inserts extra half sheets at four signature boundaries.
 function leavesFor(id: Book) {
+  if (id === 'wiener') {
+    // The MIT Press edition has eleven preliminary sheets, including four blanks.
+    const labels = ['Cover','Title','Rights','','','Dedication','','vii','viii','ix',''];
+    const leaves: Leaf[] = [];
+    for (let sheet = 1; sheet <= books.wiener.sheets; sheet++) {
+      const page = sheet - 11;
+      const label = page <= 0 ? labels[sheet-1] : String(page);
+      if (label && ![10,70,86,94,96,100].includes(page)) leaves.push({page, label, sheet, side:'full'});
+    }
+    return leaves;
+  }
   const single = id === 'brain';
   const leaves: Leaf[] = front[id].map((label, i, items) => ({
     label, page: i + 1 - items.length,
@@ -49,4 +67,4 @@ function leavesFor(id: Book) {
   }
   return leaves;
 }
-export const leaves = { cybernetics: leavesFor('cybernetics'), brain: leavesFor('brain') };
+export const leaves = { cybernetics: leavesFor('cybernetics'), brain: leavesFor('brain'), wiener: leavesFor('wiener') };
