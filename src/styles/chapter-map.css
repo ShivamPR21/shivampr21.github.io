@@ -1,0 +1,110 @@
+#reading-column,.spread,#map-margin {min-width:0}
+#map-sheet {color:var(--ink);font:500 14px/1.55 var(--sans)}
+.map-meta,.map-kicker,#map-peek,.credit-actions {display:flex;align-items:center}
+.credit-actions {gap:clamp(15px,2vw,28px)}
+#file-label summary {cursor:pointer;color:var(--teal);font-weight:650;font-size:14px}
+#file-label>label {max-width:100%}
+#map-peek {width:min(100%,700px);margin:22px auto;gap:17px;text-align:left;border-block:1px solid var(--line);padding:12px 4px}
+#map-peek .icon {margin-left:auto}
+#map-peek strong {display:block;font:480 23px/1.05 var(--serif);letter-spacing:-.03em;margin-top:7px}
+#map-thumbnail {display:block;width:clamp(86px,22vw,145px);flex-shrink:0}
+.map-meta {justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.map-meta button {justify-content:center;width:34px;height:34px;color:var(--muted)}
+.map-meta button:hover {color:var(--accent)}
+.map-kicker,#page-focus span {color:var(--accent);font:600 11px/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.map-kicker::before {content:'';width:16px;background:currentColor;height:1.5px;margin-right:10px}
+#map-title {font-size:clamp(30px,2.3vw,37px);line-height:1.08;margin:10px 0 18px;text-wrap:balance}
+.map-stage {position:relative;isolation:isolate;background:radial-gradient(circle,color-mix(in srgb,var(--ink) 16%,transparent) .65px,transparent .9px) center/14px 14px}
+#map-art>svg,#map-thumbnail>svg {width:100%;height:auto;display:block}
+#map-art svg {animation:lay-ink .48s ease-out}
+@keyframes lay-ink {from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.map-stage .port,.idea span {display:grid;place-items:center;font:600 11px/1 var(--mono);border:1px solid var(--ink);border-radius:50%;background:var(--paper);width:23px;height:23px;flex-shrink:0}
+.map-stage .port {position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--paper);transition:box-shadow .18s}
+.map-stage .port::after {content:'';position:absolute;inset:-8px;border-radius:50%}
+.map-stage .port.selected,.idea[aria-pressed=true] span {background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.map-stage .port.selected {box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--accent)}
+.map-stage .port:hover {color:var(--paper);background:var(--ink)}
+.ideas {display:grid;grid-template-columns:1fr 1fr;column-gap:10px;margin:18px 0 12px}
+.idea {text-align:left;padding:10px 0;border-top:1px solid var(--line);width:100%;min-width:0;gap:9px}
+.idea b {font:620 13px/1.3 var(--sans);overflow-wrap:anywhere}
+.idea span {border-color:var(--line)}
+.idea[aria-pressed=true] {color:var(--accent)}
+#map-explanation {font-size:15px;color:var(--muted);line-height:1.6;min-height:4.8em}
+#page-focus {margin:16px 0 0;padding:15px 0 0;border-top:1px solid var(--line)}
+#page-focus span {color:var(--teal)}
+#page-focus p {font:440 20px/1.32 var(--serif);margin-top:8px}
+#map-margin #map-close,#map-dialog #map-enlarge {display:none}
+#map-dialog {max-width:min(92vw,760px);width:100%;max-height:92dvh;border-radius:14px}
+#map-dialog #map-sheet {padding:clamp(14px,4vw,36px)}
+#map-dialog .map-meta {border:0;padding:0}
+#map-dialog #map-title {font-size:clamp(26px,4.7vw,45px)}
+#map-dialog #map-explanation {min-height:0}
+#map-dialog .map-stage {max-width:65vh;margin:auto}
+#map-dialog .map-stage .port {width:30px;height:30px}
+#map-margin #map-sheet {display:none}
+.immersive #map-peek {margin-top:55px;width:min(648px,100% - 36px)}
+.immersive #map-margin:not([hidden])~#reading-column :is(#reflow,#guide) {margin-top:0;padding-top:0}
+@media(min-width:1080px) {
+  #reader #reading:has(#map-margin:not([hidden])) {width:min(1216px,100% - 8vw)}
+  #reading:has(#map-margin:not([hidden]))>.page-heading {max-width:none;margin-bottom:0}
+  .spread:has(#map-margin:not([hidden])) {display:grid;grid-template-columns:minmax(0,700px) minmax(320px,1fr);gap:clamp(45px,7vw,112px);align-items:start}
+  .spread #reading-column {grid-column:1;grid-row:1}
+  #map-margin {grid-column:2;grid-row:1;margin:32px 0 40px}
+  #map-margin #map-sheet {display:block}
+  #map-peek {display:none}
+  .immersive #reader #reading {padding-top:clamp(38px,6svh,90px)}
+  .immersive #map-margin {margin-top:30px}
+  .immersive #reader #reading-column #reflow,.immersive #reader #reading-column #guide {margin-top:0;padding-top:0}
+  .immersive #reader #reading-column #reflow {padding-inline:0}
+  .immersive #exit-full {right:max(10px,env(safe-area-inset-right))}
+}
+@media(min-width:1080px) and (min-height:800px) {
+  #map-margin {position:sticky;top:30px}
+}
+@media(max-width:1079px) {
+  .tools {gap:10px}
+  #reader #reading {max-width:100%}
+}
+@media(max-width:720px) {
+  #map-peek {gap:11px;padding:7px 0 8px}
+  #map-peek strong {font-size:20px}
+  #map-peek .map-kicker {font-size:9px;letter-spacing:.04em}
+  #map-peek .map-kicker::before {display:none}
+  .idea b {font-size:12px}
+  .tools {gap:6px}
+  #map-dialog .map-stage .port {width:23px;height:23px}
+}
+@media(max-width:570px) {
+  .tools {gap:0;flex-wrap:wrap;justify-content:center;column-gap:clamp(2px,1.3vw,6px)}
+  .tools #contents svg {display:none}
+  #reader .tools .switch button {padding-inline:5px}
+  #reader .tools>button:not(#contents) {min-width:27px}
+  .tools:has(#forget-file:not([hidden])) {row-gap:5px;column-gap:5px}
+  .map-kicker {font-size:10px}
+}
+@media(max-width:370px) {
+  #reader .tools {row-gap:3px}
+  #reader .tools #contents {font-size:11px}
+  #reader .tools .switch button {font-size:11px}
+  .map-kicker {letter-spacing:0}
+}
+@media(prefers-reduced-motion:reduce) {
+  #map-art svg {animation:none}
+}
+.page-heading #share-page {padding:6px}
+@media(max-width:570px) {
+  .page-heading {gap:7px}
+  .page-heading #chapter {overflow-wrap:anywhere}
+  .page-heading #original {font-size:12px}
+  #reader .tools:not(:has(#forget-file:not([hidden]))) {justify-content:space-between;column-gap:0}
+  #reader .tools:has(#forget-file:not([hidden])) #contents span {display:none}
+  #reader .tools:has(#forget-file:not([hidden])) #contents svg {display:block}
+  #reader .tools:has(#forget-file:not([hidden])) {column-gap:2px;justify-content:space-between}
+}
+@media(max-width:375px) {
+  #reader .tools #contents span {display:none}
+  #reader .tools #contents svg {display:block}
+  #reader .tools #contents {justify-content:center;min-width:24px}
+  #reader .tools:has(#forget-file:not([hidden])) #forget-file svg {display:block}
+  #reader .tools:has(#forget-file:not([hidden])) #forget-file {font-size:0;gap:0}
+}

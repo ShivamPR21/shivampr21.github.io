@@ -1,0 +1,84 @@
+<div class="share-card">
+  <div class="destination">
+    <p class="overline" id="share-kind"></p>
+    <h3 id="share-title"></h3>
+    <p id="share-detail"></p>
+  </div>
+  <div class="qr-frame">
+    <img id="share-qr" width="240" height="240" alt="QR code for the public link" hidden />
+    <p id="share-loading" role="status"></p>
+  </div>
+  <div class="share-controls">
+    <textarea id="share-url" aria-label="Public link" rows="2" readonly spellcheck="false"></textarea>
+    <div class="choices">
+      <button type="button" id="share-copy" class="primary">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M4.5 13H4a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 4 2h7a1.5 1.5 0 0 1 1.5 1.5V5"/></svg>
+        Copy link
+      </button>
+      <a id="share-download" aria-label="Download QR code as PNG" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+        Download PNG
+      </a>
+    </div>
+    <p id="share-status" role="status"></p>
+  </div>
+</div>
+
+<style>
+  .share-card {
+    display: grid;
+    grid-template-columns: min(34%, 240px) minmax(0, 1fr);
+    grid-template-areas: 'qr title' 'qr actions';
+    gap: 16px clamp(20px, 4vw, 34px);
+    align-items: center;
+  }
+  .destination { grid-area: title; align-self: end; }
+  .destination h3 { font: 480 clamp(26px, 4.5vw, 34px)/1.08 var(--serif); margin: 10px 0 4px; }
+  #share-detail, #share-loading, #share-status { font: 500 14px/1.5 var(--sans); color: var(--muted); }
+  .qr-frame {
+    grid-area: qr;
+    width: 100%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--soft);
+    text-align: center;
+  }
+  #share-qr { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+  #share-loading { padding: 18px; }
+  .share-controls { grid-area: actions; align-self: start; }
+  #share-url {
+    display: block;
+    width: 100%;
+    resize: none;
+    font: 12px/1.55 var(--mono);
+    letter-spacing: normal;
+    background: var(--soft);
+    word-break: break-all;
+    color: var(--ink);
+  }
+  .choices { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+  .choices > * {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    font: 650 14px/1.4 var(--sans);
+  }
+  .choices svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  #share-download { color: var(--teal); }
+  #share-download:hover { text-decoration: underline; }
+  #share-status { margin-top: 8px; min-height: 1.5em; color: var(--teal); }
+  @media (max-width: 635px) {
+    .share-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'qr' 'actions'; text-align: center; }
+    .qr-frame { justify-self: center; width: min(100%, 226px, 36dvh); }
+    .choices, #share-kind { justify-content: center; }
+    .choices > * { font-size: 13px; }
+  }
+  @media (max-width: 360px) {
+    .choices svg { display: none; }
+  }
+</style>

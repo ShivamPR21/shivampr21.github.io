@@ -174,7 +174,8 @@ cython_debug/
 !src/lib/
 !src/lib/**
 
-# Private reader material stays off GitHub and outside static assets.
+# Exclude credentials and working files. Only the verified encrypted edition is served.
 .local/
 .env.local
 *.ashby
+!/content/editions/brain.ashby

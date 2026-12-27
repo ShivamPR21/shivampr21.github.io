@@ -59,3 +59,47 @@ test('MIT Press transcription includes all 101 nonblank pages, attribution and l
   assert.equal(pages.length,101);
   assert.deepEqual(pages, leaves.wiener.map(l=>l.page));
 });
+
+import { createHash } from 'node:crypto';
+import { engraving, isOverview } from '../src/scripts/ashby/engravings.ts';
+
+test('chapter companions cover all three books and every folio has a distinct vector plate', () => {
+  const seen = new Set();
+  for (const [bookNo,id] of bookIDs.entries()) {
+    const maps = JSON.parse(readFileSync(new URL('../content/maps/'+id+'.json',import.meta.url),'utf8'));
+    const chapters = books[id].chapters;
+    assert.equal(maps.length,chapters.length);
+    for (const map of maps) {
+      assert.ok(map.title && map.art);
+      assert.equal(map.nodes.length,4);
+      assert.ok(map.nodes.every(n=>n.length===3 && n.every(value=>value.trim())));
+    }
+    for (const {page} of leaves[id]) {
+      const ch=Math.max(1,chapters.filter(c=>c.page<=page).length);
+      const {svg,points}=engraving(isOverview(id,page)?'network':maps[ch-1].art,ch,page,bookNo);
+      assert.equal(points.length,4);
+      assert.ok(points.every(([x,y])=>x>=10 && x<=410 && y>=10 && y<=230),id+' '+page);
+      assert.doesNotMatch(svg,/NaN|Infinity/);
+      seen.add(createHash('sha256').update(svg).digest('hex'));
+    }
+  }
+  assert.equal(seen.size,690);
+});
+
+test('every numbered chapter page in both public texts has an independent note', () => {
+  for (const [id,end] of [['cybernetics',272],['wiener',95]]) {
+    const notes=JSON.parse(readFileSync(new URL('../content/maps/'+id+'-pages.json',import.meta.url),'utf8'));
+    const pages=leaves[id].map(l=>l.page).filter(n=>n>0 && n<=end);
+    assert.deepEqual(Object.keys(notes).map(Number),pages);
+    assert.equal(new Set(Object.values(notes)).size,pages.length);
+  }
+});
+
+test('only the verified encrypted Brain file is included in the editions directory', () => {
+  const brain = readFileSync(new URL('../content/editions/brain.ashby',import.meta.url));
+  assert.equal(brain.subarray(0,8).toString(),'ASHBY01\n');
+  assert.equal(createHash('sha256').update(brain).digest('hex'),'36c40da8992f15d284494da64e589b2937852523813b25d3bf7c83a339591b51');
+  for (const ext of ['pdf','md','json']) {
+    assert.throws(()=>readFileSync(new URL('../content/editions/brain.'+ext,import.meta.url)),{code:'ENOENT'});
+  }
+});

@@ -3,6 +3,11 @@ import '@fontsource-variable/manrope';
 import '@fontsource-variable/newsreader/standard.css';
 import '@fontsource-variable/newsreader/standard-italic.css';
 import '../../../../src/styles/ashby.css';
+import '../../../../src/styles/reader-controls.css';
+import '../../../../src/styles/chapter-map.css';
+import Share from '../../../../src/components/ashby/Share.astro';
+import Turnbar from '../../../../src/components/ashby/Turnbar.astro';
+import ChapterMap from '../../../../src/components/ashby/ChapterMap.astro';
 import { bookIDs, books } from '../../../../src/lib/ashby';
 
 import Icon from '../../../../src/components/ashby/Icon.astro';
@@ -73,7 +78,7 @@ const paths = [
       </section>
       <div class="credit">
         <span>Ashby editions from the <a href="https://ashby.info/" target="_blank" rel="noopener">W. Ross Ashby Digital Archive <Icon name="external" size={14}/></a></span>
-        <button data-panel="sources">Sources &amp; rights</button>
+        <div class="credit-actions"><button data-panel="share"><Icon name="qr"/>Share library</button><button data-panel="sources">Sources &amp; rights</button></div>
       </div>
       <article class="companion" data-book="wiener">
         <a class="cover" href={introEnabled ? '#wiener/1/text' : '#wiener/1/guide'} aria-label="Open God and Golem, Inc."><Cover id="wiener" /></a>
@@ -115,8 +120,8 @@ const paths = [
           <h1 tabindex="-1" id="book-title"></h1>
         </div>
         <div class="tools">
-          <button id="forget-file" hidden><Icon name="lock" size={16}/> Lock</button>
-          <button id="contents"><Icon name="list"/>Contents</button>
+          <button id="forget-file" aria-label="Lock" hidden><Icon name="lock" size={16}/> Lock</button>
+          <button id="contents" aria-label="Contents"><Icon name="list"/><span>Contents</span></button>
           <div class="switch"><button id="mode-text">Text</button><button id="mode-book">Scan</button><button id="mode-guide">Guide</button></div>
           <button id="smaller" aria-label="Zoom out" title="Zoom out"><Icon name="minus"/></button>
           <button id="larger" aria-label="Zoom in" title="Zoom in"><Icon name="plus"/></button>
@@ -126,87 +131,88 @@ const paths = [
       </div>
       <section id="reading" class="reading wrap">
         <div class="page-heading"><span class="eyeline" id="chapter"></span><a id="original" target="_blank" rel="noopener"><span id="archive-label">ashby.info</span> <Icon name="external" size={14}/></a>
+          <button data-panel="share" id="share-page" title="Share QR code" aria-label="Share QR code"><Icon name="qr"/></button>
           <button id="expand" title="Full-screen reading" aria-label="Full-screen reading"><Icon name="expand" size={21}/></button></div>
         <button id="exit-full" aria-label="Exit full screen" title="Exit full screen" hidden><Icon name="close"/></button>
-        <section id="reflow" hidden>
-          <article id="prose"></article>
-          <details id="md-source"><summary>View page Markdown</summary><pre id="raw-md"></pre></details>
-          <div class="edition-line"><span>Machine transcription · Check notation against the scan.</span><button class="under" id="verify">Compare scan</button></div>
-        </section>
-        <div id="facsimile" hidden>
-          <div id="pdf-status" role="status"></div>
-          <div id="surface"></div>
-        </div>
-        <section id="get-copy" hidden>
-          <h2 id="access-title">Your private copy</h2>
-          <p id="load-instructions"></p>
-          <a class="primary" target="_blank" rel="noopener" id="get-pdf" href={books.cybernetics.url} hidden>Read the archive PDF <Icon name="external"/></a>
-          <form id="unlock" hidden>
-            <label id="file-label">Owner’s encrypted book (.ashby)
-              <input type="file" id="local-file" accept=".ashby"/>
-            </label>
-            <label>Username
-              <input id="account" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false"/>
-            </label>
-            <label>Password
-              <input id="password" type="password" required autocomplete="current-password"/>
-            </label>
-            <div class="cta">
-              <button id="unlock-btn" class="primary" type="submit">Unlock book</button>
-              <button id="remove" type="button" hidden>Remove saved copy</button>
+        <div class="spread">
+          <ChapterMap/>
+          <div id="reading-column">
+            <section id="reflow" hidden>
+              <article id="prose"></article>
+              <details id="md-source"><summary>View page Markdown</summary><pre id="raw-md"></pre></details>
+              <div class="edition-line"><span>Machine transcription · Check notation against the scan.</span><button class="under" id="verify">Compare scan</button></div>
+            </section>
+            <div id="facsimile" hidden>
+              <div id="pdf-status" role="status"></div>
+              <div id="surface"></div>
             </div>
-          </form>
-          <p id="file-error" role="alert"></p>
-          <p id="privacy">The encrypted book stays in this browser. Your notes and bookmarks are separate. The book locks when you leave the reader or after 15 minutes of inactivity.</p>
-          <a id="use-guide" class="under" href="#brain/1/guide">Read the free chapter guide</a>
-        </section>
-        <article id="guide">
-          <h2 id="guide-title"></h2>
-          <p id="intro"></p>
-          <div id="close-reading" hidden>
-            <blockquote><p id="excerpt"></p><footer id="citation"></footer></blockquote>
-            <p class="eyeline">A close reading</p>
-            <p id="commentary"></p>
+            <section id="get-copy" hidden>
+              <h2 id="access-title">Your private copy</h2>
+              <p id="load-instructions"></p>
+              <a class="primary" target="_blank" rel="noopener" id="get-pdf" href={books.cybernetics.url} hidden>Read the archive PDF <Icon name="external"/></a>
+              <form id="unlock" hidden>
+                <label>Username
+                  <input id="account" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false"/>
+                </label>
+                <label>Password
+                  <input id="password" type="password" required autocomplete="current-password"/>
+                </label>
+                <div class="cta">
+                  <button id="unlock-btn" class="primary" type="submit">Unlock book</button>
+                  <button id="remove" type="button" hidden>Remove saved copy</button>
+                </div>
+                <details id="file-label">
+                  <summary>Use a local file instead</summary>
+                  <label>Encrypted book (.ashby)<input type="file" id="local-file" accept=".ashby"/></label>
+                </details>
+              </form>
+              <p id="file-error" role="alert"></p>
+              <p id="privacy">The encrypted file is public. Only your browser receives your credentials and opens the book. Notes and bookmarks are stored separately without encryption. The book locks when you leave the reader or after 15 minutes of inactivity.</p>
+              <a id="use-guide" class="under" href="#brain/1/guide">Read the free chapter guide</a>
+            </section>
+            <article id="guide">
+              <h2 id="guide-title"></h2>
+              <p id="intro"></p>
+              <div id="close-reading" hidden>
+                <blockquote><p id="excerpt"></p><footer id="citation"></footer></blockquote>
+                <p class="eyeline">A close reading</p>
+                <p id="commentary"></p>
+              </div>
+              <div id="body"></div>
+              <aside><p class="eyeline">Think it through</p><p id="question"></p>
+                <details id="solution"><summary>Compare your reasoning</summary><p id="answer"></p></details>
+              </aside>
+              <div class="cta">
+                <button class="primary" id="open-chapter">Read this chapter <Icon name="arrow"/></button>
+                <button id="try-lab"><Icon name="lab"/> Try the experiment</button>
+              </div>
+            </article>
+            <details id="illustration" hidden>
+              <summary>Explore the mechanism</summary>
+              <figure>
+                <p class="eyeline">Immortal Machine · Study diagram</p>
+                <h3 id="plate-title"></h3>
+                <div id="chart"></div>
+                <div id="equation"></div>
+                <figcaption id="caption"></figcaption>
+                <details><summary>View Mermaid and LaTeX</summary><pre id="notation"></pre></details>
+              </figure>
+            </details>
+            <p id="chapter-source"></p>
+            <div class="source-line">
+              <button data-panel="sources">Sources &amp; rights</button>
+              <span id="edition"></span>
+              <p id="cc-note" hidden>Open edition from <a href="https://doi.org/10.7551/mitpress/3316.001.0001">The MIT Press</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Text reflowed by OCR. The guide is independent commentary.</p>
+            </div>
           </div>
-          <div id="body"></div>
-          <aside><p class="eyeline">Think it through</p><p id="question"></p>
-            <details id="solution"><summary>Compare your reasoning</summary><p id="answer"></p></details>
-          </aside>
-          <div class="cta">
-            <button class="primary" id="open-chapter">Read this chapter <Icon name="arrow"/></button>
-            <button id="try-lab"><Icon name="lab"/> Try the experiment</button>
-          </div>
-        </article>
-        <details id="illustration" hidden>
-          <summary>Explore the mechanism</summary>
-          <figure>
-            <p class="eyeline">Immortal Machine · Study diagram</p>
-            <h3 id="plate-title"></h3>
-            <div id="chart"></div>
-            <div id="equation"></div>
-            <figcaption id="caption"></figcaption>
-            <details><summary>View Mermaid and LaTeX</summary><pre id="notation"></pre></details>
-          </figure>
-        </details>
-        <p id="chapter-source"></p>
-        <div class="source-line">
-          <button data-panel="sources">Sources &amp; rights</button>
-          <span id="edition"></span>
-          <p id="cc-note" hidden>Open edition from <a href="https://doi.org/10.7551/mitpress/3316.001.0001">The MIT Press</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>. Text reflowed by OCR. The guide is independent commentary.</p>
         </div>
       </section>
-      <nav class="turn" aria-label="Turn pages">
-        <progress id="progress" value="0" max="1" aria-label="Reading position"></progress>
-        <div>
-          <button id="previous" aria-label="Previous"><Icon name="prev"/><span>Previous</span></button>
-          <form id="jump"><label for="page">Page</label><input id="page" autocomplete="off" aria-describedby="total" aria-label="Go to page or chapter"/><span id="total"></span></form>
-          <button id="next" aria-label="Next"><span>Next</span><Icon name="next"/></button>
-        </div>
-      </nav>
+      <Turnbar/>
     </main>
     <dialog id="panel" aria-labelledby="panel-title">
       <header><h2 id="panel-title"></h2><button aria-label="Close" id="close"><Icon name="close" size={24}/></button></header>
       <div class="panel-body">
+        <section id="share" hidden><Share/></section>
         <section id="labs" hidden><AshbyExperiments /></section>
         <section id="chapters" hidden><p id="toc-title"></p><div id="toc"></div></section>
         <section id="saved" hidden>
@@ -231,7 +237,7 @@ const paths = [
           <p>© 1956, 1999 The Estate of W. Ross Ashby. The reader shows individual pages of the original file. The complete notice and production credits remain in the front matter.</p>
           {introEnabled && <p><a href="/ashby/edition/cybernetics.md" download>Download the Cybernetics transcription (.md)</a></p>}
           <h3>Design for a Brain</h3>
-          <p>First published in 1952. The <a target="_blank" rel="noopener" href="https://ashby.info/bibliography.html">revised second edition</a> is © W. Ross Ashby 1960. The full reader is private. It opens the owner’s encrypted copy on their device. The open companion gives our own readings and examples. Brief quotations are attributed to the 1960 edition by page and section.</p>
+          <p>First published in 1952. The <a target="_blank" rel="noopener" href="https://ashby.info/bibliography.html">revised second edition</a> is © W. Ross Ashby 1960. The encrypted file is publicly downloadable. The full reader unlocks only with the owner’s credentials on their device. The open companion gives our own readings and examples. Brief quotations are attributed to the 1960 edition by page and section.</p>
           <h3>God &amp; Golem, Inc.</h3>
           <p>Norbert Wiener, The MIT Press. © 1964 Massachusetts Institute of Technology. Open access funded by the MIT Libraries Open Monograph Fund. <a href={books.wiener.url}>Publisher’s record</a> · <a href="https://doi.org/10.7551/mitpress/3316.001.0001">Open edition</a> · <a href="https://archive.org/details/mit_press_book_9780262286152">Source PDF</a>.</p>
           <p><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> permits noncommercial sharing with credit. Do not distribute adaptations under this licence. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en#s5">Disclaimer of warranties</a>. Scan shows the unmodified PDF. Text uses OCR, page markers and reflow for smaller screens. The guide, cover illustration and railway examples are independent work.</p>

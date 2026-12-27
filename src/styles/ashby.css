@@ -21,8 +21,8 @@ svg {vertical-align:middle}
 h1,h2,h3,p,figure {margin:0}
 h1,h2,h3 {font-family:var(--serif);font-weight:440;letter-spacing:-.032em;line-height:1.02}
 .wrap {width:min(1216px,100% - 2 * var(--gutter));margin-inline:auto}
-.mast,.mast nav,.brand,.shelf-actions,.credit,.cta,.reader-head,.tools,.page-heading,.turn>div,.turn form,.source-line,footer,.path div,dialog header {display:flex;align-items:center}
-.mast,.credit,.reader-head,.source-line,.page-heading,.turn>div,footer,dialog header {justify-content:space-between}
+.mast,.mast nav,.brand,.shelf-actions,.credit,.cta,.reader-head,.tools,.page-heading,.source-line,footer,.path div,dialog header {display:flex;align-items:center}
+.mast,.credit,.reader-head,.source-line,.page-heading,footer,dialog header {justify-content:space-between}
 .mast {min-height:84px;border-bottom:1px solid var(--line)}
 .brand {font:580 25px/1 var(--serif);letter-spacing:-1px;gap:11px;padding-top:4px}
 .brand svg {color:var(--accent);margin-top:-5px}
@@ -68,7 +68,7 @@ footer {border-top:1px solid var(--line);padding:29px 0 50px;color:var(--muted)}
 .reader-head h1 {font-size:25px;margin:6px 0 0 24px}
 .back {font-size:13px;display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
 .tools {gap:18px}
-.tools button,.turn button {min-height:36px}
+.tools button {min-height:36px}
 .tools .switch {background:var(--soft);padding:3px;border-radius:5px}
 .tools .switch button {padding:0 15px;min-height:31px;border-radius:4px;font-size:13px}
 .tools .switch button[aria-pressed=true] {background:var(--paper);box-shadow:0 1px 4px #0002}
@@ -94,14 +94,6 @@ footer {border-top:1px solid var(--line);padding:29px 0 50px;color:var(--muted)}
 #surface canvas {display:block;margin:auto;mix-blend-mode:multiply}
 [data-theme=night] #surface canvas {filter:invert(1);mix-blend-mode:screen}
 #pdf-status {text-align:center;color:var(--muted)}
-.turn {position:fixed;z-index:3;left:0;right:0;bottom:0;background:var(--paper);padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.turn>div {margin:auto;max-width:750px}
-.turn form {gap:12px;font-size:14px;color:var(--muted)}
-.turn input {width:65px;padding:5px 3px;text-align:center}
-progress {appearance:none;display:block;position:absolute;top:-2px;left:0;width:100%;height:3px;border:none;background:var(--line);color:var(--accent)}
-progress::-webkit-progress-bar {background:var(--line)}
-progress::-webkit-progress-value {background:var(--accent)}
-progress::-moz-progress-bar {background:var(--accent)}
 body:has(dialog[open]) {overflow:hidden}
 dialog {background:var(--paper);color:var(--ink);width:min(730px,94%);max-width:94%;border:none;border-radius:9px;padding:0;max-height:87dvh}
 dialog::backdrop {background:#15140fc0}
@@ -166,7 +158,7 @@ dialog h2 {font-size:33px;letter-spacing:-.035em}
   .paths {padding:50px 0}
   .path {gap:7px;grid-template-columns:29px auto}
   .path div {grid-column:2;grid-row:3;margin-top:5px}
-  .turn button span,.back {display:none}
+  .back {display:none}
   .reader-head h1 {margin:0;text-align:center}
   .tools {gap:15px}
   .tools .switch button {padding-inline:10px}
@@ -231,7 +223,6 @@ dialog h2 {font-size:33px;letter-spacing:-.035em}
 .immersive #reading {width:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(60px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
 .immersive #facsimile {margin:0}
 .immersive #exit-full {position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:4;border-radius:50%;padding:10px;background:var(--paper);border:1px solid var(--line)}
-.immersive .turn {padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
 .immersive #surface {padding-top:6px}
 #reflow,#illustration,#chapter-source {max-width:700px;margin:26px auto}
 #prose {font:410 calc(22px * var(--zoom,1))/1.62 var(--serif);overflow-wrap:anywhere;letter-spacing:.002em}

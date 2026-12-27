@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+---
+<nav class="turn" aria-label="Turn pages" hidden>
+  <button id="recall" title="Show reading controls" aria-label="Show reading controls" aria-controls="dock" tabindex="-1">
+    <progress id="progress" value="0" max="1" aria-label="Reading position"></progress>
+  </button>
+  <div id="dock">
+    <div class="turn-actions">
+      <button id="previous" aria-label="Previous" title="Previous (←)"><Icon name="prev" size={21}/><span>Previous</span></button>
+      <form id="jump"><label for="page">Page</label><input id="page" autocomplete="off" aria-describedby="total" aria-label="Go to page or chapter"/><span id="total"></span></form>
+      <button id="next" aria-label="Next" title="Next (→)"><span>Next</span><Icon name="next" size={21}/></button>
+      <div class="turn-extra">
+        <button id="map-action" title="Explore chapter map" aria-label="Explore chapter map"><Icon name="map" size={20}/></button>
+        <button id="pin-turn" title="Keep controls visible" aria-pressed="false" aria-label="Keep controls visible"><Icon name="pin" size={18}/></button>
+      </div>
+    </div>
+    <div class="rail">
+      <span id="ticks" aria-hidden="true"></span>
+      <input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="Browse pages"/>
+      <output hidden id="preview" for="seek"></output>
+    </div>
+  </div>
+</nav>

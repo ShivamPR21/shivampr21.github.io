@@ -1,0 +1,58 @@
+.turn {
+  --read:0%;
+  position:fixed;inset:auto 0 0;z-index:7;
+  display:flex;justify-content:center;pointer-events:none;
+  padding:0 max(10px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+}
+#dock {
+  width:min(100%,638px);padding:6px 19px 2px;
+  background:var(--paper);background:color-mix(in srgb,var(--paper) 94%,transparent);
+  backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);
+  border:1px solid var(--line);border-radius:20px;pointer-events:auto;
+  box-shadow:0 12px 30px -8px #31281724,0 2px 4px #3128170b;
+  transition:opacity .22s ease,transform .3s cubic-bezier(.25,.8,.25,1);
+}
+.turn-actions,.turn-extra,.turn form {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.turn-actions>button,.turn-extra button {min-height:40px;min-width:38px;justify-content:center}
+.turn-actions>button {min-width:96px;font-size:13px}
+.turn-extra {gap:1px;border-left:1px solid var(--line);padding-left:9px}
+.turn-extra button {color:var(--muted)}
+.turn-extra button:hover,#pin-turn[aria-pressed=true] {color:var(--accent)}
+#pin-turn[aria-pressed=true] svg {fill:color-mix(in srgb,var(--accent) 25%,transparent)}
+.turn form {color:var(--muted);font:620 13px/1 var(--sans)}
+.turn input#page {text-align:center;padding:6px 2px;border:1px solid var(--line);color:var(--ink);border-radius:7px;width:66px;font:600 14px var(--mono);background-color:var(--paper)}
+#total {white-space:nowrap}
+.rail {position:relative;height:23px;display:flex;align-items:center}
+#ticks {position:absolute;pointer-events:none;inset:auto 7px;height:3px}
+#ticks i {position:absolute;top:-1.5px;width:1px;height:6px;background:var(--muted);opacity:.65}
+#seek {appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:pan-y;padding:0;margin:0;width:100%;height:100%;border:none;background:transparent}
+.rail::before {content:"";height:3px;position:absolute;left:7px;right:7px;border-radius:3px;pointer-events:none;background:linear-gradient(to right,var(--accent) var(--read),var(--line) var(--read))}
+#seek::-webkit-slider-thumb {appearance:none;width:14px;height:14px;position:relative;border:2px solid var(--paper);border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#seek::-moz-range-thumb {width:11px;height:11px;border:2px solid var(--paper);border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#preview {position:absolute;pointer-events:none;bottom:calc(100% + 56px);left:50%;transform:translateX(-50%);border-radius:10px;padding:9px 15px;color:var(--paper);background:var(--ink);width:max-content;max-width:100%;font:600 13px/1.5 var(--sans);text-align:center}
+#recall {position:absolute;bottom:0;width:140px;height:calc(40px + env(safe-area-inset-bottom));justify-content:center;opacity:0;transition:opacity .24s ease;pointer-events:none}
+#progress {appearance:none;display:block;border:0;border-radius:3px;background:var(--line);overflow:hidden;width:76px;height:4px;margin-top:6px;color:var(--accent)}
+#progress::-webkit-progress-bar {background:var(--line)}
+#progress::-webkit-progress-value {background:var(--accent)}
+#progress::-moz-progress-bar {background:var(--accent)}
+.turn.tucked #dock {opacity:0;transform:translateY(calc(110% + env(safe-area-inset-bottom) + 16px));pointer-events:none}
+.turn.tucked #recall {opacity:.8;pointer-events:auto}
+.immersive #exit-full {transition:opacity .22s}
+.immersive.quiet #exit-full:not(:focus-visible):not(:hover) {opacity:.08}
+#reader #reading {padding-bottom:calc(114px + env(safe-area-inset-bottom))}
+#toast:not(:empty) {bottom:calc(111px + env(safe-area-inset-bottom))}
+@media(max-width:620px) {
+  #dock {padding:4px 11px 2px;border-radius:16px}
+  .turn form,.turn-actions {gap:6px}
+  .turn-actions>button {min-width:34px}
+  .turn-actions>button span {display:none}
+  .turn-extra {padding-left:4px}
+  .turn input#page {font-size:16px;width:56px}
+  .turn form {font-size:12px}
+  .rail {height:26px}
+}
+@media(max-width:390px) {
+  #jump label {position:absolute;clip-path:inset(50%)}
+  .turn-extra button {min-width:33px}
+  .turn input#page {width:50px}
+}

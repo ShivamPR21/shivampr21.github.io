@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+---
+<aside id="map-margin" aria-label="Chapter map" hidden>
+  <button id="map-peek" aria-label="Explore chapter map" aria-haspopup="dialog">
+    <span id="map-thumbnail" aria-hidden="true"></span>
+    <span><small class="map-kicker"></small><strong></strong></span>
+    <Icon name="expand" size={17}/>
+  </button>
+  <div id="map-sheet">
+    <div class="map-meta">
+      <span class="map-kicker"></span>
+      <button id="map-enlarge" title="Enlarge chapter map" aria-label="Enlarge chapter map" aria-haspopup="dialog"><Icon name="expand" size={17}/></button>
+      <button id="map-close" title="Close chapter map" aria-label="Close chapter map"><Icon name="close" size={22}/></button>
+    </div>
+    <h2 id="map-title"></h2>
+    <div class="map-stage">
+      <div id="map-art" aria-hidden="true"></div>
+      {Array.from({length:4},(_,i)=><button class="port" tabindex="-1" aria-hidden="true" data-concept={i}>{i+1}</button>)}
+    </div>
+    <div class="ideas" role="group" aria-label="Choose an idea">
+      {Array.from({length:4},(_,i)=><button class="idea" data-concept={i}><span>{i+1}</span><b></b></button>)}
+    </div>
+    <p id="map-explanation" aria-live="polite"></p>
+    <div id="page-focus"><span></span><p></p></div>
+  </div>
+</aside>
+<dialog id="map-dialog" aria-labelledby="map-title"></dialog>

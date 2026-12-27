@@ -1,0 +1,210 @@
+[
+  {
+    "title": "The limits of analogy",
+    "art": "wave",
+    "nodes": [
+      [
+        "Finite questions",
+        "What can a person know or control? A modest question lets us investigate claims about knowledge and power.",
+        "knowledg power worship claim absolut control theolog investig"
+      ],
+      [
+        "Human purposes",
+        "Communication can change what people know. Ethics asks which ends justify using that knowledge to act.",
+        "communicat control purpose ethic normativ evalu techniqu"
+      ],
+      [
+        "Forbidden pairs",
+        "Comparing people with machines risks offending a sense of human dignity. That discomfort deserves scrutiny too.",
+        "prejudic dignit compar blasphem tabu heret machin ceremon"
+      ],
+      [
+        "Absolute claims",
+        "Calling a power infinite may express reverence while leaving its actual extent unclear.",
+        "omnipot omniscien infin superlativ paradox reveren analog limit anatom"
+      ]
+    ]
+  },
+  {
+    "title": "Learning to beat the maker",
+    "art": "loop",
+    "nodes": [
+      [
+        "A test of success",
+        "A learning machine changes how it responds to experience. A game’s rules supply a test of whether performance improves.",
+        "learn samuel checker rule criteri perform merit success improv"
+      ],
+      [
+        "The rival maker",
+        "If a maker knows every possible outcome, can a contest with the maker’s own creation carry any suspense?",
+        "creator creature god devil conflict omniscien omnipot job invent"
+      ],
+      [
+        "A score for moves",
+        "A player can rank legal moves by how many pieces it keeps or how much room it gains.",
+        "legal move piece mobil command chess stage"
+      ],
+      [
+        "Revising scores",
+        "Use the results of whole games to revise the weights on each feature. Familiar tricks may then stop working.",
+        "weight rigid record config strat opponent polic win merit game"
+      ]
+    ]
+  },
+  {
+    "title": "What a copy inherits",
+    "art": "signal",
+    "nodes": [
+      [
+        "Inheriting change",
+        "A variation can persist when the changed copy becomes the model for a later generation.",
+        "heredit darwin generat evolut variat select reproduc archetyp"
+      ],
+      [
+        "Working likeness",
+        "A replacement circuit can do the original’s work even when its parts occupy different positions.",
+        "image pictori operat likeness circuit embod function"
+      ],
+      [
+        "Signal history",
+        "A transducer turns incoming signals into outgoing ones. Earlier inputs can shape its present response.",
+        "transduc input output messag signal sequenc linear frequen"
+      ],
+      [
+        "Noise as a test",
+        "Send a rich range of random signals through a device. The responses carry clues to its construction.",
+        "shot random statistic generator noise reconstruct pattern mathematic paraphras"
+      ]
+    ]
+  },
+  {
+    "title": "How to rebuild behaviour",
+    "art": "grid",
+    "nodes": [
+      [
+        "Simple parts",
+        "Apply the same input to several components. Scale their outputs and add them to build a more complicated response.",
+        "multipl add constant sum compon potentiomet series transform"
+      ],
+      [
+        "Separate traces",
+        "Choose components whose outputs have unit mean square and whose pairwise products average to zero under the test signal.",
+        "orthogon normal repertor polynom hermite laguerre unit product"
+      ],
+      [
+        "Measuring a share",
+        "Feed a component and the unknown device the same signal. The average product of their outputs estimates the component’s weight.",
+        "coefficien averag time black white theorem probab distribut"
+      ],
+      [
+        "The next copy",
+        "Measured weights can set up a new device. If it becomes the next model, copying errors may persist.",
+        "reproduc pattern variat replica hered analog multiply duplic inherit"
+      ]
+    ]
+  },
+  {
+    "title": "The danger of obedience",
+    "art": "balance",
+    "nodes": [
+      [
+        "Power for sale",
+        "Wiener compares the sale of sacred authority with an inventor’s choice to sell a powerful machine for private gain.",
+        "sorcer simon magus mass miracle profit church sin power"
+      ],
+      [
+        "Passing the blame",
+        "A supervisor who welcomes unquestioning obedience may also want to disown the consequences of an order.",
+        "responsib gadget subordin power master slave objectiv decis"
+      ],
+      [
+        "Literal wishes",
+        "A wish can come true through a terrible accident. A victory condition can likewise omit the survival of the winners.",
+        "wish magic paw victory rule war surviv broom jinni catastroph"
+      ],
+      [
+        "Time to intervene",
+        "Watching intermediate results gives people a chance to reconsider a goal while they can still change course.",
+        "feedback control goal danger foresight failsafe risk moral prolong intellig"
+      ]
+    ]
+  },
+  {
+    "title": "Sharing the work",
+    "art": "network",
+    "nodes": [
+      [
+        "Dividing tasks",
+        "A fast calculation and an interpretation of an ambiguous sentence call for different abilities. Choose who handles each.",
+        "fast uniform comput brain neuron idea vague"
+      ],
+      [
+        "Touch returns",
+        "Muscle signals can drive an artificial hand. Finger pressure sensors can send information back through vibrations against the skin.",
+        "prosthe limb hand muscle finger pressur touch sensat nervous"
+      ],
+      [
+        "The human critic",
+        "A translation program can suggest several readings. A linguist can use the wider context to select one.",
+        "translat critic expert linguist intelligib grammatic diagnos"
+      ],
+      [
+        "Revisable goals",
+        "A policy that once kept a society stable may need revision as new inventions change its circumstances.",
+        "social invent society polic develop rigid homeosta reconsider tactic"
+      ]
+    ]
+  },
+  {
+    "title": "When measurements change meaning",
+    "art": "branch",
+    "nodes": [
+      [
+        "Borrowing methods",
+        "The success of mathematical physics encouraged social scientists to borrow formulas. Which habits of observation came with them?",
+        "sociolog econom mathematic physic scient method cybernet"
+      ],
+      [
+        "The observer",
+        "A measurement depends on how the observer sets up the experiment. Even familiar physical quantities need careful definitions.",
+        "observ experiment newton einstein relativity quant measur concept"
+      ],
+      [
+        "A shifting record",
+        "A substitute for steel can change the meaning of decades of production figures, even if every figure is accurate.",
+        "steel demand quantit data inventor produc technique supply chang"
+      ],
+      [
+        "Testing analogies",
+        "Wiener favours testing ideas under steadier conditions before using them to reason about markets or society.",
+        "market fluctu mandelbrot biolog societ analog politic ethic caution"
+      ]
+    ]
+  },
+  {
+    "title": "Who makes what?",
+    "art": "spiral",
+    "nodes": [
+      [
+        "One inquiry",
+        "Wiener links the essays by asking what different acts of creation have in common.",
+        "essay unit theme creativ activ concept"
+      ],
+      [
+        "The Prague Golem",
+        "In the legend a rabbi makes the Golem. Wiener sees an echo of that figure in a modern machine.",
+        "golem rabbi prague modern counterpart machin"
+      ],
+      [
+        "Kinds of maker",
+        "God, people and machines enter the same comparison. Their powers can still differ.",
+        "god man machin separat piec creativ head"
+      ],
+      [
+        "The title",
+        "The abbreviation at the end of the title playfully places an unlikely group of makers in business together.",
+        "inc book call author libert god golem"
+      ]
+    ]
+  }
+]

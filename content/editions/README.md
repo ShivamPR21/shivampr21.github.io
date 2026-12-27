@@ -17,3 +17,7 @@ Norbert Wiener, *God & Golem, Inc. A Comment on Certain Points where Cybernetics
 [Publisher](https://mitpress.mit.edu/9780262730112/god-and-golem-inc/) · [Open edition](https://doi.org/10.7551/mitpress/3316.001.0001) · [Deposited PDF](https://archive.org/details/mit_press_book_9780262286152) · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) · [Disclaimer of warranties](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en#s5)
 
 The licence allows noncommercial sharing with attribution and necessary technical formatting changes. It does not permit sharing adaptations. The transcription reflows print lines and marks pages. The scan retains the original layout. No endorsement by the author or publisher is implied.
+
+## Design for a Brain
+
+W. Ross Ashby, revised second edition, 1960. © W. Ross Ashby 1960. [Archive catalogue](https://ashby.info/bibliography.html). The owner’s encrypted file is outside the software licence. The public guide is independent commentary. No grant to redistribute the decrypted book is implied.

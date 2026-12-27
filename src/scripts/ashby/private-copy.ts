@@ -1,5 +1,4 @@
-// Only authenticated ciphertext is persistent. There is no remote storage, account,
-// password reset, fixed password or bundled copy of Design for a Brain.
+// The static file contains only authenticated ciphertext. Credentials stay in the browser.
 const heading = new TextEncoder().encode('ASHBY01\n');
 type Bytes = Uint8Array<ArrayBuffer>;
 

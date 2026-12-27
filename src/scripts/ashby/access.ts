@@ -10,9 +10,12 @@ const password = el('password') as HTMLInputElement;
 const submit = el('unlock-btn') as HTMLButtonElement;
 const error = el('file-error');
 let attempt = 0;
+let download: AbortController | undefined;
 
 export function clearAccess() {
   attempt++;
+  download?.abort();
+  download = undefined;
   form.reset();
   form.onsubmit = null;
   el('remove').onclick = null;
@@ -33,22 +36,22 @@ export async function askForCopy(ready: (doc: PDFDocumentProxy, pages: Record<st
   }
   let saved: Blob | undefined;
   try { saved = await storedCopy('read'); }
-  catch { if (token === attempt) toast('Browser storage unavailable. Select the encrypted file to unlock.'); }
+  catch { if (token === attempt) toast('Local storage unavailable. The encrypted file can still be opened.'); }
   if (token !== attempt) return;
   function fields() {
     form.hidden = false;
     el('file-label').hidden = !!saved;
-    picker.required = !saved;
+    picker.required = false;
     el('remove').hidden = !saved;
     el('load-instructions').textContent = saved
       ? 'Sign in to unlock the encrypted copy on this device.'
-      : 'The full book is for the site owner. On a new device, select the encrypted copy once, then enter your credentials.';
+      : 'Sign in to read the owner’s edition. This browser will download the encrypted book (19 MB) and unlock it on your device.';
     submit.disabled = false;
     submit.textContent = 'Unlock book';
   }
   fields();
   el('remove').onclick = async () => {
-    if (!confirm('Remove this browser’s copy? You will need the original encrypted file to sign in again.')) return;
+    if (!confirm('Remove this browser’s copy? Signing in again will download the encrypted file.')) return;
     try {
       await storedCopy('remove');
       if (token !== attempt) return;
@@ -61,8 +64,8 @@ export async function askForCopy(ready: (doc: PDFDocumentProxy, pages: Record<st
   form.onsubmit = async event => {
     event.preventDefault();
     if (submit.disabled) return;
-    const file = saved || picker.files?.[0];
-    if (!file || file.size > 25 * 1024 * 1024) {
+    let file = saved || picker.files?.[0];
+    if (file && file.size > 25 * 1024 * 1024) {
       error.textContent = 'Select the encrypted .ashby file.';
       return;
     }
@@ -70,6 +73,24 @@ export async function askForCopy(ready: (doc: PDFDocumentProxy, pages: Record<st
     password.value = '';
     error.textContent = '';
     submit.disabled = true;
+    if (!file) {
+      submit.textContent = 'Downloading encrypted book…';
+      download = new AbortController();
+      try {
+        const response = await fetch('/ashby/edition/brain.ashby', {
+          signal:download.signal, mode:'same-origin', credentials:'omit', redirect:'error',
+        });
+        if (!response.ok) throw new Error('Missing encrypted edition');
+        file = await response.blob();
+      } catch {
+        if (token !== attempt) return;
+        fields();
+        error.textContent = 'Download failed. Try again or select your encrypted file below.';
+        return;
+      }
+      if (token !== attempt) return;
+      download = undefined;
+    }
     submit.textContent = 'Unlocking…';
     try {
       const bytes = await decrypt(file, credentials);
@@ -83,7 +104,7 @@ export async function askForCopy(ready: (doc: PDFDocumentProxy, pages: Record<st
       if (token !== attempt) { await doc.loadingTask.destroy(); return; }
       if (!saved) {
         try { await storedCopy('add',file); }
-        catch { toast('Could not save on this device. Re-select your file next time.'); }
+        catch { toast('Local storage unavailable. You may need to download the book again.'); }
       }
       if (token !== attempt) { await doc.loadingTask.destroy(); return; }
       ready(doc,pages);

@@ -1,0 +1,142 @@
+[
+  {
+    "title": "A language for behaviour",
+    "art": "wave",
+    "nodes": [
+      ["Observation", "Track a pendulum’s sideways position and the voltage in a circuit at equal time intervals.", "study behaviour variabl position wheel circuit physical"],
+      ["Pattern", "After rescaling the axes, the two traces may show the same rhythm of oscillation.", "form regular oscill physics mechan propert relation"],
+      ["Possibilities", "Imagine a trace that doubles in height every second. A theory can describe it before anyone builds the device.", "possib machine actual exist geometr represent theory"],
+      ["Explanation", "To explain a steady rhythm, identify what prevents the growing rhythm and other alternatives.", "control complex system information energy particular restrict"]
+    ]
+  },
+  {
+    "title": "Paths through change",
+    "art": "orbit",
+    "nodes": [
+      ["Starting set", "Write the numbers zero through four in a circle. These five positions are the operands.", "operand element integer number set position"],
+      ["One step", "Draw an arrow from each number to the one two places clockwise. Three now points to zero.", "transform change operator single arrow graph transition"],
+      ["Two steps", "Follow two arrows from each starting point. The resulting rule moves four places clockwise in one go.", "power repeat twice product appl eliminat double"],
+      ["Inverse", "Each position has one incoming arrow, so moving two places anticlockwise recovers the preceding position.", "invers different unique identity identical point closed"]
+    ]
+  },
+  {
+    "title": "Motion in phase space",
+    "art": "spiral",
+    "nodes": [
+      ["Variables", "For a cart attached to a spring, measure signed displacement from the centre and signed velocity.", "variabl dynamic position velocity change pendulum"],
+      ["State vector", "Write both readings in a fixed order. Each pair marks one point on a two-dimensional chart.", "vector point state dimension value component"],
+      ["Trajectory", "Plot the next pair after each tick. A lightly damped cart traces a spiral towards the centre.", "traject graph next time successiv equation phase"],
+      ["Prediction", "If two paths meet at the same full state, their futures must agree under the same fixed rule.", "determin single transform machine system behaviour repeat"]
+    ]
+  },
+  {
+    "title": "Tracing a connection",
+    "art": "loop",
+    "nodes": [
+      ["Input", "On an electric bicycle, the assist setting selects how strongly the motor responds to a pedal stroke.", "input parameter transduc transform switch machine"],
+      ["Coupling", "The rider supplies pedal force. A sensor turns that force into a signal for the motor.", "coupl output join connect effect part diagram"],
+      ["Return path", "As the motor speeds up the bicycle, the rider may ease off, changing the next sensor reading.", "feedback circuit immediat affect whole action react"],
+      ["Independence", "Disconnect the motor. A speed display can still follow the wheel without influencing it.", "independ reducib subsystem local isolat system large"]
+    ]
+  },
+  {
+    "title": "What stays fixed?",
+    "art": "balance",
+    "nodes": [
+      ["Fixed point", "A stopped clock shows the same time at every observation. Its display is at equilibrium.", "equilib unchang invariant state transform condition"],
+      ["Cycle", "A working minute hand returns to its starting angle each hour. A whole sequence of positions repeats.", "cycle repeat traject return continu change"],
+      ["Stable region", "If every step from a set of positions stays inside that set, the set itself persists.", "region set stabl within displac disturb"],
+      ["A part can veto", "Even with a motionless hour hand, a moving second hand rules out equilibrium of the entire clock.", "part whole veto condition coupl homeostat needle"]
+    ]
+  },
+  {
+    "title": "Inside a hidden counter",
+    "art": "branch",
+    "nodes": [
+      ["Record", "A ticket gate beeps on every third entry. Record each push and the sound that follows.", "protocol observ input output experiment record sequenc"],
+      ["Hidden state", "The first two pushes are silent. A third produces a beep, revealing that the gate kept count.", "inaccess memor earlier state hidden incomplet variabl"],
+      ["Relabelling", "Replace the counter values with colours. If every transition still matches, the two descriptions are isomorphic.", "isomorph label correspond identic equival diagram machine"],
+      ["Simplification", "Grouping all silent readings together loses predictive power. Check whether a proposed grouping preserves the next observable result.", "homomorph model simplif part distinguish lattice box"]
+    ]
+  },
+  {
+    "title": "When choices collapse",
+    "art": "grid",
+    "nodes": [
+      ["Distinctions", "A die has six possible scores. An observer who sees only odd or even can distinguish two results.", "variety distinguish element observ set number differ"],
+      ["Freedom", "Two independently rolled dice admit thirty-six ordered pairs. List the pairs in a six-by-six grid.", "vector combin independ component freedom possibil"],
+      ["Constraint", "If the dice must total seven, only six cells remain. Knowing either face fixes its partner.", "constraint restrict predict law inform degree"],
+      ["Loss of variety", "Replace each allowed pair with its sum. All six now give seven, and the earlier distinctions disappear.", "decay experience transform machine initial state diminish"]
+    ]
+  },
+  {
+    "title": "Reconstructing a message",
+    "art": "signal",
+    "nodes": [
+      ["Encoding", "A beacon sends one short pulse for north and two short pulses for south.", "cod message original represent letter transform form"],
+      ["Timing", "Without a gap between messages, two north signals look exactly like one south signal.", "delay step time sequenc transmit successiv channel"],
+      ["Decoding", "Add a long pause after each direction. A receiver can count pulses between pauses and recover the message.", "invert recover inverse restor decod transduc output"],
+      ["Interference", "A second beacon using the same timing can add pulses. Test whether the combined signal still has a unique interpretation.", "interfer input parameter variet pass system combin"]
+    ]
+  },
+  {
+    "title": "Forecasting the next move",
+    "art": "network",
+    "nodes": [
+      ["Transitions", "Watch a beetle travel between two leaves. Tally where it goes next, including the times it stays put.", "transit state step frequenc insect move probabil"],
+      ["Markov model", "Estimate separate odds for each leaf. Check whether knowing the previous leaf improves prediction once the current leaf is known.", "markov chain earlier depend matrix stochastic sequence"],
+      ["Equilibrium", "A population can keep the same proportions on both leaves while individual beetles continue to move between them.", "equilib distribut population proportion long bank component"],
+      ["Entropy", "Next moves are hardest to predict when staying and crossing are equally likely from either leaf.", "entropy shannon bit inform uncertainty noise channel"]
+    ]
+  },
+  {
+    "title": "Defences against change",
+    "art": "balance",
+    "nodes": [
+      ["Vital quantity", "For a nesting bird, focus on the temperature of the eggs and the range in which embryos develop.", "essential variabl temperature survival limit state organism"],
+      ["Disturbance", "Sunlight, gusts and cold rain can push egg temperature in different directions.", "disturb environment outside cause source variet"],
+      ["Passive defence", "A sheltered nest softens the effect of a gust before the bird makes any movement.", "passive block defence protect shell effect flow"],
+      ["Active defence", "The bird can sit on the eggs in cold weather and shade them in heat. Each response fits a different threat.", "activ regulat action operation information mechan brain"]
+    ]
+  },
+  {
+    "title": "How many corrections?",
+    "art": "grid",
+    "nodes": [
+      ["Disturbance rows", "Imagine a printer whose paper can slip one millimetre left, stay centred or slip one millimetre right.", "disturb row move game play possib case"],
+      ["Response columns", "Give the printer two corrections of one millimetre each. Label one column left and the other right.", "column response select choice regulator table"],
+      ["Outcomes", "In every cell, add the slip and the correction. Neither correction keeps an already centred sheet aligned.", "outcome element pattern target effect value"],
+      ["Required variety", "Add a third option to leave the sheet alone. Perfect alignment also requires detecting which slip occurred.", "requisite variety law information control channel noise"]
+    ]
+  },
+  {
+    "title": "Finding a workable setting",
+    "art": "loop",
+    "nodes": [
+      ["Error signal", "A robot’s steering controller receives just one signal whenever its wheels cross the edge of a painted track.", "error sensor restrict goal inform disturb"],
+      ["Random trial", "Each departure triggers a fresh choice of steering sensitivity from several available settings.", "markov probabil random step change switch input"],
+      ["Retention", "While the robot stays on track, it keeps the current setting. Successful trials therefore last longer.", "equilib stable homeostat retain state success regulator"],
+      ["Retest", "A sharper bend may expose a weakness in that setting. A new error starts the search again.", "regulat traject determinate machine movement control strateg"]
+    ]
+  },
+  {
+    "title": "Design as selection",
+    "art": "branch",
+    "nodes": [
+      ["Repeated demands", "A ferry dispatcher faces many possible sequences of passenger arrivals across a week.", "repeat disturb grand time vector sequence large"],
+      ["Regularity", "Commuters bunch around shift changes. Such constraints narrow the range of schedules worth testing.", "constraint variety frequen pattern system possible"],
+      ["Design choice", "Choose a rule for adding departures when queues grow. Each candidate rule covers a whole family of weeks.", "design regulat response machine input behaviour"],
+      ["Group tests", "If every hourly schedule fails at rush hour, one finding eliminates a whole group of candidates.", "select group stage dichotom reducib component duration"]
+    ]
+  },
+  {
+    "title": "Where amplification comes from",
+    "art": "wave",
+    "nodes": [
+      ["Small input", "A stagehand presses a button to raise a heavy theatre curtain. Compare finger effort with the work of lifting.", "amplif input output power operator scale control"],
+      ["Extra supply", "Trace the lifting energy to the motor’s supply. The button determines when that energy becomes available.", "energy supply source supplement reservoir available"],
+      ["Two stages", "A coach designs a practice routine. The player then uses feedback from thousands of strokes to refine a serve.", "stage regulat select method direct design process"],
+      ["Information", "Practice supplies details the coach never specified. Ask which parts of a skill depend on information gathered during learning.", "brain gene pattern capacit intellig inform organism"]
+    ]
+  }
+]

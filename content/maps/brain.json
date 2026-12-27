@@ -1,0 +1,222 @@
+[
+  {
+    "title": "Practice leaves a trace",
+    "art": "loop",
+    "nodes": [
+      ["First trial", "Record how hard the rider squeezes and how far the bicycle travels before stopping.", "behav reaction response movement act observ"],
+      ["Consequence", "A sudden stop gives the rider evidence about the force of these brakes.", "effect result stimul experienc environment disturb"],
+      ["Adjustment", "A smaller squeeze next time suggests that experience changed the relation between the cue and the action.", "adapt learn modif change mechanism nerv"],
+      ["Retest", "Use several matched runs to separate a persistent improvement from variation in the road.", "repeat trial improv condition compar train"]
+    ]
+  },
+  {
+    "title": "From readings to paths",
+    "art": "orbit",
+    "nodes": [
+      ["Choose axes", "Give each quantity a scale so two observers can place the same reading on a chart.", "variabl measur observ dial quantit scale"],
+      ["Locate a point", "An angle and a signed speed together locate the pendulum at one instant.", "state valu instant coordin point posit"],
+      ["Trace a path", "Plot successive readings in order. Arrows distinguish the outward swing from the return.", "phase line successi behav time motion"],
+      ["Compare paths", "If paths cross and depart in different directions, check whether a relevant variable is missing.", "determin trajectori differ predict system field"]
+    ]
+  },
+  {
+    "title": "Heat across a boundary",
+    "art": "balance",
+    "nodes": [
+      ["Draw a boundary", "Start with the animal’s skin. Heat can cross this boundary even while the animal rests.", "organism animal environment body boundary surround"],
+      ["Measure exchange", "Equal heat gains and losses can leave temperature unchanged despite a continuous exchange.", "temperature heat chang measur quantit constant"],
+      ["Follow movement", "A step towards shelter changes the sunlight reaching the animal and therefore its next temperature reading.", "movement act effect reaction stimul position"],
+      ["Check survival", "A useful refuge must be within reach before body temperature crosses a dangerous limit.", "essential limit surviv lethal physiolog range"]
+    ]
+  },
+  {
+    "title": "After the push",
+    "art": "wave",
+    "nodes": [
+      ["Rest", "At equilibrium the marble can remain where it is for as long as conditions hold.", "equilibri rest position motion state constant"],
+      ["Displace", "Move it the same short distance to either side, then release it without a shove.", "displac disturb small move initial change"],
+      ["Watch the force", "On either slope of a bowl the restoring force points towards the bottom.", "force direction return effect oppos feedback"],
+      ["Track the peaks", "Successive turning points reveal whether the swings narrow, persist or grow.", "stabil diverg converg oscillat amplitud friction"]
+    ]
+  },
+  {
+    "title": "Several limits at once",
+    "art": "grid",
+    "nodes": [
+      ["Set the ranges", "Mark the lowest and highest tolerable values for each quantity before the runner starts.", "essential variabl limit physiolog range value"],
+      ["Raise the pace", "Increasing speed tests how much extra demand the runner can absorb.", "disturb environment chang activ exert increas"],
+      ["Trace responses", "Ask which change in breathing or circulation helps keep a particular blood measurement in range.", "blood coordin respir heart regul homeosta"],
+      ["Find the breach", "Check each reading separately. A safe average can hide a dangerous excursion in one variable.", "surviv adapt stabil maintain condition normal"]
+    ]
+  },
+  {
+    "title": "One door, many motions",
+    "art": "branch",
+    "nodes": [
+      ["Initial state", "Note both the angle and speed when the hand leaves the door.", "state initial position velocity variabl value"],
+      ["Spring force", "Opening the door farther increases the closing pull in a simple spring model.", "force chang motion spring effect direct"],
+      ["Damping", "The closer resists fast movement more strongly. Turn its screw to alter that resistance.", "paramet alter resist field constant condition"],
+      ["Test the rule", "Release the door from several angles to discover which motions the new setting affects.", "behav observ experiment system differ compar"]
+    ]
+  },
+  {
+    "title": "Two speeds of correction",
+    "art": "loop",
+    "nodes": [
+      ["Course error", "Measure the boat’s distance from the centre and keep track of which side it occupies.", "error variabl disturb direct environment state"],
+      ["Steer", "The current setting determines how much rudder movement follows a given error.", "feedback reaction respond effect regul action"],
+      ["Detect a breach", "A second check asks whether the boat has crossed either edge of the channel.", "limit critical essential threshold transgress region"],
+      ["Revise the rule", "After a breach, try a different steering response and allow time for its effect to appear.", "ultrastab step mechan parameter trial switch"]
+    ]
+  },
+  {
+    "title": "Following one magnet",
+    "art": "network",
+    "nodes": [
+      ["Displacement", "A magnet’s position gives the other units a signal that varies in size and direction.", "magnet deflect position mov displacement needle"],
+      ["Signed inputs", "Two large signals can cancel if their connections give them opposite effects.", "current input electric connect oppos negat posit"],
+      ["Switch contact", "Near a travel limit the uniselector can move to a contact that changes a connection’s strength.", "uniselect switch contact critical relay step"],
+      ["Settled pattern", "Compare the magnet traces with the switch record to see which settings withstand another disturbance.", "homeostat unit trace record stabil disturb"]
+    ]
+  },
+  {
+    "title": "What persists after practice?",
+    "art": "signal",
+    "nodes": [
+      ["Baseline", "Record several ordinary steps to learn how much the walker’s balance varies naturally.", "observ normal movement variabl organ behav"],
+      ["Brief shock", "A stumble followed by an immediate recovery shows what the existing response can handle.", "disturb impulse displac return stability reaction"],
+      ["Longer exposure", "Track whether errors shrink as the walker spends more time in unfamiliar footwear.", "paramet adapt trial experience learn change"],
+      ["Aftereffect", "Look for an error on returning to familiar shoes. Repeat after a rest to check for fatigue.", "persist memory retain nervous mechan feedback"]
+    ]
+  },
+  {
+    "title": "Remembering two settings",
+    "art": "branch",
+    "nodes": [
+      ["First touch", "On the lighter keyboard, find a pressure that reliably produces a soft note.", "first adapt reaction response learn trial"],
+      ["New demand", "Heavier keys call for a different pressure to obtain the same sound.", "second change environment different condit situation"],
+      ["Protect a gain", "If both instruments share one adjustable setting, practice on either can disturb the other.", "retain loss destruct previous accumul mechan memory"],
+      ["Recall", "Return to the first keyboard and measure the very first note, before fresh practice can help.", "recurr return repeat cue select recogn"]
+    ]
+  },
+  {
+    "title": "How waiting times grow",
+    "art": "grid",
+    "nodes": [
+      ["Single chance", "One fair lamp lights on half its attempts in the long run.", "probab chance trial success random event"],
+      ["Joint chance", "Requiring a second independent lamp to light on the same attempt halves the chance again.", "independ simultan joint combin together whole"],
+      ["Time cost", "At one attempt per second, ten fresh lamps take about seventeen minutes on average to succeed together.", "time average second number large exponent"],
+      ["Save progress", "A latch removes each successful lamp from the next draw, reducing the number still at risk.", "cumulat partial conserv retain stage progress"]
+    ]
+  },
+  {
+    "title": "A quiet connection",
+    "art": "signal",
+    "nodes": [
+      ["Trace the route", "Identify every path by which warming the first room could affect the second.", "connect join direct effect influenc channel"],
+      ["Hold steady", "Keep the shared heater at one output and compare the second room under two conditions.", "constant fixed maintai variabl chang value"],
+      ["Release control", "Restore thermostat control and test whether a larger temperature difference changes the heating command.", "disturb change act test condition response"],
+      ["Time the effect", "A delay can make the rooms appear independent during the first minutes of observation.", "temporar independ interval time observ duration"]
+    ]
+  },
+  {
+    "title": "How far change spreads",
+    "art": "network",
+    "nodes": [
+      ["Local test", "Mark each diner who has enough space given the current positions of the neighbouring chairs.", "local equilibri neighbour position condition part"],
+      ["Count", "Add the marks. This count records how much of the table has settled so far.", "number count index total variabl whole"],
+      ["Move one chair", "If only two neighbours can be affected, at most three marks can change in one move.", "join connect effect disturb influence restrict"],
+      ["Watch the trend", "A rising count over many moves can coexist with occasional setbacks.", "progress stabil increase decrease success polystab"]
+    ]
+  },
+  {
+    "title": "A familiar sound",
+    "art": "spiral",
+    "nodes": [
+      ["Sound the chime", "Begin each trial after the previous movement has subsided.", "stimul repetit disturb recur interval successive"],
+      ["Find the landing", "After the chime, record where the system settles and compare it with its starting point.", "equilibri state return initial displacement position"],
+      ["Repeat", "A resting state that survives each chime can persist even when others disappear.", "select resist persist stable field terminal"],
+      ["Change pitch", "A renewed response to a different sound gives evidence that the earlier decline was selective.", "habituat response reaction chang differ sensitivity"]
+    ]
+  },
+  {
+    "title": "Which task comes first?",
+    "art": "branch",
+    "nodes": [
+      ["Separate tasks", "Two independent adjustments can start together. The slower one sets the finishing time.", "independ iterat simultan separate subsystem time"],
+      ["Add a link", "Let the camera supply images to the classifier. An exposure change now affects the training examples.", "serial chain input output effect connect"],
+      ["Follow direction", "A one-way link lets the classifier revise its choices without disturbing the camera setting.", "direction feedback return join influenc action"],
+      ["Order the work", "If training requires steady exposure, budget time for both adjustments in sequence.", "adapt success stage complet stable condition"]
+    ]
+  },
+  {
+    "title": "Finding common ground",
+    "art": "balance",
+    "nodes": [
+      ["First range", "Mark every gain that keeps the microphone audible and free of squeal in the first room.", "first limit stable value condition environment"],
+      ["Second range", "Repeat in the other room using the same dial scale.", "second different combin alternat change interact"],
+      ["Overlap", "A dial mark inside both ranges lets the microphone move between rooms without readjustment.", "both common set simultaneous multistab adapt"],
+      ["Conflict", "If the ranges separate, making one room work can erase the adjustment for the other.", "interfer inhibi loss previous destruct incompat"]
+    ]
+  },
+  {
+    "title": "A limit on searching",
+    "art": "loop",
+    "nodes": [
+      ["Define a trial", "Count one complete approach to a door as a trial and measure its duration.", "trial attempt time action success adapt"],
+      ["Spend a budget", "A minute allows four complete attempts if each takes fifteen seconds.", "number interval limit rate period speed"],
+      ["Notice failure", "Reaching the time limit signals a problem with the choice of trials.", "fail essential exceed critical danger disturb"],
+      ["Change tactics", "Select a different exit so that the next trial tests a new possibility.", "ancillar regul select paramet different change"]
+    ]
+  },
+  {
+    "title": "Learning across time scales",
+    "art": "spiral",
+    "nodes": [
+      ["Inheritance", "Young birds can share a rule for learning while growing up in different orchards.", "gene inherit generation organism pattern parent"],
+      ["Local evidence", "The fruit found on a visit gives the bird information about this particular tree.", "environment experienc inform local learn individual"],
+      ["Update", "Giving recent visits more weight helps track a changing crop but magnifies the effect of a single poor visit.", "change adjust adapt success memory estimate"],
+      ["Selection", "Across generations, birds whose learning suits local conditions may leave more offspring.", "select survival reproduc persist amplif population"]
+    ]
+  },
+  {
+    "title": "A test for prediction",
+    "art": "branch",
+    "nodes": [
+      ["Match positions", "Choose two lift journeys that pass the same floor at the instant observation begins.", "state initial value position instant equal"],
+      ["Fix the interval", "Choose a delay short enough for each lift to continue at its current speed.", "time interval transition successive constant motion"],
+      ["Compare futures", "Different positions after the delay expose a distinction missing from the initial description.", "differ determin predict future behav system"],
+      ["Refine the state", "Include signed speed and repeat the test across trips with different destinations.", "variable represent direction velocity function condition"]
+    ]
+  },
+  {
+    "title": "Reading a vibration",
+    "art": "wave",
+    "nodes": [
+      ["Resting point", "Measure the ruler’s displacement from the position it holds when undisturbed.", "equilibri initial position displac disturb state"],
+      ["Period", "Time the gap between consecutive peaks on the same side to measure one complete oscillation.", "oscillat period frequenc time cycle imaginary"],
+      ["Envelope", "Compare peak heights. A constant fraction lost each cycle indicates exponential decay.", "amplitud exponential decreas decay negative real"],
+      ["Unstable mode", "A growing component can eventually dominate a vibration that initially appears to fade.", "linear root eigen positive increas unstable"]
+    ]
+  },
+  {
+    "title": "Joining two rules",
+    "art": "network",
+    "nodes": [
+      ["Hold voltage", "At fixed voltage the motor speeds up until the opposing effect of speed balances the drive.", "paramet constant fixed equilibri state field"],
+      ["Vary the supply", "At the same starting speed, two supply voltages produce different accelerations.", "input change differ value variable function"],
+      ["Join devices", "Use a controller’s output as the motor’s supply. The controller now determines which voltage applies.", "join connect output system machine condition"],
+      ["Close the path", "A speed sensor feeding the controller lets the motor influence its next acceleration.", "feedback return effect interact stability direct"]
+    ]
+  },
+  {
+    "title": "Where a switch matters",
+    "art": "signal",
+    "nodes": [
+      ["Paired trials", "Prepare two tanks with a small difference in water height and matching inflows.", "initial state differ change value variabl"],
+      ["Silent range", "While both floats remain below the mark, the height difference leaves both pump commands unchanged.", "independen constant interval range unchanged part"],
+      ["Threshold", "The higher float reaches the mark first. At that instant the two commands separate.", "step critical threshold instant jump discontinu"],
+      ["Map the effect", "Vary the starting heights and observation time to chart where the switch transmits a difference.", "diagram effect relation observation time depend"]
+    ]
+  }
+]

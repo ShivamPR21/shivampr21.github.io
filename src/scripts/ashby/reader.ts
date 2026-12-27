@@ -1,4 +1,7 @@
 import './labs';
+import { stopBar, positionBar } from './turnbar';
+import { resetMap, paintMap } from './chapter-map';
+import { showShare } from './share';
 import { bookIDs, books, leaves, type OpenBook, type Book } from '../../lib/ashby';
 import { askForCopy, clearAccess } from './access';
 import { load, save, row, notebook, toast } from './notebook';
@@ -62,6 +65,7 @@ document.addEventListener('fullscreenchange',() => {
 function lock() {
   clearTimeout(idle);
   if (brain) {
+    resetMap();
     void brain.loadingTask.destroy();
     brain = undefined;
     privateText = undefined;
@@ -89,7 +93,7 @@ window.addEventListener('pagehide', () => { ++version; lock(); clearAccess(); })
 window.addEventListener('pageshow', e => { if (e.persisted) void display(); });
 el('forget-file').onclick = () => { lock(); void display(); };
 
-const panelNames = {labs:'Experiments', saved:'Notebook', chapters:'Contents', writing:'Page note', search:'Search', sources:'Sources & rights'};
+const panelNames = {share:'Share', labs:'Experiments', saved:'Notebook', chapters:'Contents', writing:'Page note', search:'Search', sources:'Sources & rights'};
 type Panel = keyof typeof panelNames;
 const notes = notebook(openPanel);
 const startSearch = search(openEditions, () => privateText);
@@ -97,6 +101,7 @@ function openPanel(id: Panel) {
   for (const name of Object.keys(panelNames)) el(name).hidden = name !== id;
   el('panel-title').textContent = panelNames[id];
   if (id === 'saved') notes.list();
+  if (id === 'share') showShare(active?.id,active?.page,active?.mode);
   panel.showModal();
   panel.scrollTop = 0;
   if (id === 'search') startSearch();
@@ -219,7 +224,9 @@ function controls(spot: Spot, chapterIndex:number) {
   pageInput.value = isBook ? leaf.label : String(chapterIndex+1);
   const max = isBook ? books[id].last : items.length;
   el('total').textContent = 'of '+max;
-  (el('progress') as HTMLProgressElement).value = (index+1)/items.length;
+  if (!el('reader').querySelector<HTMLElement>('.turn')!.hidden) {
+    positionBar(id,!isBook,index,page=>place({...spot,page}));
+  }
   button('next').disabled = index === items.length-1;
   button('previous').disabled = index === 0;
   el('next').onclick = () => place({...spot,page:items[index+1].page});
@@ -238,6 +245,7 @@ function controls(spot: Spot, chapterIndex:number) {
 
 async function display() {
   const ticket = ++version;
+  resetMap();
   const [name, number, view] = location.hash.slice(1).split('/');
   const id = name as Book;
   const leaf = bookIDs.includes(id) && leaves[id].find(l => l.page === Number(number));
@@ -255,6 +263,7 @@ async function display() {
   el('library').hidden = !!leaf;
   el('reader').hidden = !leaf;
   if (!leaf) {
+    stopBar();
     focusReading(false);
     active = undefined;
     el('library-link').setAttribute('aria-current','page');
@@ -289,7 +298,7 @@ async function display() {
   el('archive-label').textContent = id === 'wiener' ? 'MIT Press' : 'ashby.info';
   (el('original') as HTMLAnchorElement).href = book.url + (id === 'cybernetics' ? '#page=' + leaf.sheet : '');
   (el('use-guide') as HTMLAnchorElement).href = hash(id,chapter.page,'guide');
-  if (locked) focusReading(false);
+  if (locked) { stopBar(); focusReading(false); }
   el('reflow').hidden = mode !== 'text' || locked;
   el('chapter-source').textContent = mode === 'guide' ?
     'Reading ' + book.title + ' · ' + (id === 'brain' ? 1960 : book.year) + ' · Chapter ' + (chapterIndex+1) + ', p. ' + chapter.page + ' onwards' : '';
@@ -309,6 +318,7 @@ async function display() {
   window.scrollTo(0,0);
   if (!wasReading) el('book-title').focus({preventScroll:true});
   if (mode === 'guide') {
+    paintMap(id,chapterIndex,page,leaf.label,true);
     el('guide-title').textContent = chapter.title;
     el('intro').textContent = chapter.intro;
     el('body').replaceChildren(...chapter.body.map(text => {
@@ -352,7 +362,10 @@ async function display() {
       if (ticket !== version) return;
       el('raw-md').textContent = source[page] || '';
       const prose = await type.pageText(source[page] || '{{scan}}', () => place({...spot, mode:'book'}));
-      if (ticket === version) el('prose').replaceChildren(prose);
+      if (ticket === version) {
+        el('prose').replaceChildren(prose);
+        paintMap(id,chapterIndex,page,leaf.label,false,source);
+      }
       return;
     }
     const doc = id === 'brain' ? brain! : await openScan(id);
@@ -362,6 +375,10 @@ async function display() {
     if (ticket !== version) return;
     surface.replaceChildren(element);
     el('pdf-status').textContent = '';
+    // A scan remains usable if the companion transcription was unavailable.
+    const source = id === 'brain' ? privateText :
+      await import('./typeset').then(t => t.publicText(id)).catch(() => undefined);
+    if (ticket === version) paintMap(id,chapterIndex,page,leaf.label,false,source);
   } catch {
     if (ticket !== version) return;
     el('reflow').hidden = true;
@@ -376,10 +393,13 @@ async function display() {
 }
 
 document.addEventListener('keydown', event => {
-  if (panel.open || event.metaKey || event.ctrlKey || event.altKey || (event.target as Element).matches('input,textarea,select')) return;
-  if (event.key === 'Escape') focusReading(false);
+  if (document.querySelector('dialog[open]') || event.metaKey || event.ctrlKey || event.altKey || (event.target as Element).matches('input,textarea,select')) return;
+  if (event.key === 'Escape' && document.documentElement.classList.contains('immersive')) focusReading(false);
   if (event.key === '/') { event.preventDefault(); openPanel('search'); }
-  if (!active || el('reader').querySelector<HTMLElement>('.turn')!.hidden) return;
+  if (!active || el('reader').querySelector<HTMLElement>('.turn')!.hidden || event.shiftKey ||
+      !window.getSelection()?.isCollapsed) return;
+  const scroller = (event.target as Element).closest('#surface,pre,table,mjx-container,#equation,#chart');
+  if (scroller && scroller.scrollWidth>scroller.clientWidth+1) return;
   if (event.key === 'ArrowRight') button('next').click();
   if (event.key === 'ArrowLeft') button('previous').click();
 });
