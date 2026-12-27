@@ -1,0 +1,236 @@
+[
+  {
+    "title": "What is new",
+    "sections": [
+      {
+        "title": "The peculiarities of cybernetics",
+        "page": 1
+      },
+      {
+        "title": "The uses of cybernetics",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "title": "Change",
+    "sections": [
+      {
+        "title": "Transformation",
+        "page": 10
+      },
+      {
+        "title": "Repeated change",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "title": "The determinate machine",
+    "sections": [
+      {
+        "title": "Vectors",
+        "page": 30
+      }
+    ]
+  },
+  {
+    "title": "The machine with input",
+    "sections": [
+      {
+        "title": "Coupling systems",
+        "page": 48
+      },
+      {
+        "title": "Feedback",
+        "page": 53
+      },
+      {
+        "title": "Independence within a whole",
+        "page": 55
+      },
+      {
+        "title": "The very large system",
+        "page": 61
+      }
+    ]
+  },
+  {
+    "title": "Stability",
+    "sections": [
+      {
+        "title": "Disturbance",
+        "page": 77
+      },
+      {
+        "title": "Equilibrium in part and whole",
+        "page": 82
+      }
+    ]
+  },
+  {
+    "title": "The black box",
+    "sections": [
+      {
+        "title": "Isomorphic machines",
+        "page": 94
+      },
+      {
+        "title": "Homomorphic machines",
+        "page": 102
+      },
+      {
+        "title": "The very large box",
+        "page": 109
+      },
+      {
+        "title": "The incompletely observable box",
+        "page": 113
+      }
+    ]
+  },
+  {
+    "title": "Quantity of variety",
+    "sections": [
+      {
+        "title": "Variety",
+        "page": 124
+      },
+      {
+        "title": "Constraint",
+        "page": 127
+      },
+      {
+        "title": "Importance of constraint",
+        "page": 130
+      },
+      {
+        "title": "Variety in machines",
+        "page": 134
+      }
+    ]
+  },
+  {
+    "title": "Transmission of variety",
+    "sections": [
+      {
+        "title": "Inverting a coded message",
+        "page": 145
+      },
+      {
+        "title": "Transmission from system to system",
+        "page": 151
+      },
+      {
+        "title": "Transmission through a channel",
+        "page": 154
+      }
+    ]
+  },
+  {
+    "title": "Incessant transmission",
+    "sections": [
+      {
+        "title": "The Markov chain",
+        "page": 165
+      },
+      {
+        "title": "Entropy",
+        "page": 174
+      },
+      {
+        "title": "Noise",
+        "page": 186
+      }
+    ]
+  },
+  {
+    "title": "Regulation in biological systems",
+    "sections": [
+      {
+        "title": "Survival",
+        "page": 197
+      }
+    ]
+  },
+  {
+    "title": "Requisite variety",
+    "sections": [
+      {
+        "title": "The law of requisite variety",
+        "page": 206
+      },
+      {
+        "title": "Control",
+        "page": 213
+      },
+      {
+        "title": "Some variations",
+        "page": 216
+      }
+    ]
+  },
+  {
+    "title": "The error-controlled regulator",
+    "sections": [
+      {
+        "title": "The Markovian machine",
+        "page": 225
+      },
+      {
+        "title": "Markovian regulation",
+        "page": 231
+      },
+      {
+        "title": "Determinate regulation",
+        "page": 235
+      },
+      {
+        "title": "The power amplifier",
+        "page": 238
+      },
+      {
+        "title": "Games and strategies",
+        "page": 240
+      }
+    ]
+  },
+  {
+    "title": "Regulating the very large system",
+    "sections": [
+      {
+        "title": "Repetitive disturbance",
+        "page": 247
+      },
+      {
+        "title": "Designing the regulator",
+        "page": 251
+      },
+      {
+        "title": "Quantity of selection",
+        "page": 255
+      },
+      {
+        "title": "Selection and machinery",
+        "page": 259
+      }
+    ]
+  },
+  {
+    "title": "Amplifying regulation",
+    "sections": [
+      {
+        "title": "What is an amplifier?",
+        "page": 265
+      },
+      {
+        "title": "Amplification in the brain",
+        "page": 270
+      },
+      {
+        "title": "Amplifying intelligence",
+        "page": 271
+      }
+    ]
+  }
+]

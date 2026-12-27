@@ -1,4 +1,4 @@
-import { bookIDs, books, leaves, type OpenBook } from '../../lib/ashby';
+import { bookIDs, books, readingPages, type OpenBook } from '../../lib/ashby';
 import { row } from './notebook';
 import type { Pages } from './typeset';
 
@@ -41,7 +41,7 @@ export function search(openEditions: boolean, getBrain: () => Pages | undefined)
     for (const id of bookIDs) {
       const pages = id === 'brain' ? getBrain() : text[id];
       if (!pages) continue;
-      for (const {page, label} of leaves[id]) {
+      for (const {page, label} of readingPages[id]) {
         const content = (pages[page] || '').replace(/\{\{scan\}\}|[#*_]/g,'').replace(/\s+/g,' ');
         const start = content.toLowerCase().indexOf(term);
         if (start < 0) continue;

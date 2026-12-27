@@ -6,7 +6,7 @@
 }
 #dock {
   width:min(100%,638px);padding:6px 19px 2px;
-  background:var(--paper);background:color-mix(in srgb,var(--paper) 94%,transparent);
+  background:var(--paper);background:color-mix(in srgb,var(--paper) 98%,transparent);
   backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);
   border:1px solid var(--line);border-radius:20px;pointer-events:auto;
   box-shadow:0 12px 30px -8px #31281724,0 2px 4px #3128170b;
@@ -37,8 +37,6 @@
 #progress::-moz-progress-bar {background:var(--accent)}
 .turn.tucked #dock {opacity:0;transform:translateY(calc(110% + env(safe-area-inset-bottom) + 16px));pointer-events:none}
 .turn.tucked #recall {opacity:.8;pointer-events:auto}
-.immersive #exit-full {transition:opacity .22s}
-.immersive.quiet #exit-full:not(:focus-visible):not(:hover) {opacity:.08}
 #reader #reading {padding-bottom:calc(114px + env(safe-area-inset-bottom))}
 #toast:not(:empty) {bottom:calc(111px + env(safe-area-inset-bottom))}
 @media(max-width:620px) {
@@ -55,4 +53,72 @@
   #jump label {position:absolute;clip-path:inset(50%)}
   .turn-extra button {min-width:33px}
   .turn input#page {width:50px}
+}
+
+/* The floating panel and the page counter share the same visibility state. */
+#top-actions,#top-recall {display:none}
+.immersive #reader #reading {padding-top:calc(77px + env(safe-area-inset-top))}
+.immersive #top-actions {
+  display:block;position:fixed;z-index:8;left:50%;top:max(12px,env(safe-area-inset-top));
+  width:min(638px,100% - 20px - 2 * max(env(safe-area-inset-right),env(safe-area-inset-left)));
+  max-height:calc(100dvh - 30px - env(safe-area-inset-top));overflow-y:auto;
+  overscroll-behavior:contain;transform:translateX(-50%);
+  border:1px solid var(--line);border-radius:19px;
+  background:var(--paper);background:color-mix(in srgb,var(--paper) 98%,transparent);
+  backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);
+  box-shadow:0 10px 30px -9px #31281724,0 2px 4px #3128170b;
+  transition:opacity .2s,transform .3s cubic-bezier(.25,.8,.25,1);
+}
+.immersive #top-actions:has(#actions-trigger[aria-expanded=true]) {background:var(--paper)}
+#top-actions,#dock {-webkit-tap-highlight-color:transparent}
+.immersive.quiet #top-actions {
+  opacity:0;pointer-events:none;
+  transform:translate(-50%,calc(-110% - env(safe-area-inset-top) - 16px));
+}
+.immersive #top-recall {
+  position:fixed;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);
+  width:110px;height:36px;z-index:7;display:flex;justify-content:center;align-items:flex-start;
+  padding-top:3px;opacity:0;pointer-events:none;color:var(--muted);transition:opacity .2s;
+}
+.immersive.quiet #top-recall {opacity:.6;pointer-events:auto}
+.action-strip {display:flex;align-items:center;padding:3px 9px;gap:3px}
+.action-strip > * {
+  display:flex;align-items:center;justify-content:center;min-width:42px;min-height:42px;
+  border-radius:13px;font:640 13px/1 var(--sans);gap:4px;
+}
+.action-strip > a {padding-inline:7px 11px;color:var(--muted)}
+#actions-trigger {flex:1;gap:10px;min-width:0;padding-inline:8px}
+#actions-trigger svg {color:var(--accent);transition:transform .18s}
+#actions-trigger[aria-expanded=true] svg {transform:rotate(180deg)}
+#full-title {font:510 20px/1.3 var(--serif);letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-top:4px}
+#actions-body {padding:0 15px 9px}
+#actions-body #contents {display:none}
+#reader #actions-body .tools,.more-actions {
+  display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;
+  gap:4px;padding:9px 0;border-top:1px solid var(--line)
+}
+#reader #actions-body .tools>button {min-width:40px;min-height:42px;justify-content:center;border-radius:10px}
+#reader #actions-body .switch {border-radius:10px}
+#reader #actions-body .switch button {min-height:36px;border-radius:8px}
+.more-actions {padding-bottom:1px}
+.more-actions button {flex:1;gap:6px;flex-direction:column;justify-content:center;min-height:58px;font-size:11px;border-radius:10px;color:var(--muted)}
+@media(hover:hover) {
+  .action-strip > *:hover,.more-actions button:hover,#actions-body .tools>button:hover:enabled {background:var(--soft);color:var(--accent)}
+}
+@media(max-width:570px) {
+  .action-strip {padding-inline:3px;gap:0}
+  .action-strip > a span {display:none}
+  .action-strip > a {padding:0}
+  .action-strip > :is(#full-contents,#exit-full,a) {min-width:39px}
+  #actions-trigger {gap:5px;padding-inline:4px}
+  #full-title {font-size:17px}
+  #actions-body {padding-inline:7px}
+  #reader #actions-body .tools,.more-actions {gap:1px}
+  .more-actions button {font-size:10px}
+  #reader #actions-body .tools:has(#forget-file:not([hidden])) .switch {order:-1}
+}
+@media(max-width:360px) {
+  #reader #actions-body .tools>button {min-width:36px}
+  #reader #actions-body .tools:has(#forget-file:not([hidden])) #forget-file {width:100%;order:2}
+  .more-actions button {font-size:9px}
 }

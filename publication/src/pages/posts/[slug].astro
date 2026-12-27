@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import PublicationLayout from '../../layouts/PublicationLayout.astro';
 import ArticlePage from '../../../../src/components/ArticlePage.astro';
+import RestrictedWriting from '../../../../src/components/RestrictedWriting.astro';
 import { isPublicationPost, postUrl } from '../../../../src/lib/publication';
 
 export async function getStaticPaths() {
@@ -12,5 +13,9 @@ interface Props { post: CollectionEntry<'writing'>; }
 const { post } = Astro.props;
 ---
 <PublicationLayout title={post.data.title} description={post.data.description} image={post.data.image} article>
-  <ArticlePage post={post} canonical={postUrl(post, 'publication')} />
+  {post.data.restricted ? (
+    <RestrictedWriting post={post} />
+  ) : (
+    <ArticlePage post={post} canonical={postUrl(post, 'publication')} />
+  )}
 </PublicationLayout>

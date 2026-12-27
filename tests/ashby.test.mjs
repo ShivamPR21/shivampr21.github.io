@@ -1,9 +1,33 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { books, leaves, bookIDs } from '../src/lib/ashby.ts';
+import { books, leaves, bookIDs, readingPages, resolvePage } from '../src/lib/ashby.ts';
+
+import sections from '../content/sections-cybernetics.json' with {type:'json'};
+import { brainEdition } from '../src/lib/qr-edition.ts';
+
+test('Cybernetics contents point to real pages inside each chapter', () => {
+  const chapters = books.cybernetics.chapters;
+  assert.equal(sections.length, chapters.length);
+  for (const [i, group] of sections.entries()) {
+    assert.ok(group.title);
+    for (const entry of group.sections) {
+      assert.ok(entry.title && entry.page >= chapters[i].page && entry.page < (chapters[i+1]?.page ?? 273));
+      assert.equal(resolvePage('cybernetics', entry.page)?.page,entry.page);
+    }
+  }
+});
 
 for (const id of bookIDs) {
   const pages = leaves[id];
+  test(id + ' reading starts at page 1 while maintaining archive offsets', () => {
+    assert.equal(readingPages[id][0].page, 1);
+    assert.deepEqual(readingPages[id], pages.filter(p => p.page > 0));
+    for (const page of pages) {
+      assert.equal(resolvePage(id,page.page),page.page > 0 ? page : readingPages[id][0]);
+    }
+    assert.equal(resolvePage(id,0),readingPages[id][0]);
+    assert.equal(resolvePage(id,-100),undefined);
+  });
   test(id + ' chapter metadata and guide coverage', () => {
     assert.equal(books[id].chapters.length, {brain:22,cybernetics:14,wiener:8}[id]);
     let previous = 0;
@@ -97,8 +121,9 @@ test('every numbered chapter page in both public texts has an independent note',
 
 test('only the verified encrypted Brain file is included in the editions directory', () => {
   const brain = readFileSync(new URL('../content/editions/brain.ashby',import.meta.url));
-  assert.equal(brain.subarray(0,8).toString(),'ASHBY01\n');
-  assert.equal(createHash('sha256').update(brain).digest('hex'),'36c40da8992f15d284494da64e589b2937852523813b25d3bf7c83a339591b51');
+  assert.equal(brain.subarray(0,8).toString(),'IMREAD02');
+  assert.equal(createHash('sha256').update(brain).digest('hex'),brainEdition.digest);
+  assert.equal(createHash('sha256').update(brain).digest('hex'),'436ef1c5e9413249b3bfd4f9a2eedf024bbca9d0c1f275fb9b10456a0e78f31b');
   for (const ext of ['pdf','md','json']) {
     assert.throws(()=>readFileSync(new URL('../content/editions/brain.'+ext,import.meta.url)),{code:'ENOENT'});
   }

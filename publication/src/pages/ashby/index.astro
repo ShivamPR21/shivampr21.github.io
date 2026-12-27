@@ -5,6 +5,10 @@ import '@fontsource-variable/newsreader/standard-italic.css';
 import '../../../../src/styles/ashby.css';
 import '../../../../src/styles/reader-controls.css';
 import '../../../../src/styles/chapter-map.css';
+import '../../../../src/styles/book-page.css';
+import QRUnlock from '../../../../src/components/ashby/QRUnlock.astro';
+import { brainEdition } from '../../../../src/lib/qr-edition';
+import FullscreenTools from '../../../../src/components/ashby/FullscreenTools.astro';
 import Share from '../../../../src/components/ashby/Share.astro';
 import Turnbar from '../../../../src/components/ashby/Turnbar.astro';
 import ChapterMap from '../../../../src/components/ashby/ChapterMap.astro';
@@ -70,7 +74,7 @@ const paths = [
                 <a class="primary start" href={start}><span>{full ? 'Read book' : 'Read guide'}</span><Icon name="arrow"/></a>
                 <button data-contents={id}><Icon name="list" size={16}/>Contents</button>
               </div>
-              {id === 'brain' ? <a class="archive owner" href="#brain/1/text"><Icon name="lock" size={14}/>Owner login</a> :
+              {id === 'brain' ? <a class="archive owner" href="#brain/1/text"><Icon name="qr" size={15}/>Unlock with QR</a> :
                 <a class="archive" href={book.url} target="_blank" rel="noopener">Original PDF <Icon name="external" size={13}/></a>}
             </div>
           </article>;
@@ -119,28 +123,26 @@ const paths = [
           <a href="#library" class="back"><Icon name="prev" size={15}/> Library</a>
           <h1 tabindex="-1" id="book-title"></h1>
         </div>
-        <div class="tools">
+        <div id="reader-tools" class="tools">
           <button id="forget-file" aria-label="Lock" hidden><Icon name="lock" size={16}/> Lock</button>
-          <button id="contents" aria-label="Contents"><Icon name="list"/><span>Contents</span></button>
-          <div class="switch"><button id="mode-text">Text</button><button id="mode-book">Scan</button><button id="mode-guide">Guide</button></div>
+          <button id="contents" aria-label="Contents" title="Contents (C)" aria-keyshortcuts="C"><Icon name="list"/><span>Contents</span></button>
+          <div class="switch"><button id="mode-text"><Icon name="qr" size={15}/><span>Text</span></button><button id="mode-guide">Guide</button></div>
           <button id="smaller" aria-label="Zoom out" title="Zoom out"><Icon name="minus"/></button>
           <button id="larger" aria-label="Zoom in" title="Zoom in"><Icon name="plus"/></button>
           <button id="mark" aria-label="Bookmark this page" title="Bookmark this page"><Icon name="bookmark"/></button>
           <button id="note" aria-label="Write a note" title="Write a note"><Icon name="notes"/></button>
         </div>
       </div>
+      <FullscreenTools/>
       <section id="reading" class="reading wrap">
-        <div class="page-heading"><span class="eyeline" id="chapter"></span><a id="original" target="_blank" rel="noopener"><span id="archive-label">ashby.info</span> <Icon name="external" size={14}/></a>
-          <button data-panel="share" id="share-page" title="Share QR code" aria-label="Share QR code"><Icon name="qr"/></button>
+        <div class="page-heading"><button id="chapter-link" title="Open contents (C)"><span class="eyeline" id="chapter"></span><Icon name="down" size={14}/></button><a id="original" target="_blank" rel="noopener"><span id="archive-label">ashby.info</span> <Icon name="external" size={14}/></a>
+          <button data-panel="share" id="share-page" title="Share QR code" aria-label="Share QR code"><Icon name="share"/></button>
           <button id="expand" title="Full-screen reading" aria-label="Full-screen reading"><Icon name="expand" size={21}/></button></div>
-        <button id="exit-full" aria-label="Exit full screen" title="Exit full screen" hidden><Icon name="close"/></button>
         <div class="spread">
           <ChapterMap/>
           <div id="reading-column">
             <section id="reflow" hidden>
               <article id="prose"></article>
-              <details id="md-source"><summary>View page Markdown</summary><pre id="raw-md"></pre></details>
-              <div class="edition-line"><span>Machine transcription · Check notation against the scan.</span><button class="under" id="verify">Compare scan</button></div>
             </section>
             <div id="facsimile" hidden>
               <div id="pdf-status" role="status"></div>
@@ -150,24 +152,8 @@ const paths = [
               <h2 id="access-title">Your private copy</h2>
               <p id="load-instructions"></p>
               <a class="primary" target="_blank" rel="noopener" id="get-pdf" href={books.cybernetics.url} hidden>Read the archive PDF <Icon name="external"/></a>
-              <form id="unlock" hidden>
-                <label>Username
-                  <input id="account" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false"/>
-                </label>
-                <label>Password
-                  <input id="password" type="password" required autocomplete="current-password"/>
-                </label>
-                <div class="cta">
-                  <button id="unlock-btn" class="primary" type="submit">Unlock book</button>
-                  <button id="remove" type="button" hidden>Remove saved copy</button>
-                </div>
-                <details id="file-label">
-                  <summary>Use a local file instead</summary>
-                  <label>Encrypted book (.ashby)<input type="file" id="local-file" accept=".ashby"/></label>
-                </details>
-              </form>
-              <p id="file-error" role="alert"></p>
-              <p id="privacy">The encrypted file is public. Only your browser receives your credentials and opens the book. Notes and bookmarks are stored separately without encryption. The book locks when you leave the reader or after 15 minutes of inactivity.</p>
+              <QRUnlock {...brainEdition}/>
+              <p id="privacy">Anyone with the private QR can read this book. Keep it private. The book locks when you leave it or after 15 minutes of inactivity. Notes and bookmarks are saved separately without encryption.</p>
               <a id="use-guide" class="under" href="#brain/1/guide">Read the free chapter guide</a>
             </section>
             <article id="guide">
@@ -187,6 +173,17 @@ const paths = [
                 <button id="try-lab"><Icon name="lab"/> Try the experiment</button>
               </div>
             </article>
+            <div id="folio" hidden>
+              <button id="folio-contents" title="Contents (C)"><Icon name="list" size={15}/>Contents</button>
+              <span id="folio-number"></span>
+              <button id="mode-book" aria-keyshortcuts="S" aria-pressed="false">
+                <Icon name="scan" size={17}/><Icon name="book" size={17}/><span>Scan</span>
+              </button>
+            </div>
+            <button id="next-chapter" hidden>
+              <span><small class="eyeline"></small><strong></strong></span>
+              <Icon name="arrow" size={22}/>
+            </button>
             <details id="illustration" hidden>
               <summary>Explore the mechanism</summary>
               <figure>
@@ -197,6 +194,11 @@ const paths = [
                 <figcaption id="caption"></figcaption>
                 <details><summary>View Mermaid and LaTeX</summary><pre id="notation"></pre></details>
               </figure>
+            </details>
+            <details id="md-source" hidden>
+              <summary>Page Markdown</summary>
+              <p>Machine transcription. Check notation against the original scan.</p>
+              <pre id="raw-md"></pre>
             </details>
             <p id="chapter-source"></p>
             <div class="source-line">
@@ -214,9 +216,14 @@ const paths = [
       <div class="panel-body">
         <section id="share" hidden><Share/></section>
         <section id="labs" hidden><AshbyExperiments /></section>
-        <section id="chapters" hidden><p id="toc-title"></p><div id="toc"></div></section>
+        <section id="chapters" hidden>
+          <p id="toc-title"></p>
+          <label id="toc-field"><Icon name="search" size={17}/><input id="toc-filter" type="search" autocomplete="off" aria-label="Find a chapter or section" placeholder="Find a chapter or section"/></label>
+          <div id="toc" role="navigation" aria-label="Book contents"></div>
+          <p id="toc-empty" role="status" hidden>No matching chapters. Try another title or page number.</p>
+        </section>
         <section id="saved" hidden>
-          <p>Notes and bookmarks are saved in this browser outside the book’s password protection.</p><div id="saved-list"></div>
+          <p>Notes and bookmarks are saved in this browser without encryption.</p><div id="saved-list"></div>
           <button class="under" id="export">Download notebook</button>
         </section>
         <section id="writing" hidden>
@@ -233,11 +240,11 @@ const paths = [
           <p>The <a href="https://ashby.info/" target="_blank" rel="noopener">W. Ross Ashby Digital Archive (ashby.info)</a> provides the two Ashby editions. This independent reading room adds chapter guides, cover designs and experiments.</p>
           <h3>An Introduction to Cybernetics</h3>
           <p>Chapman &amp; Hall, 1956. Second impression, 1957. Electronic edition prepared for Principia Cybernetica Web in 1999. The <a target="_blank" rel="noopener" href={books.cybernetics.url+'#page=1'}>Estate’s notice on the first sheet</a> permits nonprofit educational and research distribution with the notice intact.</p>
-          <p>Use Text for reflowable Markdown, Scan to check the source, and Guide for commentary. Mathematics and diagrams in the study panels are independent illustrations. Automatic transcriptions can misread formulae, tables and punctuation.</p>
-          <p>© 1956, 1999 The Estate of W. Ross Ashby. The reader shows individual pages of the original file. The complete notice and production credits remain in the front matter.</p>
+          <p>Use Text to read and Guide for commentary. Choose Scan beside the page number to compare the original. Press S to switch views or C for Contents. Mathematics and diagrams in the study panels are independent illustrations. Automatic transcriptions can misread formulae, tables and punctuation.</p>
+          <p>© 1956, 1999 The Estate of W. Ross Ashby. The reader shows individual pages of the original file. The complete notice and production credits remain in the original PDF and downloadable Markdown.</p>
           {introEnabled && <p><a href="/ashby/edition/cybernetics.md" download>Download the Cybernetics transcription (.md)</a></p>}
           <h3>Design for a Brain</h3>
-          <p>First published in 1952. The <a target="_blank" rel="noopener" href="https://ashby.info/bibliography.html">revised second edition</a> is © W. Ross Ashby 1960. The encrypted file is publicly downloadable. The full reader unlocks only with the owner’s credentials on their device. The open companion gives our own readings and examples. Brief quotations are attributed to the 1960 edition by page and section.</p>
+          <p>First published in 1952. The <a target="_blank" rel="noopener" href="https://ashby.info/bibliography.html">revised second edition</a> is © W. Ross Ashby 1960. The encrypted file is publicly downloadable. The full book opens locally with its private QR. Sharing links always lead to the public guide. The open companion gives our own readings and examples. Brief quotations are attributed to the 1960 edition by page and section.</p>
           <h3>God &amp; Golem, Inc.</h3>
           <p>Norbert Wiener, The MIT Press. © 1964 Massachusetts Institute of Technology. Open access funded by the MIT Libraries Open Monograph Fund. <a href={books.wiener.url}>Publisher’s record</a> · <a href="https://doi.org/10.7551/mitpress/3316.001.0001">Open edition</a> · <a href="https://archive.org/details/mit_press_book_9780262286152">Source PDF</a>.</p>
           <p><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> permits noncommercial sharing with credit. Do not distribute adaptations under this licence. <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en#s5">Disclaimer of warranties</a>. Scan shows the unmodified PDF. Text uses OCR, page markers and reflow for smaller screens. The guide, cover illustration and railway examples are independent work.</p>

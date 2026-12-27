@@ -22,6 +22,7 @@
     "@fontsource-variable/newsreader": "5.2.8",
     "astro": "7.3.5",
     "dompurify": "3.5.2",
+    "jsqr": "1.4.0",
     "katex": "0.16.47",
     "marked": "18.4.4",
     "mathjax": "3.2.2",

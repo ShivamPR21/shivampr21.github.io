@@ -2,8 +2,6 @@
 #map-sheet {color:var(--ink);font:500 14px/1.55 var(--sans)}
 .map-meta,.map-kicker,#map-peek,.credit-actions {display:flex;align-items:center}
 .credit-actions {gap:clamp(15px,2vw,28px)}
-#file-label summary {cursor:pointer;color:var(--teal);font-weight:650;font-size:14px}
-#file-label>label {max-width:100%}
 #map-peek {width:min(100%,700px);margin:22px auto;gap:17px;text-align:left;border-block:1px solid var(--line);padding:12px 4px}
 #map-peek .icon {margin-left:auto}
 #map-peek strong {display:block;font:480 23px/1.05 var(--serif);letter-spacing:-.03em;margin-top:7px}
@@ -42,7 +40,7 @@
 #map-dialog .map-stage {max-width:65vh;margin:auto}
 #map-dialog .map-stage .port {width:30px;height:30px}
 #map-margin #map-sheet {display:none}
-.immersive #map-peek {margin-top:55px;width:min(648px,100% - 36px)}
+.immersive #map-peek {margin-top:0;width:min(648px,100% - 36px)}
 .immersive #map-margin:not([hidden])~#reading-column :is(#reflow,#guide) {margin-top:0;padding-top:0}
 @media(min-width:1080px) {
   #reader #reading:has(#map-margin:not([hidden])) {width:min(1216px,100% - 8vw)}
@@ -52,11 +50,9 @@
   #map-margin {grid-column:2;grid-row:1;margin:32px 0 40px}
   #map-margin #map-sheet {display:block}
   #map-peek {display:none}
-  .immersive #reader #reading {padding-top:clamp(38px,6svh,90px)}
   .immersive #map-margin {margin-top:30px}
   .immersive #reader #reading-column #reflow,.immersive #reader #reading-column #guide {margin-top:0;padding-top:0}
   .immersive #reader #reading-column #reflow {padding-inline:0}
-  .immersive #exit-full {right:max(10px,env(safe-area-inset-right))}
 }
 @media(min-width:1080px) and (min-height:800px) {
   #map-margin {position:sticky;top:30px}

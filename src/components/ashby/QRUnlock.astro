@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+interface Props { id: string; src: string; digest: string; }
+const { id, src, digest } = Astro.props;
+if (!/^[a-z][a-z0-9-]{0,63}$/.test(id) || !/^\/(?!\/)/.test(src) || !/^[a-f0-9]{64}$/.test(digest)) {
+  throw new Error('Invalid restricted edition metadata');
+}
+---
+<div data-qr-unlock data-work={id} data-src={src} data-digest={digest}>
+  <div class="qr-options">
+    <button type="button" data-camera><Icon name="qr" size={18}/> Scan private QR</button>
+    <button type="button" data-choose>Choose QR image</button>
+    <input type="file" accept="image/png,image/jpeg" aria-label="Private QR image" hidden/>
+    <button type="button" data-cancel hidden>Cancel</button>
+  </div>
+  <video muted playsinline hidden aria-label="Camera preview"></video>
+  <div class="qr-status" role="status" aria-live="polite"></div>
+</div>
+<style>
+  [hidden] {display:none!important}
+  .qr-options {display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-block:22px 12px}
+  button {
+    background:transparent;border:1px solid var(--line,currentColor);padding:12px 16px;
+    display:inline-flex;align-items:center;justify-content:center;color:inherit;gap:10px;
+    border-radius:8px;cursor:pointer;font:650 14px/1.35 var(--sans,sans-serif);
+  }
+  button[data-camera] {background:var(--ink,#282722);border-color:transparent;color:var(--paper,#fff)}
+  button:hover:enabled {color:var(--paper,#fff);background:var(--accent,#ad3c20);border-color:transparent}
+  video {display:block;max-height:38dvh;width:min(100%,390px);object-fit:contain;background:#141412;border-radius:10px}
+  .qr-status:not(:empty) {margin-block:12px;font-size:14px;font-weight:600}
+  .qr-status[data-error] {color:var(--accent,#a64322)}
+  @media (max-width:425px) { button {flex:1 1 auto} }
+</style>

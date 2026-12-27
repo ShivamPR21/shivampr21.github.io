@@ -8,7 +8,7 @@ import Icon from './Icon.astro';
   <div id="dock">
     <div class="turn-actions">
       <button id="previous" aria-label="Previous" title="Previous (←)"><Icon name="prev" size={21}/><span>Previous</span></button>
-      <form id="jump"><label for="page">Page</label><input id="page" autocomplete="off" aria-describedby="total" aria-label="Go to page or chapter"/><span id="total"></span></form>
+      <form id="jump"><label for="page">Page</label><input id="page" inputmode="numeric" autocomplete="off" aria-describedby="total" aria-label="Go to page or chapter"/><span id="total"></span></form>
       <button id="next" aria-label="Next" title="Next (→)"><span>Next</span><Icon name="next" size={21}/></button>
       <div class="turn-extra">
         <button id="map-action" title="Explore chapter map" aria-label="Explore chapter map"><Icon name="map" size={20}/></button>

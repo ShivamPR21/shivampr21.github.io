@@ -68,3 +68,16 @@ function leavesFor(id: Book) {
   return leaves;
 }
 export const leaves = { cybernetics: leavesFor('cybernetics'), brain: leavesFor('brain'), wiener: leavesFor('wiener') };
+
+// Retain every source sheet for attribution and export, but navigate only the
+// numbered book. The original sheet offsets must never be recalculated.
+export const readingPages = {
+  cybernetics: leaves.cybernetics.filter(l => l.page > 0),
+  brain: leaves.brain.filter(l => l.page > 0),
+  wiener: leaves.wiener.filter(l => l.page > 0),
+};
+
+export function resolvePage(id:Book, requested:number) {
+  if (requested === 0 || (requested < 0 && leaves[id].some(l => l.page===requested))) return readingPages[id][0];
+  return readingPages[id].find(l => l.page===requested);
+}

@@ -89,7 +89,6 @@ footer {border-top:1px solid var(--line);padding:29px 0 50px;color:var(--muted)}
 #guide .cta {margin-top:38px}
 #get-copy p {max-width:580px;margin:18px 0}
 #get-copy p:last-child {font-size:13px;color:var(--muted)}
-#file-error {color:var(--accent)}
 #surface {overflow:auto}
 #surface canvas {display:block;margin:auto;mix-blend-mode:multiply}
 [data-theme=night] #surface canvas {filter:invert(1);mix-blend-mode:screen}
@@ -204,11 +203,7 @@ dialog h2 {font-size:33px;letter-spacing:-.035em}
 @media(prefers-reduced-motion:reduce) {
   * {transition:none!important}
 }
-#unlock {max-width:500px}
-#unlock label {display:block;margin-top:16px;font-weight:650;font-size:14px}
-#unlock input {width:100%;margin-top:6px;font-weight:500}
-#unlock .cta {margin:20px 0}
-#unlock input::file-selector-button {color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:7px 10px;margin-right:10px}
+#mode-text:not(.needs-qr) .i-qr {display:none}
 #privacy {font-size:13px;color:var(--muted)}
 #use-guide {font-size:14px}
 #forget-file {color:var(--teal)}
@@ -222,7 +217,6 @@ dialog h2 {font-size:33px;letter-spacing:-.035em}
 .immersive .mast,.immersive .reader-head,.immersive .page-heading,.immersive .source-line {display:none}
 .immersive #reading {width:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(60px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
 .immersive #facsimile {margin:0}
-.immersive #exit-full {position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:4;border-radius:50%;padding:10px;background:var(--paper);border:1px solid var(--line)}
 .immersive #surface {padding-top:6px}
 #reflow,#illustration,#chapter-source {max-width:700px;margin:26px auto}
 #prose {font:410 calc(22px * var(--zoom,1))/1.62 var(--serif);overflow-wrap:anywhere;letter-spacing:.002em}

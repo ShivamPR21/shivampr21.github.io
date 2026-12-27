@@ -1,4 +1,4 @@
-import { books, leaves, type Book } from '../../lib/ashby';
+import { books, readingPages, type Book } from '../../lib/ashby';
 
 const home = 'https://immortalmachine.co/ashby/';
 type Mode = 'guide' | 'book' | 'text';
@@ -22,11 +22,11 @@ function destination(id?: Book, page = 1, mode: Mode = 'text') {
     };
   }
 
-  const leaf = leaves[id].find(item => item.page === page) ?? leaves[id].find(item => item.page === 1)!;
+  const leaf = readingPages[id].find(item => item.page === page) ?? readingPages[id].find(item => item.page === 1)!;
   return {
     url: home + `#${id}/${leaf.page}/${mode}`,
     kind: mode === 'book' ? 'Original scan' : 'Digital text',
-    title, detail: leaf.page > 0 ? 'Page ' + leaf.label : 'Front matter · ' + leaf.label,
+    title, detail: 'Page ' + leaf.label,
     filename: `${id}-${mode}-${leaf.label}`,
   };
 }

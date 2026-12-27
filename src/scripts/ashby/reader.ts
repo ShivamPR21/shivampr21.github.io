@@ -1,10 +1,11 @@
 import './labs';
-import { stopBar, positionBar } from './turnbar';
+import { bookContents, heading, partStarts, revealPosition } from './contents';
+import { stopBar, positionBar, positionTools, closeActions } from './turnbar';
 import { resetMap, paintMap } from './chapter-map';
 import { showShare } from './share';
-import { bookIDs, books, leaves, type OpenBook, type Book } from '../../lib/ashby';
+import { bookIDs, books, readingPages, resolvePage, type OpenBook, type Book } from '../../lib/ashby';
 import { askForCopy, clearAccess } from './access';
-import { load, save, row, notebook, toast } from './notebook';
+import { load, save, notebook, toast } from './notebook';
 import { search } from './search';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 
@@ -32,6 +33,8 @@ async function showPlate(id:Book, index:number) {
 let active: Spot | undefined;
 let version = 0;
 let idle: number;
+let expires = 0;
+const idleLimit = 15 * 60 * 1000;
 const zoom = {book:1, guide:1, text:1, ...load('zoom',{})};
 const hash = (id: Book, page:number, mode: Mode) => '#' + id + '/' + page + '/' + mode;
 const two = (n: number) => String(n).padStart(2,'0');
@@ -45,10 +48,15 @@ function openScan(id:OpenBook) {
   })().catch(e => { delete scans[id]; throw e; });
 }
 function focusReading(enabled: boolean) {
+  if (enabled === document.documentElement.classList.contains('immersive')) return;
+  const column=el('reading-column');
+  const offset=column.getBoundingClientRect().top;
   document.documentElement.classList.toggle('immersive',enabled);
-  el('exit-full').hidden = !enabled;
+  positionTools(enabled);
   if (!enabled && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
-  window.scrollTo(0,0);
+  if (window.scrollY && offset < 0) window.scrollBy(0,column.getBoundingClientRect().top-offset);
+  else window.scrollTo(0,0);
+  el(enabled ? 'actions-trigger' : 'expand').focus({preventScroll:true});
 }
 el('expand').onclick = () => {
   focusReading(true);
@@ -64,7 +72,9 @@ document.addEventListener('fullscreenchange',() => {
 
 function lock() {
   clearTimeout(idle);
+  expires = 0;
   if (brain) {
+    comparison = undefined;
     resetMap();
     void brain.loadingTask.destroy();
     brain = undefined;
@@ -77,15 +87,24 @@ function lock() {
   }
   el('forget-file').hidden = true;
 }
+function expire() {
+  if (!brain) return;
+  lock();
+  void display();
+  toast('Book locked after 15 minutes of inactivity.');
+}
 function refreshLock() {
   if (!brain) return;
+  if (expires && Date.now() >= expires) return expire();
+  if (document.hidden && expires) return;
+  expires = Date.now() + idleLimit;
   clearTimeout(idle);
-  idle = window.setTimeout(() => {
-    lock();
-    void display();
-    toast('Book locked after 15 minutes of inactivity.');
-  }, 15 * 60 * 1000);
+  idle = window.setTimeout(expire, idleLimit);
 }
+// Suspended mobile tabs can resume long after the timer was due.
+document.addEventListener('visibilitychange', () => {
+  if (expires && Date.now() >= expires) expire();
+});
 for (const event of ['keydown','scroll','pointerdown','touchstart']) {
   window.addEventListener(event,refreshLock,{passive:true});
 }
@@ -98,6 +117,9 @@ type Panel = keyof typeof panelNames;
 const notes = notebook(openPanel);
 const startSearch = search(openEditions, () => privateText);
 function openPanel(id: Panel) {
+  closeActions();
+  const cancel = el('get-copy').querySelector<HTMLButtonElement>('[data-cancel]');
+  if (cancel && !cancel.hidden) cancel.click();
   for (const name of Object.keys(panelNames)) el(name).hidden = name !== id;
   el('panel-title').textContent = panelNames[id];
   if (id === 'saved') notes.list();
@@ -119,35 +141,10 @@ panel.addEventListener('click', event => {
   }
 });
 function contents(id: Book) {
-  const toc = el('toc');
-  const book = books[id];
-  el('toc-title').textContent = book.title + ' · ' + book.chapters.length + ' chapters';
-  toc.replaceChildren();
   const mode = active?.id === id ? active.mode : id !== 'brain' && openEditions ? 'text' : 'guide';
-  if (mode !== 'guide') {
-    if (id === 'wiener') {
-      toc.append(row(hash(id,-10,mode),'—','Cover and title'));
-      toc.append(row(hash(id,-3,mode),'—','Preface'));
-    } else {
-      toc.append(row(hash(id,leaves[id][0].page,mode),'—','Title and copyright'));
-      toc.append(row(hash(id,-4,mode),'—','Preface'));
-    }
-  }
-  book.chapters.forEach((chapter,i) => {
-    const a = row(hash(id, chapter.page, mode), two(i+1), chapter.title, '', 'p. ' + chapter.page);
-    if (active?.id === id && active.page >= chapter.page && active.page < (book.chapters[i+1]?.page ?? Infinity)) {
-      a.setAttribute('aria-current','page');
-    }
-    toc.append(a);
-  });
-  if (mode !== 'guide' && id === 'cybernetics') {
-    for (const [n,title] of [[273,'References'],[274,'Answers'],[289,'Index']] as const) {
-      toc.append(row(hash(id,n,mode),'—',title,'','p. '+n));
-    }
-  }
-  if (mode !== 'guide' && id === 'wiener') toc.append(row(hash(id,97,mode),'—','Index','','p. 97'));
+  bookContents(id, mode, active?.id === id ? active.page : undefined);
   openPanel('chapters');
-  toc.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+  revealPosition();
 }
 document.querySelectorAll<HTMLElement>('[data-contents]').forEach(b => {
   b.onclick = () => contents(b.dataset.contents as Book);
@@ -156,7 +153,7 @@ document.querySelectorAll<HTMLElement>('[data-contents]').forEach(b => {
 function updateShelf() {
   for (const id of bookIDs) {
     const last = load<Spot | null>('position-' + id, null);
-    if (!last || !leaves[id].some(l => l.page === last.page)) continue;
+    if (!last || !readingPages[id].some(l => l.page === last.page)) continue;
     if (id === 'brain' && last.mode !== 'guide') {
       const link = document.querySelector<HTMLAnchorElement>('.owner')!;
       link.href = hash(id,last.page,last.mode);
@@ -188,7 +185,7 @@ function changeZoom(delta: number) {
 }
 el('smaller').onclick = () => changeZoom(-.1);
 el('larger').onclick = () => changeZoom(.1);
-el('theme').onclick = () => {
+el('focus-theme').onclick = el('theme').onclick = () => {
   const root = document.documentElement;
   root.dataset.theme = root.dataset.theme === 'night' ? 'paper' : 'night';
   save('theme',root.dataset.theme);
@@ -203,20 +200,52 @@ function place(spot: Spot) {
     void display();
   }
 }
+// A comparison is temporary. Remember the text position for the return trip,
+// including comparisons opened from an inline figure or a formula.
+let comparison: {id:Book; page:number; y:number} | undefined;
+function turnSheet(direction:number) {
+  if (!direction || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const column=el('reading-column');
+  column.animate([
+    {transform:'perspective(1300px) translateX('+direction*13+'px) rotateY('+direction*2+'deg)',opacity:.68},
+    {transform:'none',opacity:1},
+  ], {duration:235,easing:'cubic-bezier(.2,.75,.25,1)'});
+}
 function controls(spot: Spot, chapterIndex:number) {
   const {id, page, mode} = spot;
   const isBook = mode !== 'guide';
   const chapters = books[id].chapters;
-  const items = isBook ? leaves[id] : chapters;
+  const items = isBook ? readingPages[id] : chapters;
   const index = isBook ? items.findIndex(l => l.page === page) : chapterIndex;
-  const leaf = leaves[id].find(l => l.page === page)!;
+  const leaf = readingPages[id].find(l => l.page === page)!;
   el('mode-book').setAttribute('aria-pressed',String(mode === 'book'));
   el('mode-text').setAttribute('aria-pressed',String(mode === 'text'));
-  el('mode-text').onclick = () => place({...spot,mode:'text'});
-  el('verify').onclick = () => place({...spot,mode:'book'});
+  el('mode-text').onclick = () => { if (mode!=='text') place({...spot,mode:'text'}); };
   el('mode-guide').setAttribute('aria-pressed',String(!isBook));
-  el('mode-guide').onclick = () => place({...spot,mode:'guide'});
-  el('mode-book').onclick = () => place({...spot,mode:'book'});
+  el('mode-guide').onclick = () => { if (isBook) place({...spot,mode:'guide'}); };
+  const scan = mode==='book';
+  el('mode-book').title = scan ? 'Return to digital text (S)' : 'Compare the original scan (S)';
+  el('mode-book').querySelector('span')!.textContent = scan ? 'Back to text' : 'Scan';
+  el('mode-book').onclick = () => {
+    if (mode==='text') comparison={id,page,y:window.scrollY};
+    place({...spot,mode:scan?'text':'book'});
+  };
+  const folio = el('folio');
+  const locked = id==='brain' && !brain && isBook;
+  folio.hidden=!isBook || locked;
+  folio.classList.toggle('scan-active',scan);
+  el('facsimile').before(folio);
+  el('folio-number').textContent=String(page);
+  el('md-source').hidden=mode!=='text' || locked;
+  el('chapter-link').onclick = el('folio-contents').onclick = () => contents(id);
+  const after=chapters[chapterIndex+1];
+  const advance=el('next-chapter');
+  advance.hidden=locked || !after || items[index+1]?.page!==after.page || scan;
+  if (!advance.hidden) {
+    advance.querySelector('small')!.textContent='Next · Chapter '+two(chapterIndex+2);
+    advance.querySelector('strong')!.textContent=heading(id,chapterIndex+1,!isBook);
+    advance.onclick=()=>place({id,mode,page:after.page});
+  }
   el('open-chapter').hidden = id === 'brain' ? !brain : !openEditions;
   el('open-chapter').onclick = () => place({id,mode:'text',page:chapters[chapterIndex].page});
   el('contents').onclick = () => contents(id);
@@ -235,7 +264,7 @@ function controls(spot: Spot, chapterIndex:number) {
   el('jump').onsubmit = event => {
     event.preventDefault();
     const value = pageInput.value.trim().toLowerCase();
-    const target = isBook ? leaves[id].find(l => l.label.toLowerCase() === value) : items[Number(value)-1];
+    const target = isBook ? readingPages[id].find(l => l.label.toLowerCase() === value) : items[Number(value)-1];
     if (target) { pageInput.blur(); place({...spot,page:target.page}); }
     else { toast(isBook ? 'No such page in this edition. Blank pages are skipped.' : 'Choose a chapter from 1 to ' + max); pageInput.select(); }
   };
@@ -245,10 +274,17 @@ function controls(spot: Spot, chapterIndex:number) {
 
 async function display() {
   const ticket = ++version;
+  closeActions();
   resetMap();
   const [name, number, view] = location.hash.slice(1).split('/');
   const id = name as Book;
-  const leaf = bookIDs.includes(id) && leaves[id].find(l => l.page === Number(number));
+  const leaf = bookIDs.includes(id) && resolvePage(id,Number(number));
+  if (leaf && Number(number)<=0) {
+    history.replaceState(null,'',hash(id,leaf.page,view==='guide'||view==='book'?view:'text'));
+  }
+  const returnY = comparison?.id===id && leaf && comparison.page===leaf.page && view==='text' ? comparison.y : undefined;
+  if (!leaf || comparison?.id!==id || comparison.page!==leaf.page || view!=='book') comparison=undefined;
+  const direction = leaf && active?.id===id && active.mode===view ? Math.sign(leaf.page-active.page) : 0;
   const wasReading = !!active;
   clearAccess();
   if (panel.open) panel.close();
@@ -277,24 +313,31 @@ async function display() {
   const page = leaf.page;
   const mode = view === 'guide' ? 'guide' : view === 'book' ? 'book' : 'text';
   const spot: Spot = { id,page,mode };
-  el('mode-text').title = id === 'brain' && !brain ? 'Private text · owner login' : 'Read digital text';
-  el('mode-book').title = id === 'brain' && !brain ? 'Private scan · owner login' : 'Read the original scan';
+  const needsQR = id === 'brain' && !brain;
+  el('mode-text').title = needsQR ? 'Unlock the full book with a private QR' : 'Read digital text';
+  el('mode-text').classList.toggle('needs-qr', needsQR);
+  el('mode-text').querySelector('span')!.textContent = needsQR ? 'Unlock' : 'Text';
   const chapterIndex = Math.max(0,book.chapters.filter(c => c.page <= page).length-1);
   const chapter = book.chapters[chapterIndex];
   active = spot;
   const locked = id === 'brain' && mode !== 'guide' && !brain;
   if (!locked) save('position-'+id,spot);
   const chapterName = 'Chapter ' + two(chapterIndex+1);
-  el('book-title').textContent = book.title;
+  el('book-title').textContent = el('full-title').textContent = book.title;
   document.title = book.title + ' · ' + (mode !== 'guide' ? leaf.label : chapterName) + ' · Immortal Machine';
-  el('chapter').textContent = mode === 'guide' ? 'Reading guide · ' + chapterName : page <= 0 ? 'Front matter' :
-    id === 'cybernetics' && page >= 273 ? 'References, answers & index' : chapterName + ' · ' + chapter.title;
-  if (id === 'wiener' && mode !== 'guide') {
-    el('chapter').textContent = page <= 0 ? 'Front matter' : page >= 97 ? 'Index' : chapterName;
-  }
+  const part = id==='cybernetics' ? partStarts.get(page) : undefined;
+  const end = id==='cybernetics' && page>=273 ? (page===273?'References':page<289?'Answers':'Index') :
+    id==='wiener' && page>=97 ? 'Index' : undefined;
+  el('chapter').textContent=mode==='guide' ? 'Reading guide · '+chapterName :
+    part || end || (id==='wiener' ? chapterName : chapterName+' · '+heading(id,chapterIndex,false));
+  el('reading-column').dataset.book=id;
+  el('prose').classList.toggle('chapter-start',chapter.page===page && !part);
+  el('prose').classList.toggle('part-start',!!part);
   el('edition').textContent = id === 'wiener' ? 'Norbert Wiener · © 1964 Massachusetts Institute of Technology' :
     id === 'cybernetics' ? '© 1956, 1999 The Estate of W. Ross Ashby' : '© W. Ross Ashby 1960';
   el('cc-note').hidden = id !== 'wiener';
+  el('share-page').title = id === 'brain' ? 'Share the public guide' : 'Share QR code';
+  el('share-page').setAttribute('aria-label', el('share-page').title);
   el('archive-label').textContent = id === 'wiener' ? 'MIT Press' : 'ashby.info';
   (el('original') as HTMLAnchorElement).href = book.url + (id === 'cybernetics' ? '#page=' + leaf.sheet : '');
   (el('use-guide') as HTMLAnchorElement).href = hash(id,chapter.page,'guide');
@@ -319,6 +362,7 @@ async function display() {
   if (!wasReading) el('book-title').focus({preventScroll:true});
   if (mode === 'guide') {
     paintMap(id,chapterIndex,page,leaf.label,true);
+    turnSheet(direction);
     el('guide-title').textContent = chapter.title;
     el('intro').textContent = chapter.intro;
     el('body').replaceChildren(...chapter.body.map(text => {
@@ -348,7 +392,7 @@ async function display() {
     return;
   }
   if (locked) {
-    await askForCopy((doc,pages) => { privateText = pages; brain = doc; refreshLock(); void display(); });
+    askForCopy((doc,pages) => { privateText = pages; brain = doc; refreshLock(); void display(); });
     return;
   }
   el('pdf-status').textContent = 'Opening page ' + leaf.label + '…';
@@ -361,10 +405,12 @@ async function display() {
       const source = id === 'brain' ? privateText! : await type.publicText(id);
       if (ticket !== version) return;
       el('raw-md').textContent = source[page] || '';
-      const prose = await type.pageText(source[page] || '{{scan}}', () => place({...spot, mode:'book'}));
+      const prose = await type.pageText(source[page] || '{{scan}}', () => button('mode-book').click());
       if (ticket === version) {
         el('prose').replaceChildren(prose);
         paintMap(id,chapterIndex,page,leaf.label,false,source);
+        if (returnY!==undefined) window.scrollTo(0,returnY);
+        turnSheet(direction);
       }
       return;
     }
@@ -374,6 +420,7 @@ async function display() {
     const element = await pdf.renderLeaf(doc,leaf);
     if (ticket !== version) return;
     surface.replaceChildren(element);
+    turnSheet(direction);
     el('pdf-status').textContent = '';
     // A scan remains usable if the companion transcription was unavailable.
     const source = id === 'brain' ? privateText :
@@ -394,10 +441,16 @@ async function display() {
 
 document.addEventListener('keydown', event => {
   if (document.querySelector('dialog[open]') || event.metaKey || event.ctrlKey || event.altKey || (event.target as Element).matches('input,textarea,select')) return;
-  if (event.key === 'Escape' && document.documentElement.classList.contains('immersive')) focusReading(false);
+  if (event.key === 'Escape' && document.documentElement.classList.contains('immersive')) {
+    if (closeActions()) event.preventDefault();
+    else focusReading(false);
+    return;
+  }
   if (event.key === '/') { event.preventDefault(); openPanel('search'); }
   if (!active || el('reader').querySelector<HTMLElement>('.turn')!.hidden || event.shiftKey ||
       !window.getSelection()?.isCollapsed) return;
+  if (!event.repeat && event.key.toLowerCase()==='c') { contents(active.id); return; }
+  if (!event.repeat && event.key.toLowerCase()==='s' && active.mode!=='guide') { button('mode-book').click(); return; }
   const scroller = (event.target as Element).closest('#surface,pre,table,mjx-container,#equation,#chart');
   if (scroller && scroller.scrollWidth>scroller.clientWidth+1) return;
   if (event.key === 'ArrowRight') button('next').click();

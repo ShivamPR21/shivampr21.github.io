@@ -179,3 +179,4 @@ cython_debug/
 .env.local
 *.ashby
 !/content/editions/brain.ashby
+*- Unlock.png

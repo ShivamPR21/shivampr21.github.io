@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+---
+<button id="top-recall" aria-label="Show reading controls" tabindex="-1"><Icon name="down" size={20}/></button>
+<nav id="top-actions" aria-label="Full-screen reading controls">
+  <div class="action-strip">
+    <a href="#library" aria-label="Back to library" title="Library"><Icon name="prev"/><span>Library</span></a>
+    <button id="actions-trigger" aria-controls="actions-body" aria-expanded="false" title="Reading tools">
+      <span id="full-title"></span><Icon name="down" size={17}/>
+    </button>
+    <button id="full-contents" aria-label="Contents" title="Contents (C)"><Icon name="list" size={20}/></button>
+    <button id="exit-full" aria-label="Exit full screen" title="Exit full screen"><Icon name="close" size={21}/></button>
+  </div>
+  <div id="actions-body" hidden>
+    <div id="tool-slot"></div>
+    <div class="more-actions">
+      <button data-panel="search"><Icon name="search"/>Search</button>
+      <button data-panel="saved"><Icon name="bookmark"/>Notebook</button>
+      <button data-panel="labs"><Icon name="lab"/>Experiments</button>
+      <button data-panel="share"><Icon name="qr"/>Share</button>
+      <button id="focus-theme"><Icon name="sun"/><Icon name="moon"/>Theme</button>
+    </div>
+  </div>
+</nav>
