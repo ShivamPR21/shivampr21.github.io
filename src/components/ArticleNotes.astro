@@ -1,0 +1,159 @@
+---
+import NoteTransfer from './NoteTransfer.astro';
+
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<div data-article-notes data-title={title}>
+  <button class="notes-trigger" type="button" aria-haspopup="dialog" aria-controls="article-notes" hidden>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 4H4v16h16v-8M9 15l1-4L19 2l3 3-9 9-4 1Z" />
+    </svg>
+    Notes
+  </button>
+  <dialog id="article-notes" aria-labelledby="notes-title" aria-describedby="notes-local">
+    <header>
+      <h2 id="notes-title">Reading notes</h2>
+      <button type="button" aria-label="Close notes" data-close>
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="m4 4 12 12M4 16 16 4"/>
+        </svg>
+      </button>
+    </header>
+    <div class="tools">
+      <p id="notes-local">Saved only in this browser unless you share.</p>
+      <button type="button" data-note-transfer aria-haspopup="dialog">Share / import</button>
+    </div>
+    <form>
+      <label for="note-section">Article section</label>
+      <select id="note-section"><option value="">Article opening</option></select>
+      <textarea rows="4" aria-label="Section note" autocomplete="off" placeholder="Write a note about this section…"></textarea>
+      <div class="actions">
+        <button type="submit">Save note</button>
+        <button type="button" data-delete hidden>Delete note</button>
+      </div>
+      <p role="status"></p>
+    </form>
+    <section aria-labelledby="notes-history">
+      <h3 id="notes-history">Quick look back</h3>
+      <p data-empty>Your saved notes will appear here.</p>
+      <ul></ul>
+      <template>
+        <li>
+          <a>
+            <span><small></small><strong></strong></span>
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M3 10h13m-6-6 6 6-6 6"/>
+            </svg>
+          </a>
+          <p></p>
+          <button type="button" hidden>Show more</button>
+        </li>
+      </template>
+    </section>
+  </dialog>
+</div>
+<NoteTransfer />
+
+<script>
+  import '../scripts/article-notes';
+</script>
+
+<style>
+  [hidden] { display: none !important; }
+  button {
+    padding: 0;
+    min-height: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: .82rem;
+    font-weight: 750;
+    cursor: pointer;
+  }
+  button:hover { color: var(--lime); }
+  .notes-trigger {
+    position: fixed;
+    z-index: 9;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    right: clamp(1rem, 2.5vw, 2.5rem);
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding-inline: 1rem;
+    background: var(--ink-soft);
+    color: var(--sun);
+    border: 1px solid currentColor;
+  }
+  .notes-trigger:hover { background: var(--sun); color: var(--ink); border-color: var(--sun); }
+  :global(html:has(#article-notes[open])) { overflow: hidden; }
+  dialog {
+    --gutter: clamp(1rem, 4vw, 1.65rem);
+    width: min(31rem, 100% - 1.5rem);
+    max-width: none;
+    max-height: min(44rem, 100dvh - 2rem);
+    margin: auto;
+    padding: 0 var(--gutter) var(--gutter);
+    background: var(--ink-soft);
+    color: var(--text);
+    border: 1px solid var(--line);
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+  }
+  dialog::backdrop { background: rgb(8 3 5 / 72%); }
+  header, .tools, .actions, li a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--ink-soft);
+    padding-top: .75rem;
+    z-index: 1;
+  }
+  h2 { font-size: clamp(1.3rem, 5vw, 1.65rem); line-height: 1.1; letter-spacing: -.04em; }
+  [data-close] { display: grid; place-items: center; width: 2.75rem; margin-right: -.7rem; }
+  p { color: var(--muted); font-size: .82rem; }
+  [data-note-transfer] { color: var(--sun); white-space: nowrap; text-decoration: underline; text-underline-offset: .25rem; }
+  form { margin-top: .85rem; }
+  label, h3 { color: var(--sun); font-size: .7rem; font-weight: 750; letter-spacing: .085em; text-transform: uppercase; }
+  select, textarea {
+    display: block;
+    width: 100%;
+    margin-block: .45rem .8rem;
+    padding: .6rem;
+    color: var(--text);
+    background: var(--ink);
+    font-size: 1rem;
+    line-height: 1.5;
+    border: 1px solid var(--line);
+    border-radius: 0;
+  }
+  select { text-overflow: ellipsis; }
+  textarea { resize: vertical; min-height: 5.5rem; }
+  textarea::placeholder { color: var(--muted); }
+  [type="submit"] { padding-inline: 1.2rem; color: var(--ink); background: var(--sun); }
+  [type="submit"]:enabled:hover { background: var(--lime); }
+  [type="submit"]:disabled { background: var(--line); color: var(--muted); cursor: default; }
+  [data-delete] { color: var(--coral); }
+  [role="status"] { margin-top: .35rem; min-height: 1.6em; }
+  [data-temporary] { color: var(--lime); }
+  section { border-top: 1px solid var(--line); padding-top: 1.15rem; margin-top: .35rem; }
+  [data-empty] { margin-top: .45rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding-top: 1rem; }
+  li + li { margin-top: 1rem; border-top: 1px solid var(--line); }
+  li a { color: var(--text); text-decoration: none; line-height: 1.4; }
+  li a:hover, li a:hover small, li button { color: var(--sun); }
+  li svg { flex-shrink: 0; color: var(--sun); }
+  small { display: block; font-size: .74rem; color: var(--muted); margin-bottom: .15rem; }
+  strong { font-size: .94rem; }
+  li p { margin-top: .4rem; white-space: pre-wrap; font-size: .89rem; color: var(--text); }
+  @media (max-width: 980px) {
+    .notes-trigger { bottom: calc(1.65rem + var(--nav-height, 4rem)); right: 1rem; }
+  }
+  @media print { [data-article-notes] { display: none; } }
+</style>

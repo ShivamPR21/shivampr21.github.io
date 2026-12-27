@@ -1,4 +1,8 @@
 ---
+import Nameplate from '../components/home/Nameplate.astro';
+import HotHits from '../components/home/HotHits.astro';
+import NewUpdates from '../components/home/NewUpdates.astro';
+import { updates } from '../lib/home-feed';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PolicyField from '../components/PolicyField.astro';
 import ResearchTheme from '../components/ResearchTheme.astro';
@@ -6,14 +10,18 @@ import { getCollection } from 'astro:content';
 import { researchThemes } from '../data/site';
 import { postHref, publicationHomeHref } from '../lib/publication';
 
+const items = await updates();
 const latestPosts = (await getCollection('writing', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || (b.data.seriesOrder ?? 0) - (a.data.seriesOrder ?? 0)).slice(0, 3);
 ---
 
 <BaseLayout>
-  <section class="hero shell">
+  <Nameplate site="personal"/>
+  <HotHits site="personal" items={items}/>
+  <NewUpdates site="personal" items={items}/>
+  <section id="policy-field" class="hero shell">
     <div class="hero-copy">
       <p class="eyebrow"><span>AI research practice</span><span>Bengaluru, India</span></p>
-      <h1>I study how <em>objectives</em> become behaviour.</h1>
+      <h2>I study how <em>objectives</em> become behaviour.</h2>
       <p class="hero-intro">I’m Shivam Pandey, an AI Research Engineer working across embodied intelligence, foundation models, interpretability, and the high-performance systems that make ambitious experiments possible.</p>
       <div class="hero-actions">
         <a class="button button--primary" href="/research/">Explore the research</a>
@@ -69,3 +77,45 @@ const latestPosts = (await getCollection('writing', ({ data }) => !data.draft)).
     <a class="button button--primary" href={publicationHomeHref()}>Enter the publication</a>
   </section>
 </BaseLayout>
+
+<style is:global>
+  #policy-field {border-top:1px solid var(--line);min-height:0;padding-block:clamp(2.5rem,4.1vw,4.5rem);gap:clamp(2rem,4vw,4rem);grid-template-columns:1fr 1fr}
+  #policy-field h2 {font-size:clamp(3.45rem,5.52vw,5.4rem);letter-spacing:-.055em;line-height:.97;word-spacing:.015em;margin-top:1.4rem}
+  #policy-field h2 {font-weight:630}
+  #policy-field h2 em {color:var(--sun);font-family:var(--font-editorial);font-weight:450;letter-spacing:-.045em}
+  #policy-field .hero-intro {font-size:clamp(1rem,1.18vw,1.14rem);margin-top:1.3rem;max-width:49ch}
+  #policy-field .hero-actions {margin-top:1.6rem}
+  #policy-field .hero-spectrum {margin-top:2rem}
+  #policy-field .field-stage {min-height:0;aspect-ratio:1.24}
+  #policy-field .policy-field figcaption span {white-space:nowrap}
+  @media(max-width:1100px) {#policy-field .field-status {display:none}}
+  @media(min-width:781px) and (max-width:980px) {
+    #policy-field h2 {font-size:5.55vw}
+    #policy-field .policy-field {margin-top:0}
+    #policy-field .field-stage {aspect-ratio:1}
+    #policy-field .hero-intro {font-size:.91rem}
+    #policy-field .hero-spectrum {gap:.4rem}
+    #policy-field .hero-spectrum div {padding-right:0}
+    #policy-field .hero-spectrum dd {font-size:.57rem}
+  }
+  @media(max-width:780px) {
+    #policy-field {grid-template-columns:1fr;gap:1.65rem}
+    #policy-field h2 {font-size:clamp(3.1rem,8.3vw,5rem)}
+    #policy-field .hero-intro {max-width:64ch}
+    #policy-field .policy-field {margin:0;width:100%}
+    #policy-field .field-stage {aspect-ratio:2.15}
+  }
+  @media(max-width:600px) {
+    #policy-field {padding-block:2rem}
+    #policy-field h2 {font-size:clamp(2.4rem,11.65vw,4rem)}
+    #policy-field .eyebrow {font-size:.6rem;gap:.75rem 1.2rem}
+    #policy-field .hero-actions {gap:.5rem 1rem}
+    #policy-field .hero-spectrum {display:none}
+    #policy-field .hero-intro {font-size:.95rem}
+    #policy-field .hero-actions a {font-size:.76rem}
+    #policy-field .hero-actions .button {padding-inline:.85rem}
+    #policy-field .field-stage {aspect-ratio:1.45}
+    #policy-field .policy-field figcaption {display:flex;align-items:baseline}
+    #policy-field .policy-field figcaption p {max-width:64%;text-align:right}
+  }
+</style>

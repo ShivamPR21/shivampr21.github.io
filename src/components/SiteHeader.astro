@@ -1,6 +1,7 @@
 ---
 const currentPath = Astro.url.pathname;
 const nav = [
+  ...(currentPath === '/' ? [{href:'#updates', label:'Updates'}] : []),
   { href: '/research/', label: 'Research' },
   { href: '/writing/', label: 'Writing' },
   { href: '/about/', label: 'About' },
