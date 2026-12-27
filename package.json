@@ -21,13 +21,18 @@
     "@fontsource-variable/manrope": "5.2.8",
     "@fontsource-variable/newsreader": "5.2.8",
     "astro": "7.3.5",
+    "dompurify": "3.5.2",
     "katex": "0.16.47",
+    "marked": "18.4.4",
+    "mathjax": "3.2.2",
     "mermaid": "12.2.0",
+    "pdfjs-dist": "6.5.438",
     "rehype-katex": "7.0.1",
     "remark-math": "6.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.4",
+    "@types/node": "^22.20.8",
     "typescript": "5.9.2"
   }
 }

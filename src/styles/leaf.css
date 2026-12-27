@@ -1,0 +1,32 @@
+#surface .leaf {
+  position: relative;
+  width: var(--width, min(100%, 700px));
+  margin-inline: auto;
+}
+#surface .leaf canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+[data-theme=night] #surface .leaf canvas {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+#surface .leaf svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-family: "Times New Roman", Times, serif;
+  font-weight: 400;
+  fill: transparent;
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+#surface .leaf text::selection {
+  color: transparent;
+  fill: transparent;
+  background: rgb(45 145 202 / 28%);
+}

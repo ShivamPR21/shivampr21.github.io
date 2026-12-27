@@ -1,0 +1,58 @@
+---
+import type { Book } from '../../lib/ashby';
+interface Props { id: Book }
+const intro = Astro.props.id === 'cybernetics';
+const waves = Array.from({ length: 43 }, (_, row) => {
+  const v = (row - 21) / 21;
+  return Array.from({ length: 113 }, (_, col) => {
+    const u = (col - 56) / 56;
+    const x = 106 + 104 * u + 17 * v;
+    const y = 211 + 48 * v - 13 * u - (41 + 11 * Math.cos(6*v)) * Math.sin(4.1*u+2.2*v) * Math.exp(-1.7*(u*u+v*v));
+    return (col ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+  }).join('');
+});
+---
+<div aria-hidden="true" class:list={['jacket', {pacific: !intro}]}>
+  <svg viewBox="0 0 200 296" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g fill="currentColor">
+      <text x="23" y="30" font-size="9.5" letter-spacing="1.4" font-weight="650" font-family="var(--sans)">W. ROSS ASHBY</text>
+      <g font-family="var(--serif)" letter-spacing="-.85" font-weight="480">
+        {intro ? <>
+          <text x="22" y="69" font-size="24">An Introduction</text>
+          <text x="22" y="94" font-size="24">to Cybernetics</text>
+        </> : <>
+          <text x="22" y="72" font-size="34">Design for</text>
+          <text x="22" y="105" font-size="34">a Brain</text>
+        </>}
+      </g>
+    </g>
+    {intro ? <>
+      <g stroke="#241d14" stroke-width="1.22">
+        {Array.from({length:43},(_,i) => <ellipse cx="114" cy="213" rx="109" ry="43" transform={`rotate(${i * 4.186} 112 220)`}/>)}
+      </g>
+      <circle cx="112" cy="220" r="16" fill="currentColor"/>
+      <circle cx="112" cy="220" r="7" fill="#251e17"/>
+    </> : <>
+      <g stroke="currentColor" stroke-width="1">{waves.map(d => <path d={d}/>)}</g>
+      <circle cx="141" cy="141" r="15" fill="#ff7144"/>
+    </>}
+  </svg>
+</div>
+<style>
+  .jacket {
+    position:relative; width:100%; aspect-ratio:200/296; background:#d64623; color:#fff4d9;
+    border-radius:3px 4px 2px 3px; isolation:isolate; transform:perspective(1150px) rotateY(-8deg) rotateZ(-3deg);
+    box-shadow:-1px 1px 0 #592511,1px 1px 0 #924720,0 3px #dbccb4,0 4px #9c907d,0 5px #eadfc9,0 6px #663725,
+      0 11px 11px -5px #37241266,3px 19px 26px -12px #371c0c66;
+    transition:transform .3s;
+  }
+  .jacket.pacific { background:#114c50; color:#ffeac6; transform:perspective(1150px) rotateY(-8deg) rotateZ(2.5deg);
+    box-shadow:-1px 1px #112726,1px 1px #17312e,0 3px #dbccb4,0 4px #9c907d,0 5px #eadfc9,0 6px #0c302d,
+      0 11px 11px -5px #10272466,3px 19px 26px -12px #10272477;
+  }
+  a:hover .jacket, a:focus-visible .jacket {transform:translateY(-6px) rotate(-1deg)}
+  .jacket svg {display:block;width:100%;border-radius:inherit}
+  .jacket:before,.jacket:after {content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+  .jacket:before { background: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");opacity:.58;mix-blend-mode:overlay}
+  .jacket:after {background:linear-gradient(90deg,#0004,#fff2 1.8%,#0002 4%,#0004 5.1%,#fff3 6%,transparent 7%,#fff1 37%,#0001 100%);box-shadow:inset 0 1px 2px #fff5,inset -1px 0 2px #0003}
+</style>

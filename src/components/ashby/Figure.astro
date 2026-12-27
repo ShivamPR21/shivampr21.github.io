@@ -1,0 +1,25 @@
+---
+// A family of phase-shifted Lissajous curves, typeset as an original plate.
+const curves = Array.from({length:32}, (_, i) => {
+  const phase = (i - 15.5) / 15.5;
+  return Array.from({length:181}, (_, j) => {
+    const t = j * Math.PI / 90;
+    const x = 244 + 178*Math.sin(t) + phase * 41*Math.cos(2*t);
+    const y = 103 + 63*Math.sin(2*t + phase*.67) - 22*Math.sin(t);
+    return (j ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+  }).join('')+'Z';
+});
+---
+<svg class="plate" viewBox="0 0 488 206" fill="none" aria-hidden="true">
+  <g stroke="currentColor" opacity=".48" stroke-dasharray="2.4,4" stroke-width=".8">
+    <path d="M0 103H488M244 0V206M66 16V190M422 16V190"/>
+    <path d="M10 40H478M10 166H478"/>
+  </g>
+  <path d="M66 35v10m-5-5h10m351 121v10m-5-5h10" stroke="currentColor"/>
+  <g stroke="currentColor" stroke-width=".85" opacity=".9">
+    {curves.map((d,i)=><path d={d} stroke={i>22?'var(--accent)':undefined} />)}
+  </g>
+  <circle cx="244" cy="103" r="7" fill="var(--accent)"/>
+  <circle cx="66" cy="125" r="4" fill="currentColor"/>
+  <circle cx="422" cy="81" r="4" fill="currentColor"/>
+</svg>

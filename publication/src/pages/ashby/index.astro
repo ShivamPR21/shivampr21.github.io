@@ -1,0 +1,222 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/newsreader/standard.css';
+import '@fontsource-variable/newsreader/standard-italic.css';
+import '../../../../src/styles/ashby.css';
+import { bookIDs, books } from '../../../../src/lib/ashby';
+
+import Icon from '../../../../src/components/ashby/Icon.astro';
+import Figure from '../../../../src/components/ashby/Figure.astro';
+import Mark from '../../../../src/components/ashby/Mark.astro';
+import Cover from '../../../../src/components/ashby/Cover.astro';
+import AshbyExperiments from '../../../../src/components/AshbyExperiments.astro';
+const introEnabled = import.meta.env.ASHBY_NONPROFIT !== 'false';
+
+const paths = [
+  ['State & prediction','What must a world model remember?','cybernetics/24','brain/241'],
+  ['Requisite variety','When do more actions improve control?','cybernetics/202','brain/148'],
+  ['Ultrastability','When should a machine change its own rules?','cybernetics/244','brain/80'],
+];
+---
+<!doctype html>
+<html lang="en" data-intro={introEnabled ? 'yes' : 'no'}>
+  <head>
+    <meta charset="utf-8"/>
+    {!import.meta.env.DEV && <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; font-src 'self' blob: data:; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"/>}
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <title>Reading W. Ross Ashby · Immortal Machine</title>
+    <meta name="description" content="Explore An Introduction to Cybernetics and Design for a Brain with chapter guides, interactive experiments and a local reading notebook."/>
+    <link rel="canonical" href="https://immortalmachine.co/ashby/"/>
+    <link rel="icon" href="/favicon.svg"/>
+
+  </head>
+  <body>
+    <header class="mast wrap">
+      <a class="brand" href="/"><Mark/>Immortal Machine</a>
+      <nav aria-label="Reading room">
+        <a id="library-link" href="#library">Library</a>
+        <button data-panel="labs">Experiments</button>
+        <button data-panel="saved" aria-label="Notebook"><Icon name="bookmark" size={16}/><span>Notebook</span></button>
+        <button data-panel="search" title="Search" aria-label="Search"><Icon name="search" size={20}/></button>
+        <button id="theme" title="Switch theme" aria-label="Switch theme"><Icon name="moon" size={19}/><Icon name="sun" size={19}/></button>
+      </nav>
+    </header>
+    <main id="library" class="wrap">
+      <section class="hero">
+        <div>
+          <p class="overline"><span></span> The reading room</p>
+          <h1>W. Ross <i>Ashby</i></h1>
+          <p class="deck">Two books on how machines learn, adapt and stay in control. Read by chapter or test an idea in an experiment.</p>
+        </div>
+        <Figure/>
+      </section>
+      <section class="shelf" aria-label="Books">
+        {bookIDs.map(id => {
+          const book = books[id];
+          const full = id === 'cybernetics' && introEnabled;
+          const start = '#' + id + '/1/' + (full ? 'text' : 'guide');
+          return <article data-book={id}>
+            <a class="cover" href={start} aria-label={'Open '+book.title}><Cover id={id} /></a>
+            <div class="details">
+              <p class="eyeline">{book.year}<span>·</span>{book.chapters.length} chapters</p>
+              <h2>{book.title}</h2>
+              <p>{book.description}</p>
+              <div class="shelf-actions">
+                <a class="primary start" href={start}><span>{full ? 'Read book' : 'Read guide'}</span><Icon name="arrow"/></a>
+                <button data-contents={id}><Icon name="list" size={16}/>Contents</button>
+              </div>
+              {id === 'brain' ? <a class="archive owner" href="#brain/1/text"><Icon name="lock" size={14}/>Owner login</a> :
+                <a class="archive" href={book.url} target="_blank" rel="noopener">Original PDF <Icon name="external" size={13}/></a>}
+            </div>
+          </article>;
+        })}
+      </section>
+      <div class="credit">
+        <span>Digital editions from the <a href="https://ashby.info/" target="_blank" rel="noopener">W. Ross Ashby Digital Archive <Icon name="external" size={14}/></a></span>
+        <button data-panel="sources">Sources &amp; rights</button>
+      </div>
+      <section class="paths">
+        <p class="overline"><span></span> Reading paths</p>
+        <h2>One question, two books</h2>
+        {paths.map(([name, prompt, left, right], i)=><div class="path">
+          <span class="eyeline">0{i+1}</span><h3>{name}</h3><p>{prompt}</p>
+          <div>
+            <a href={'#'+left+'/guide'}>Cybernetics <Icon name="arrow" size={15}/></a>
+            <a href={'#'+right+'/guide'}>Brain <Icon name="arrow" size={15}/></a>
+          </div>
+        </div>)}
+      </section>
+      <footer><a href="https://shivampr21.com/">Shivam Pandey</a><a href="/writing/">All writing <Icon name="arrow" size={16}/></a></footer>
+    </main>
+    <main id="reader" hidden>
+      <div class="wrap reader-head">
+        <div>
+          <a href="#library" class="back"><Icon name="prev" size={15}/> Library</a>
+          <h1 tabindex="-1" id="book-title"></h1>
+        </div>
+        <div class="tools">
+          <button id="forget-file" hidden><Icon name="lock" size={16}/> Lock</button>
+          <button id="contents"><Icon name="list"/>Contents</button>
+          <div class="switch"><button id="mode-text">Text</button><button id="mode-book">Scan</button><button id="mode-guide">Guide</button></div>
+          <button id="smaller" aria-label="Zoom out" title="Zoom out"><Icon name="minus"/></button>
+          <button id="larger" aria-label="Zoom in" title="Zoom in"><Icon name="plus"/></button>
+          <button id="mark" aria-label="Bookmark this page" title="Bookmark this page"><Icon name="bookmark"/></button>
+          <button id="note" aria-label="Write a note" title="Write a note"><Icon name="notes"/></button>
+        </div>
+      </div>
+      <section id="reading" class="reading wrap">
+        <div class="page-heading"><span class="eyeline" id="chapter"></span><a id="original" target="_blank" rel="noopener">ashby.info <Icon name="external" size={14}/></a>
+          <button id="expand" title="Full-screen reading" aria-label="Full-screen reading"><Icon name="expand" size={21}/></button></div>
+        <button id="exit-full" aria-label="Exit full screen" title="Exit full screen" hidden><Icon name="close"/></button>
+        <section id="reflow" hidden>
+          <article id="prose"></article>
+          <details id="md-source"><summary>View page Markdown</summary><pre id="raw-md"></pre></details>
+          <div class="edition-line"><span>Machine transcription · Check notation against the scan.</span><button class="under" id="verify">Compare scan</button></div>
+        </section>
+        <div id="facsimile" hidden>
+          <div id="pdf-status" role="status"></div>
+          <div id="surface"></div>
+        </div>
+        <section id="get-copy" hidden>
+          <h2 id="access-title">Your private copy</h2>
+          <p id="load-instructions"></p>
+          <a class="primary" target="_blank" rel="noopener" id="get-pdf" href={books.cybernetics.url} hidden>Read the archive PDF <Icon name="external"/></a>
+          <form id="unlock" hidden>
+            <label id="file-label">Owner’s encrypted book (.ashby)
+              <input type="file" id="local-file" accept=".ashby"/>
+            </label>
+            <label>Username
+              <input id="account" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false"/>
+            </label>
+            <label>Password
+              <input id="password" type="password" required autocomplete="current-password"/>
+            </label>
+            <div class="cta">
+              <button id="unlock-btn" class="primary" type="submit">Unlock book</button>
+              <button id="remove" type="button" hidden>Remove saved copy</button>
+            </div>
+          </form>
+          <p id="file-error" role="alert"></p>
+          <p id="privacy">The encrypted book stays in this browser. Your notes and bookmarks are separate. The book locks when you leave the reader or after 15 minutes of inactivity.</p>
+          <a id="use-guide" class="under" href="#brain/1/guide">Read the free chapter guide</a>
+        </section>
+        <article id="guide">
+          <h2 id="guide-title"></h2>
+          <p id="intro"></p>
+          <div id="close-reading" hidden>
+            <blockquote><p id="excerpt"></p><footer id="citation"></footer></blockquote>
+            <p class="eyeline">A close reading</p>
+            <p id="commentary"></p>
+          </div>
+          <div id="body"></div>
+          <aside><p class="eyeline">Think it through</p><p id="question"></p>
+            <details id="solution"><summary>Compare your reasoning</summary><p id="answer"></p></details>
+          </aside>
+          <div class="cta">
+            <button class="primary" id="open-chapter">Read this chapter <Icon name="arrow"/></button>
+            <button id="try-lab"><Icon name="lab"/> Try the experiment</button>
+          </div>
+        </article>
+        <details id="illustration" hidden>
+          <summary>Explore the mechanism</summary>
+          <figure>
+            <p class="eyeline">Immortal Machine · Study diagram</p>
+            <h3 id="plate-title"></h3>
+            <div id="chart"></div>
+            <div id="equation"></div>
+            <figcaption id="caption"></figcaption>
+            <details><summary>View Mermaid and LaTeX</summary><pre id="notation"></pre></details>
+          </figure>
+        </details>
+        <p id="chapter-source"></p>
+        <div class="source-line">
+          <button data-panel="sources">Sources &amp; rights</button>
+          <span id="edition"></span>
+        </div>
+      </section>
+      <nav class="turn" aria-label="Turn pages">
+        <progress id="progress" value="0" max="1" aria-label="Reading position"></progress>
+        <div>
+          <button id="previous" aria-label="Previous"><Icon name="prev"/><span>Previous</span></button>
+          <form id="jump"><label for="page">Page</label><input id="page" autocomplete="off" aria-describedby="total" aria-label="Go to page or chapter"/><span id="total"></span></form>
+          <button id="next" aria-label="Next"><span>Next</span><Icon name="next"/></button>
+        </div>
+      </nav>
+    </main>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <header><h2 id="panel-title"></h2><button aria-label="Close" id="close"><Icon name="close" size={24}/></button></header>
+      <div class="panel-body">
+        <section id="labs" hidden><AshbyExperiments /></section>
+        <section id="chapters" hidden><p id="toc-title"></p><div id="toc"></div></section>
+        <section id="saved" hidden>
+          <p>Notes and bookmarks are saved in this browser outside the book’s password protection.</p><div id="saved-list"></div>
+          <button class="under" id="export">Download notebook</button>
+        </section>
+        <section id="writing" hidden>
+          <label id="note-title" for="thought"></label>
+          <textarea id="thought" rows="7" placeholder="What did you notice?"></textarea>
+          <div class="cta"><button class="primary" id="save">Save note</button><button id="clear">Delete note</button></div>
+        </section>
+        <section id="search" hidden>
+          <input type="search" id="query" autocomplete="off" aria-label="Search the reading room" placeholder="Try feedback, regulation or learning…"/>
+          <p id="search-status" role="status"></p>
+          <div id="results"></div>
+        </section>
+        <section id="sources" hidden>
+          <p>Original books by W. Ross Ashby. The <a href="https://ashby.info/" target="_blank" rel="noopener">W. Ross Ashby Digital Archive (ashby.info)</a> provides the source editions. This independent reading room adds chapter guides, cover designs and experiments.</p>
+          <h3>An Introduction to Cybernetics</h3>
+          <p>Chapman &amp; Hall, 1956. Second impression, 1957. Electronic edition prepared for Principia Cybernetica Web in 1999. The <a target="_blank" rel="noopener" href={books.cybernetics.url+'#page=1'}>Estate’s notice on the first sheet</a> permits nonprofit educational and research distribution with the notice intact.</p>
+          <p>Use Text for reflowable Markdown, Scan to check the source, and Guide for commentary. Mathematics and diagrams in the study panels are independent illustrations. Automatic transcriptions can misread formulae, tables and punctuation.</p>
+          <p>© 1956, 1999 The Estate of W. Ross Ashby. The reader shows individual pages of the original file. The complete notice and production credits remain in the front matter.</p>
+          {introEnabled && <p><a href="/ashby/edition/cybernetics.md" download>Download the Cybernetics transcription (.md)</a></p>}
+          <h3>Design for a Brain</h3>
+          <p>First published in 1952. The <a target="_blank" rel="noopener" href="https://ashby.info/bibliography.html">revised second edition</a> is © W. Ross Ashby 1960. The full reader is private. It opens the owner’s encrypted copy on their device. The open companion gives our own readings and examples. Brief quotations are attributed to the 1960 edition by page and section.</p>
+          <p><a href="https://ashby.info/copyright.html" target="_blank" rel="noopener">Archive terms</a> · <a href="/writing/">More writing by Shivam Pandey</a> · <a href="/ashby/notices.txt">Software licences</a></p>
+        </section>
+      </div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <noscript>Enable JavaScript for the interactive reader, or use the original PDF links above.</noscript>
+    <script>import '../../../../src/scripts/ashby/reader';</script>
+  </body>
+</html>

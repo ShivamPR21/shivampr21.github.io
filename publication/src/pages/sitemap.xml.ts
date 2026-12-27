@@ -3,5 +3,5 @@ import { isPublicationPost, postPath, PUBLICATION_ORIGIN, sitemapResponse } from
 
 export async function GET() {
   const posts = await getCollection('writing', ({ data }) => !data.draft);
-  return sitemapResponse(PUBLICATION_ORIGIN, ['/', '/writing/', ...posts.filter(isPublicationPost).map(postPath)]);
+  return sitemapResponse(PUBLICATION_ORIGIN, ['/', '/ashby/', '/writing/', ...posts.filter(isPublicationPost).map(postPath)]);
 }

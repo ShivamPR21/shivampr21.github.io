@@ -1,0 +1,170 @@
+[
+  {
+    "title": "Patterns of behaviour",
+    "page": 1,
+    "sheet": 5,
+    "side": "right",
+    "intro": "What could a bicycle courier and a sailing boat have in common?",
+    "body": [
+      "Cybernetics studies the range of behaviours a system can produce and the conditions that narrow that range. Describing behaviour precisely lets us compare systems built from very different materials.",
+      "A courier leaning into a crosswind and a sailor adjusting a rudder both correct a drift off course. For either journey, we can track the size of the drift and the time it takes to recover."
+    ],
+    "question": "What would you measure to tell which traveller corrects a drift sooner?"
+  },
+  {
+    "title": "Following a rule",
+    "page": 9,
+    "sheet": 9,
+    "side": "right",
+    "intro": "A lamp has one button and three settings, so where will five presses leave it?",
+    "body": [
+      "A transformation assigns a destination to each starting state. If every destination belongs to the original set of states, the transformation is closed on that set. You can keep applying the same rule.",
+      "Suppose each press takes the lamp from off to dim, from dim to bright, or from bright to off. Draw an arrow for each move. Every third press brings you back to your starting point."
+    ],
+    "question": "Starting at dim, where will the lamp be after 101 presses?"
+  },
+  {
+    "title": "What counts as a state?",
+    "page": 24,
+    "sheet": 17,
+    "side": "left",
+    "intro": "Two lifts pass the third floor at the same moment and arrive at different floors next.",
+    "body": [
+      "In a determinate machine under fixed conditions, each state has one successor. If a recorded state appears to lead to several outcomes, your description may leave out a variable that matters.",
+      "Imagine two lifts moving one floor per tick and reversing only at the ends of the shaft. Recording the floor alone hides the direction of travel. The pair of values, floor and direction, lets you predict the next floor."
+    ],
+    "question": "If passengers could request stops, what else would your description need?"
+  },
+  {
+    "title": "Closing the loop",
+    "page": 42,
+    "sheet": 26,
+    "side": "left",
+    "intro": "A water tank can turn off the very tap that fills it.",
+    "body": [
+      "An input selects which rule determines the next state of a machine. Connecting two machines lets the output of one supply the input to the other. If the influence travels back to its source, the connection forms a feedback loop.",
+      "In a tank, rising water lifts a float. The float closes a valve, slowing the flow into the tank. The new flow rate then shapes the next change in water level."
+    ],
+    "question": "What would happen if lifting the float opened the valve wider?"
+  },
+  {
+    "title": "After a disturbance",
+    "page": 73,
+    "sheet": 42,
+    "side": "right",
+    "intro": "A marble can rest at the bottom of a bowl or balance on its upturned base.",
+    "body": [
+      "At equilibrium, a system left alone stays in its current state. To investigate stability, move it a little and follow what happens next. The size and direction of the disturbance matter.",
+      "With a little friction, a marble nudged inside a bowl rolls back and settles. On a rounded summit, even a tiny nudge sends it away. The two resting positions look equally still before the experiment."
+    ],
+    "question": "How would you find the largest push the bowl can absorb without losing the marble?"
+  },
+  {
+    "title": "Testing a hidden mechanism",
+    "page": 86,
+    "sheet": 49,
+    "side": "left",
+    "intro": "A sealed box has two buttons and one light, and you can press the buttons in any order.",
+    "body": [
+      "A black box investigation begins with a record of inputs and observable responses. Different internal mechanisms can fit the same record. A useful experiment gives competing explanations a chance to disagree.",
+      "Suppose pressing the red button once lights a dark lamp. One explanation says red always turns the lamp on. Another says red reverses its current state. Both explain the first observation."
+    ],
+    "question": "Which single press would distinguish those two explanations?"
+  },
+  {
+    "title": "Counting possibilities",
+    "page": 121,
+    "sheet": 66,
+    "side": "right",
+    "intro": "Three switches can give you eight settings, unless two of them are wired together.",
+    "body": [
+      "Variety counts the states an observer can distinguish. Independent choices multiply the number of possible combinations. A constraint rules out some combinations, so the whole system has less variety than the independent parts would allow.",
+      "Three independent on-off switches give eight combinations, or three bits of variety. If the first two must always match, that pair offers just two choices. Together with the third switch, the panel now offers four combinations."
+    ],
+    "question": "How many states could you distinguish if the panel showed only the number of switches that are on?"
+  },
+  {
+    "title": "What a signal preserves",
+    "page": 140,
+    "sheet": 76,
+    "side": "left",
+    "intro": "A station display tells you a train is late, leaving you to guess the length of the delay.",
+    "body": [
+      "A channel transmits a distinction when different inputs give distinguishable outputs. If several inputs produce the same output, a receiver working from that output alone cannot recover which input occurred.",
+      "A display that reports delays in whole minutes can distinguish a two-minute wait from a twenty-minute wait. Replacing both numbers with a single warning light loses that distinction. A brighter warning light leaves the same uncertainty."
+    ],
+    "question": "How would you use two lights to distinguish an on-time train, a short delay and a long delay?"
+  },
+  {
+    "title": "Surprise in a sequence",
+    "page": 161,
+    "sheet": 87,
+    "side": "right",
+    "intro": "Two lamps flash red and blue equally often, yet you can predict every flash of one of them.",
+    "body": [
+      "The information a new signal provides depends on what the receiver already knows. In a sequence, earlier signals can narrow the possibilities for the next one. Entropy measures the average uncertainty under a given probability model.",
+      "One lamp alternates colours. After the first flash, its next colour is certain. The other lamp uses a fresh fair coin toss each time. Watching its past leaves a full bit of uncertainty about the next flash."
+    ],
+    "question": "Which observation would rule out strict alternation in a perfectly recorded sequence?"
+  },
+  {
+    "title": "What must stay within bounds?",
+    "page": 195,
+    "sheet": 104,
+    "side": "right",
+    "intro": "A lizard may need to change its position many times to keep its temperature within a narrow range.",
+    "body": [
+      "To study biological regulation, identify the essential variables and the limits within which the organism can survive. Many different states of the body and its surroundings may satisfy those limits.",
+      "A lizard moving between a sunlit stone and a shaded crevice can keep its body temperature within bounds as sunlight changes. Variation in its behaviour helps restrict variation in the quantity that matters for survival."
+    ],
+    "question": "If shade disappears, which measurements would reveal whether the lizard can still regulate its temperature?"
+  },
+  {
+    "title": "Matching the disturbance",
+    "page": 202,
+    "sheet": 108,
+    "side": "left",
+    "intro": "A parcel sorter serves four towns, but its gate can send a parcel in only two directions.",
+    "body": [
+      "The law of requisite variety places a limit on regulation. When different disturbances require different corrections, the regulator needs enough distinct responses and enough information to select the right one.",
+      "If each town has its own chute, a single two-way gate cannot make all four choices in one step. Two successive two-way decisions can reach four chutes, provided the address guides both decisions."
+    ],
+    "question": "Can the extra gates help if the scanner reads two towns as having the same code?"
+  },
+  {
+    "title": "Learning from an error",
+    "page": 219,
+    "sheet": 117,
+    "side": "right",
+    "intro": "A shower turns too hot just after you have given the tap another twist.",
+    "body": [
+      "An error-controlled regulator uses the difference between a measured outcome and a target to choose its next action. A disturbance must affect the measurement before this kind of regulator can detect it.",
+      "When water takes several seconds to travel from the mixer to the showerhead, you feel the result of an earlier setting. Repeated corrections during that delay can carry the temperature past the target and start a cycle of overcorrection."
+    ],
+    "question": "How could you test whether waiting between adjustments reduces the swings?"
+  },
+  {
+    "title": "Choosing a rule at scale",
+    "page": 244,
+    "sheet": 130,
+    "side": "left",
+    "intro": "A greenhouse with twenty watering valves has over a million possible on-off settings.",
+    "body": [
+      "Designing a regulator means selecting a rule that works across many disturbances. If a large system separates into independent parts, the designer can choose a rule for each part and greatly reduce the search.",
+      "Imagine twenty beds, each with a moisture sensor and its own valve. A gardener can test one bed at a time if watering it leaves the others unchanged. Shared pipes that lose pressure when several valves open complicate that strategy."
+    ],
+    "question": "Which two-valve experiment would reveal whether the beds can be treated independently?"
+  },
+  {
+    "title": "Regulators that build regulators",
+    "page": 265,
+    "sheet": 141,
+    "side": "right",
+    "intro": "One gardener sets a moisture threshold and leaves a greenhouse to handle thousands of decisions.",
+    "body": [
+      "A regulator can extend its reach by selecting or configuring other regulators. To understand the apparent gain, trace where the extra information and capacity for action enter the system.",
+      "The gardener sets a target once. Local sensors then supply fresh information about each bed, and each valve can respond independently throughout the season. The many watering decisions draw on a continuing supply of measurements from the soil."
+    ],
+    "question": "If all the sensors reported the same average moisture level, which decisions would become impossible?"
+  }
+]

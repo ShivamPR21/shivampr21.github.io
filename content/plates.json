@@ -1,0 +1,222 @@
+{
+  "cybernetics": [
+    {
+      "title": "A common measure of drift",
+      "mermaid": "flowchart TD\n C[\"Bicycle\"] --> E[\"Sideways error\"]\n B[\"Boat\"] --> E\n E --> R[\"Recovery time\"]",
+      "tex": "e(t)=x(t)-x_{\\rm course}(t)",
+      "caption": "Measure the traveller’s position x and the intended course sideways from the same line at time t. The signed gap e lets you compare how long each traveller takes to get back within a chosen tolerance."
+    },
+    {
+      "title": "Three presses make a circuit",
+      "mermaid": "flowchart TD\n O([\"Off\"]) --> D([\"Dim\"])\n D --> B([\"Bright\"])\n B --> O",
+      "tex": "s_n=(s_0+n)\\bmod 3",
+      "caption": "Number off, dim and bright as 0, 1 and 2. After n presses, the setting is the remainder when the starting number plus n is divided by three."
+    },
+    {
+      "title": "A fork at the third floor",
+      "mermaid": "flowchart LR\n U[\"3 going up\"] --> H([\"Floor 4\"])\n D[\"3 going down\"] --> L([\"Floor 2\"])",
+      "tex": "f_{t+1}=f_t+d_t",
+      "caption": "For a lift moving one floor per tick, f is the floor and d is the direction of its next move, either +1 or −1. At an end floor, reverse direction before applying the rule."
+    },
+    {
+      "title": "The float closes the tap",
+      "mermaid": "flowchart TD\n H[\"Water level\"] --> F[\"Float height\"]\n F --> V[\"Valve opening\"]\n V -->|inflow| H",
+      "tex": "\\Delta V=(q_{\\rm in}-q_{\\rm out})\\,\\Delta t",
+      "caption": "The change in volume ΔV equals the net flow rate times the interval Δt, using average rates q. Closing the valve reduces the rate of rise and can reverse it if the outflow is large enough."
+    },
+    {
+      "title": "Two fates for a nudge",
+      "mermaid": "flowchart TD\n P[\"Small nudge\"] --> B[\"Bowl\"]\n P --> R[\"Summit\"]\n B --> S([\"Settles\"])\n R --> A([\"Rolls away\"])",
+      "tex": "r_{n+1}=a\\,r_n",
+      "caption": "As a local model, let r measure the size of a departure from rest at successive samples n. With a constant positive multiplier a, the departure shrinks for a below one and grows for a above one."
+    },
+    {
+      "title": "Ask the lamp twice",
+      "mermaid": "flowchart TD\n D([\"Dark\"]) -->|red| L([\"Lit\"])\n L -->|set on| S[\"Still lit\"]\n L -->|toggle| T[\"Dark again\"]",
+      "tex": "S(1)=1,\\qquad T(1)=0",
+      "caption": "Write 1 for lit and 0 for dark. Press red again while the lamp is lit to separate the set-on rule S from the toggle rule T."
+    },
+    {
+      "title": "The price of a shared wire",
+      "mermaid": "flowchart TD\n A[\"Switches 1 and 2\"] --> P[\"One shared bit\"]\n P --> R([\"Four settings\"])\n B[\"Switch 3\"] --> R",
+      "tex": "N=2^k=2^2=4",
+      "caption": "Each of k freely selectable on-off choices doubles the number N of distinguishable settings. Wiring two switches together leaves two free choices."
+    },
+    {
+      "title": "The display forgets how late",
+      "mermaid": "flowchart LR\n A[\"2 minutes\"] --> W([\"Late\"])\n B[\"20 minutes\"] --> W\n C[\"0 minutes\"] --> O([\"On time\"])",
+      "tex": "f(2)=f(20)\\ne f(0)",
+      "caption": "Let f turn a delay in whole minutes into the station’s message. If every positive delay gives the same warning, the warning alone cannot distinguish two minutes from twenty."
+    },
+    {
+      "title": "What follows red?",
+      "mermaid": "flowchart TD\n R[\"Last flash red\"] --> A[\"Alternating\"]\n R --> F[\"Fair coin\"]\n A --> B([\"Blue\"])\n F --> B\n F --> X([\"Red\"])",
+      "tex": "I=-\\log_2 p",
+      "caption": "A flash with conditional probability p given the preceding flashes carries I bits of surprise. Blue after red has probability one under alternation and one half under independent fair flashes, giving zero and one bit respectively."
+    },
+    {
+      "title": "A lizard’s thermal corridor",
+      "mermaid": "flowchart TD\n C[\"Too cold\"] -->|sun| S([\"In range\"])\n H[\"Too hot\"] -->|shade| S",
+      "tex": "T_{\\min}\\le T(t)\\le T_{\\max}",
+      "caption": "T is body temperature at time t, and the two limits bound a chosen tolerable range. A move into sun or shade can bring the animal back inside if that patch changes heat flow in the right direction."
+    },
+    {
+      "title": "Two decisions for four towns",
+      "mermaid": "flowchart TD\n G[\"First fork\"] -->|left| A[\"Second fork\"]\n G -->|right| B[\"Second fork\"]\n A --> C([\"A or B\"])\n B --> D([\"C or D\"])",
+      "tex": "2^k\\ge N",
+      "caption": "A full binary tree of k successive choices can reach 2 to the power k destinations. Serving N towns requires at least that many paths and an address that identifies the right path, so four towns need at least two binary choices."
+    },
+    {
+      "title": "Turning the tap too soon",
+      "mermaid": "flowchart TD\n K[\"Tap setting\"] -->|delay| T[\"Felt temperature\"]\n T --> E[\"Error\"]\n R[\"Target\"] --> E\n E -->|adjust| K",
+      "tex": "u_{t+1}=u_t+k(T_* - T_t)",
+      "caption": "At tick t, adjust the tap setting u by a positive gain k times the difference between target temperature T* and felt temperature T. A delay means the same cold water can prompt several turns toward hot."
+    },
+    {
+      "title": "Twenty beds, tested separately",
+      "mermaid": "flowchart TD\n W[\"Twenty valves\"] --> J[\"Joint trials\"]\n W --> S[\"Separate trials\"]\n J --> A([\"1,048,576\"])\n S --> B([\"40\"])",
+      "tex": "2^{20}\\quad\\text{versus}\\quad 2\\cdot20",
+      "caption": "Count one test per setting with a fixed water supply. Exhaustively testing all joint settings takes over a million trials, while two tests per bed reveal all individual responses if the beds never affect one another."
+    },
+    {
+      "title": "One threshold, many decisions",
+      "mermaid": "flowchart LR\n T[\"Target\"] --> A[\"Valve A\"]\n T --> B[\"Valve B\"]\n X[\"Soil A\"] --> A\n Y[\"Soil B\"] --> B",
+      "tex": "u_i=\\mathbf{1}\\{m_i<\\theta\\}",
+      "caption": "For bed i, let m be the local moisture reading and θ the gardener’s shared threshold. The indicator sets valve command u to 1 for open below the threshold and 0 for shut otherwise."
+    }
+  ],
+  "brain": [
+    {
+      "title": "Learning a gentler grip",
+      "mermaid": "flowchart TD\n G[\"Grip\"] --> B[\"Braking\"]\n B --> E[\"Excess force\"]\n E -->|adjust| G",
+      "tex": "g_{n+1}=g_n-\\eta e_n",
+      "caption": "On trial n, let g be grip pressure and e the amount by which braking exceeds the target. With a small positive adjustment rate η and brakes that respond more strongly to more pressure, excess braking prompts a gentler squeeze."
+    },
+    {
+      "title": "A snapshot needs an arrow",
+      "mermaid": "flowchart TD\n A[\"Angle\"] --> S([\"Swing state\"])\n V[\"Angular velocity\"] --> S\n S --> N[\"Next swing\"]",
+      "tex": "s(t)=(\\theta(t),\\,\\dot\\theta(t))",
+      "caption": "For a simple pendulum with a fixed pivot and known forces, state s pairs the angle θ with its rate of change at time t. The sign of that rate tells you which way the bob is going."
+    },
+    {
+      "title": "Across the skin",
+      "mermaid": "flowchart TD\n P[\"Sun exposure\"] -->|heat| T[\"Body warmth\"]\n T --> M[\"Movement\"]\n M -->|new patch| P",
+      "tex": "C\\,\\Delta T=Q_{\\rm in}-Q_{\\rm out}",
+      "caption": "Treat the lizard as a single body of constant heat capacity C. Its temperature change ΔT depends on the heat gained and lost over one interval, with movement altering the incoming heat."
+    },
+    {
+      "title": "Which way does the slope pull?",
+      "mermaid": "flowchart TD\n X[\"Shift right\"] --> V[\"Bowl\"]\n X --> H[\"Ridge\"]\n V --> L([\"Pull left\"])\n H --> R([\"Pull right\"])",
+      "tex": "F=-kx",
+      "caption": "Near a resting point, approximate the horizontal force F as proportional to displacement x. A positive k pulls the marble back and a negative k drives it farther away."
+    },
+    {
+      "title": "A run with two limits",
+      "mermaid": "flowchart TD\n P[\"Running pace\"] --> B[\"Breathing\"]\n P --> H[\"Heart rate\"]\n H --> C([\"Blood chemistry\"])\n B --> C",
+      "tex": "L_i\\le x_i(t)\\le U_i",
+      "caption": "For every essential measurement i, compare its value x at each sampled time t with its own lower and upper limits L and U. A pulse can change substantially while the monitored chemistry remains in range."
+    },
+    {
+      "title": "The screw sets the damping",
+      "mermaid": "flowchart TD\n X[\"Angle and velocity\"] --> A[\"Acceleration\"]\n S[\"Screw\"] --> D[\"Damping\"]\n D --> A",
+      "tex": "J\\ddot\\theta=-k\\theta-c\\dot\\theta",
+      "caption": "For a simple spring closer, θ is opening angle, the dots denote angular velocity and acceleration, J is rotational inertia and k is spring stiffness. Turning the screw changes damping c, which acts against motion."
+    },
+    {
+      "title": "A rudder with a second loop",
+      "mermaid": "flowchart TD\n D[\"Course error\"] --> R[\"Rudder\"]\n R --> D\n D -->|outside channel| S[\"Switch setting\"]\n S --> R",
+      "tex": "|e_t|>b\\ \\Rightarrow\\ k_{t+1}\\ne k_t",
+      "caption": "Let e be the boat’s signed distance from the centre at check t and b the channel’s half-width. A breach triggers a change of steering setting k, while ordinary steering continues with the current setting between checks."
+    },
+    {
+      "title": "Four signals reach one unit",
+      "mermaid": "flowchart TD\n M[\"Four magnets\"] --> S[\"Weighted sum\"]\n W[\"Switch setting\"] --> S\n S --> U[\"One unit\"]\n U --> M\n M -->|limit crossed| W",
+      "tex": "u_i=\\sum_{j=1}^{4}w_{ij}x_j",
+      "caption": "In a simplified model, unit i receives drive u by adding the four magnet displacements x, each scaled by a signed connection weight w. A uniselector can change weights without changing the rule for adding signals."
+    },
+    {
+      "title": "What carries into the next step?",
+      "mermaid": "flowchart TD\n S[\"Usual shoes\"] --> N[\"New shoes\"]\n N --> R[\"Usual shoes again\"]",
+      "tex": "a=y_{\\rm return}-y_{\\rm before}",
+      "caption": "Measure the same balance variable y on comparable steps in the original shoes before and after practice in another pair. A difference a suggests a carryover effect, though fatigue could also contribute."
+    },
+    {
+      "title": "Two pianos, two memories",
+      "mermaid": "flowchart TD\n C[\"Piano cue\"] --> A[\"Light keys\"]\n C --> B[\"Heavy keys\"]\n A --> P([\"Stored touch A\"])\n B --> Q([\"Stored touch B\"])",
+      "tex": "u(A)=g_A,\\quad u(B)=g_B",
+      "caption": "Let the cue identify piano A or B and u select the matching stored touch setting g. If each rehearsal updates only its own setting, the other piano’s adjustment survives."
+    },
+    {
+      "title": "Keep the nine lights",
+      "mermaid": "flowchart TD\n N[\"Nine lit\"] --> K[\"Keep gains\"]\n N --> R[\"Reset all\"]\n K --> A([\"1 in 2\"])\n R --> B([\"1 in 1,024\"])",
+      "tex": "P(\\text{all lit})=2^{-m}",
+      "caption": "If m lamps are tried independently and each has an even chance of lighting, all m must succeed together. Keeping nine lit leaves m equal to one, while resetting all ten puts m back at ten."
+    },
+    {
+      "title": "A thermostat can mask a link",
+      "mermaid": "flowchart TD\n A[\"Room A\"] --> T[\"Thermostat\"]\n T --> H[\"Heater\"]\n H --> B[\"Room B\"]",
+      "tex": "\\Delta u=0\\ \\Rightarrow\\ \\Delta T_B=0",
+      "caption": "Compare two trials with identical starting conditions in room B and identical outside influences. If the heater is the only link from A, identical heater histories u give identical temperature histories in B, so both differences Δ vanish."
+    },
+    {
+      "title": "Who is still comfortable?",
+      "mermaid": "flowchart LR\n C[\"Move chair\"] --> L[\"Left diner\"]\n C --> M[\"Mover\"]\n C --> R[\"Right diner\"]",
+      "tex": "S=\\sum_{i=1}^n c_i",
+      "caption": "For n diners, each comfort score c is one when a diner has enough space and zero otherwise. If only the mover and two neighbours can change scores, the settled count S can shift by at most three."
+    },
+    {
+      "title": "A chime selects a resting state",
+      "mermaid": "flowchart TD\n A([\"Rest A\"]) -->|chime| B([\"Rest B\"])\n B -->|chime| C([\"Rest C\"])\n C -->|chime| C",
+      "tex": "F(F(A))=C,\\qquad F(C)=C",
+      "caption": "Let F represent one chime followed by time to settle. In this example two chimes carry A to C, and each later chime returns the system to C even if it moves briefly."
+    },
+    {
+      "title": "Which adjustment must wait?",
+      "mermaid": "flowchart TD\n E[\"Exposure\"] --> I[\"Image\"]\n I --> C[\"Classifier\"]\n C --> L([\"Label\"])",
+      "tex": "t_{\\rm chain}=e+c",
+      "caption": "Let e be the time for exposure to settle and c the training time on the resulting images. If training must wait for a settled exposure, the times add, whereas independent jobs started together finish when the slower one does."
+    },
+    {
+      "title": "Two rooms share one dial",
+      "mermaid": "flowchart TD\n A[\"A 2–5\"] --> G([\"Both 4–5\"])\n B[\"B 4–7\"] --> G",
+      "tex": "[2,5]\\cap[4,7]=[4,5]",
+      "caption": "Suppose the numbers are acceptable gain settings on the same dial, including both endpoints. The intersection contains every setting that works in both rooms without readjustment."
+    },
+    {
+      "title": "When to try the next exit",
+      "mermaid": "flowchart TD\n T[\"Failed attempt\"] --> Q{\"Time up?\"}\n Q -->|no| A[\"Try same door\"]\n Q -->|yes| E[\"Change exit\"]\n A -->|failure| T",
+      "tex": "n_{\\max}=\\left\\lfloor B/\\tau\\right\\rfloor",
+      "caption": "Give one door a time budget B, with each unsuccessful attempt taking the same time τ. Rounding down the ratio gives the maximum count n of complete attempts before the robot must switch exits."
+    },
+    {
+      "title": "A bird keeps a running estimate",
+      "mermaid": "flowchart TD\n L[\"Inherited rule\"] --> E[\"New estimate\"]\n Y[\"Fruit found\"] --> E\n E --> V[\"Next visit\"]\n V --> Y",
+      "tex": "v_{n+1}=(1-\\alpha)v_n+\\alpha r_n",
+      "caption": "After visit n, the bird updates a tree’s estimated yield v using the observed fruit count r. An inherited rule could give the new observation a fixed weight α between zero and one, leaving the rest of the weight on past experience."
+    },
+    {
+      "title": "One floor, two futures",
+      "mermaid": "flowchart TD\n P[\"Floor 3\"] --> U[\"Upward motion\"]\n P --> D[\"Downward motion\"]\n U --> H([\"Floor 4\"])\n D --> L([\"Floor 2\"])",
+      "tex": "x(t+h)=x(t)+v h",
+      "caption": "Let x be lift position and v the signed velocity, assumed constant over the next h seconds. Opposite velocities from the same starting position give different predictions even with the same clock reading."
+    },
+    {
+      "title": "The shrinking envelope",
+      "mermaid": "flowchart TD\n M[\"One mode\"] --> A[\"Decay rate\"]\n M --> F[\"Frequency\"]\n A --> S([\"Damped swing\"])\n F --> S",
+      "tex": "x(t)=A e^{-\\gamma t}\\cos(\\omega t)",
+      "caption": "In one damped mode, displacement x starts at amplitude A and oscillates at angular frequency ω. A positive decay rate γ shrinks the envelope over time t because the eigenvalues have real part −γ."
+    },
+    {
+      "title": "A motor follows its supply",
+      "mermaid": "flowchart TD\n C[\"Controller\"] -->|voltage| M[\"Motor\"]\n M --> S[\"Speed\"]\n S -.->|optional feedback| C",
+      "tex": "\\dot\\omega=aV(t)-b\\omega",
+      "caption": "In a simple unloaded motor model, speed ω changes at the rate shown by the dot. Positive constants a and b scale the drive from voltage V and the opposing effect of speed, so a varying supply changes acceleration."
+    },
+    {
+      "title": "A threshold reveals the link",
+      "mermaid": "flowchart TD\n F[\"Float height\"] -->|below mark| O([\"Pump off\"])\n F -->|at or above| I([\"Pump on\"])",
+      "tex": "u(t)=\\mathbf{1}\\{h(t)\\ge H\\}",
+      "caption": "Suppose the pump turns on immediately when water height h reaches mark H, and off below it. The indicator u gives the same command for two levels below the mark but different commands once only one reaches it."
+    }
+  ]
+}

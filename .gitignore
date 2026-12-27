@@ -173,3 +173,8 @@ cython_debug/
 # Authored site helpers are not Python build output.
 !src/lib/
 !src/lib/**
+
+# Private reader material stays off GitHub and outside static assets.
+.local/
+.env.local
+*.ashby

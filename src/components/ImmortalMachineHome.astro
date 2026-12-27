@@ -20,6 +20,17 @@ const references = publishedPosts.filter((post) => isPublicationPost(post) || po
   <div><h2>Show the mechanism.<br/>Keep the uncertainty.</h2><p>Immortal Machine is where the ideas go deep. Each piece should expose the chain from question to formulation to implementation to evidence. It is not a second personal portfolio; it is the publication layer of the same research practice.</p></div>
 </section>
 
+{target === 'publication' && <section class="machine-archive shell" id="reading-room" aria-labelledby="reading-title">
+  <div>
+    <p class="section-index">Reading room</p>
+    <h2 id="reading-title">W. Ross Ashby</h2>
+    <p>Explore regulation and adaptation in two books, with chapter guides and interactive experiments.</p>
+  </div>
+  <ol>
+    <li><a href="/ashby/"><span>01</span>Open the Ashby reading room ↗</a></li>
+  </ol>
+</section>}
+
 {references.length > 0 && (
   <section class="machine-archive shell" id="foundations" aria-labelledby="foundations-title">
     <div>

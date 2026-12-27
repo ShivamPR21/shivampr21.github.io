@@ -1,0 +1,313 @@
+[
+  {
+    "title": "How a machine can learn",
+    "page": 1,
+    "sheet": 9,
+    "side": "full",
+    "intro": "A cyclist borrows a bike with unfamiliar brakes and soon learns to squeeze more gently.",
+    "body": [
+      "A mechanism follows rules. Learning seems to require changing those rules. Ashby opens a way into the puzzle by asking what could change inside a machine while its underlying physical laws stay the same.",
+      "On the bike, a near stop alters the next attempt. An explanation has to account for both the change in grip and the fact that it tends to improve the ride."
+    ],
+    "question": "How would you tell learning from a lucky stop?",
+    "answer": "Repeat the trial on a comparable surface at the same speed. A learned change should alter the next squeeze in a predictable direction. Vary the brakes again to see whether the rider adjusts to the new conditions.",
+    "reading": {
+      "section": "1/1",
+      "quote": "How does the brain produce adaptive behaviour?",
+      "commentary": "The weight falls on “produce”. A name for the skill tells us little about how it arose. To answer Ashby, we need to show how the consequence of one stop can alter the next. A rider who uses the same grip twice and happens to meet a drier road has improved the outcome without learning anything."
+    }
+  },
+  {
+    "title": "Choosing what to measure",
+    "page": 13,
+    "sheet": 21,
+    "side": "full",
+    "intro": "A single photograph of a swinging pendulum leaves its next move a mystery.",
+    "body": [
+      "A system begins with the variables an observer chooses to track. In a simple pendulum model, the angle alone leaves two possibilities. The bob could be travelling in either direction.",
+      "Record angular velocity as well. Each pair of readings now marks a point in a space of possible states. As the pendulum swings, that point traces a path."
+    ],
+    "question": "What would you add to the model if someone kept moving the pivot?",
+    "answer": "Record the motion of the support as an input. If your task includes predicting the support itself, add whatever drives it to the model and test again.",
+    "reading": {
+      "section": "2/1",
+      "quote": "behaviour is itself a sequence of changes",
+      "commentary": "There are two clocks in this sentence. A pen moves across a page in seconds. The shape of the writer’s letters changes over years. To study learning, we need a way of comparing whole movements across trials. Sampling the pen more often during a single stroke cannot settle the question."
+    }
+  },
+  {
+    "title": "Where the animal ends",
+    "page": 30,
+    "sheet": 38,
+    "side": "full",
+    "intro": "A lizard crosses a sunlit rock and slips into the shade.",
+    "body": [
+      "To explain the movement, draw a boundary around the lizard, then trace what crosses it. Heat changes the animal’s activity. Its activity changes how much heat reaches it.",
+      "Body temperature is an example of an essential variable, a quantity that must stay within certain limits for the animal to survive. The patchwork of sun and shade helps make that possible."
+    ],
+    "question": "How would the same behaviour work on a rock with no shade?",
+    "answer": "A movement that once prevented overheating can become ineffective. The animal can run the same sequence of motions and still lose control of its body temperature."
+  },
+  {
+    "title": "The test of a small push",
+    "page": 44,
+    "sheet": 52,
+    "side": "full",
+    "intro": "A marble can sit motionless at the bottom of a bowl or on the crest of a ridge.",
+    "body": [
+      "Either resting place can be an equilibrium. A small displacement reveals the difference. In the bowl the slope directs the marble back toward the centre. On the ridge the slope takes it farther away.",
+      "In a feedback loop, stability likewise depends on how the parts act together. Trace the effect of a small change all the way around the loop."
+    ],
+    "question": "What would friction change about the marble’s path in the bowl?",
+    "answer": "Friction removes mechanical energy. In an ideal frictionless bowl the marble can oscillate indefinitely. With damping, it can approach the bottom and stay there."
+  },
+  {
+    "title": "What stays within bounds?",
+    "page": 58,
+    "sheet": 66,
+    "side": "full",
+    "intro": "A runner’s breathing and pulse can change dramatically while blood chemistry stays within narrow limits.",
+    "body": [
+      "Homeostasis describes the maintenance of conditions an organism needs. Many different patterns of activity can meet that test. A perfectly steady pulse during a sprint might be a sign of trouble.",
+      "Ashby uses this idea to make adaptation observable. Pick the essential variables, specify their tolerable ranges, then see which disturbances the combined organism and environment can withstand."
+    ],
+    "question": "Which readings would you compare before, during and after a run?",
+    "answer": "Compare how far each essential quantity departs from its usual range and how quickly it returns. A rising pulse may be part of the correction that keeps another quantity within bounds.",
+    "reading": {
+      "section": "5/3",
+      "quote": "within physiological limits",
+      "commentary": "A range leaves room for several successful responses. This matters when we borrow the argument for machine learning. A system that maximises one score might drive another essential quantity out of range. A test of survival must track every quantity that can independently end the trial."
+    }
+  },
+  {
+    "title": "Changing the rule of motion",
+    "page": 71,
+    "sheet": 79,
+    "side": "full",
+    "intro": "Open a door halfway, then adjust the screw on its hydraulic closer.",
+    "body": [
+      "The opening angle and speed describe the door’s state. The screw setting is a parameter in this model. It affects what happens next from a whole range of starting positions.",
+      "An observer who includes the technician in a larger system can follow the setting as a variable too. The distinction depends on which changes the model is meant to explain."
+    ],
+    "question": "How could you detect a new screw setting without seeing the screw?",
+    "answer": "Start the door at the same angle, release it from rest and time its passage through a second angle. A systematic change across repeated trials suggests that the rule has changed."
+  },
+  {
+    "title": "A second loop for failure",
+    "page": 80,
+    "sheet": 88,
+    "side": "full",
+    "intro": "Imagine a steering controller that can try another setting when its boat strays outside a channel.",
+    "body": [
+      "The first feedback loop controls the rudder. A second loop monitors a limit and switches a parameter of the steering mechanism when the boat goes too far off course.",
+      "Ashby calls this arrangement ultrastability. A setting that keeps the boat in bounds escapes further revision. The switching rule can be simple even when the successful steering pattern is complicated."
+    ],
+    "question": "What happens if the second loop switches faster than the boat can turn?",
+    "answer": "A promising setting can be discarded before its effect reaches the sensor. The slower loop needs enough time to distinguish a failed correction from a delayed one.",
+    "reading": {
+      "section": "7/2",
+      "quote": "defined purely by function",
+      "commentary": "Ashby draws a boundary around a job. We can test that decision by replacing a component. If two controllers make the same corrections under every disturbance we have tried, we can use the same diagram for both. The tests leave open whether their internal mechanisms resemble each other."
+    }
+  },
+  {
+    "title": "Inside the Homeostat",
+    "page": 100,
+    "sheet": 108,
+    "side": "full",
+    "intro": "Four moving magnets let Ashby put his account of adaptation to a physical test.",
+    "body": [
+      "In the Homeostat, the position of each magnet affects electrical signals reaching other units. If a magnet swings too far, a rotary switch called a uniselector changes the way its unit responds to incoming signals.",
+      "Watch for two kinds of motion. The switches can fall quiet while the magnets continue to move. The machine has found settings under which ordinary disturbances can be absorbed."
+    ],
+    "question": "What would a moving magnet tell you that a stationary switch cannot?",
+    "answer": "A switch at rest tells you that the setting has survived. The displacement of the magnet tells you how close the system is to calling for a different setting."
+  },
+  {
+    "title": "Looking for a living switch",
+    "page": 122,
+    "sheet": 130,
+    "side": "full",
+    "intro": "One stumble on a loose stone and a week in unfamiliar shoes pose different tests of balance.",
+    "body": [
+      "A brief shove tests an existing response. A lasting change in the relation between movement and balance may call for a new response that persists between steps.",
+      "Ashby asks what could hold such a change in living tissue. The Homeostat suggests a function to look for, but several interacting biological processes could perform it. Identifying a physical mechanism takes further evidence."
+    ],
+    "question": "What might the first few steps back in your usual shoes reveal?",
+    "answer": "A brief error in the opposite direction would be evidence that an adjustment survived the change of shoes. A stumble alone would be ambiguous."
+  },
+  {
+    "title": "When an old problem returns",
+    "page": 138,
+    "sheet": 146,
+    "side": "full",
+    "intro": "A pianist alternates between two instruments with very different key weights.",
+    "body": [
+      "A device that keeps only its most recent adjustment may have to learn the first instrument all over again. Switch from one piano to the other and back to expose this weakness.",
+      "Where the same situations recur, a useful arrangement protects earlier adjustments during new trials. A cue must also bring the appropriate adjustment back into use at the right moment."
+    ],
+    "question": "Which cue could identify the piano before the first note sounds?",
+    "answer": "The resistance felt as the keys first move might identify the instrument. A visual cue will work too, until the room is rearranged or the piano is moved."
+  },
+  {
+    "title": "The cost of starting over",
+    "page": 148,
+    "sheet": 156,
+    "side": "full",
+    "intro": "Ten lamps have to be lit together, and each lamp has a one-in-two chance on every independent trial.",
+    "body": [
+      "If every attempt resets all ten lamps, the chance of success is one in 1,024 per attempt. Let each lit lamp stay on and the problem changes. Every partial success can last.",
+      "A tightly connected system risks losing such gains if a single adjustment unsettles every other part. This makes the time available for adaptation a serious constraint."
+    ],
+    "question": "After nine lamps light, what are the odds on the next attempt under each rule?",
+    "answer": "With all lamps reset the chance is still 1 in 1,024. With nine retained, one fair trial remains. Its chance of success is 1 in 2.",
+    "reading": {
+      "section": "11/2",
+      "quote": "a thousand units",
+      "commentary": "The jump in scale is the argument. A device can work beautifully on a bench and fail to find a good setting within a lifetime. The key assumption in the calculation below is independence. If two lamps share a power supply, knowing that one lit up may change the odds for the other."
+    }
+  },
+  {
+    "title": "When a connection falls quiet",
+    "page": 158,
+    "sheet": 166,
+    "side": "full",
+    "intro": "Two rooms share a heating system, yet for an hour each seems to behave independently.",
+    "body": [
+      "Suppose the rooms affect one another only through a central thermostat. While its output stays fixed, a small temperature change in one room can leave the other untouched.",
+      "Once the thermostat switches, that independence can disappear. A diagram of the wiring tells only part of the story. The range of disturbances and the interval of observation matter too."
+    ],
+    "question": "How could you test whether a quiet connection is still there?",
+    "answer": "Run two trials with the same starting temperature. In just one, raise the temperature far enough to switch the thermostat. Compare the other room after the heating delay."
+  },
+  {
+    "title": "Stability in patches",
+    "page": 171,
+    "sheet": 179,
+    "side": "full",
+    "intro": "At a dinner table, one person shifting a chair may force a neighbour to move.",
+    "body": [
+      "Think of each diner as settled when they have enough space. Count how many are settled after each move. Moving a chair can raise that count or undo somebody else’s progress.",
+      "If each move affects only a few neighbours, distant groups may stay comfortable throughout. Ashby uses local equilibria to explore how a large system can approach stability in stages."
+    ],
+    "question": "What changes if everyone sits on a single bench that moves as a unit?",
+    "answer": "The bench makes every adjustment a shared one. A solution found at one end may be lost when someone at the other end moves."
+  },
+  {
+    "title": "Why a repeated disturbance fades",
+    "page": 184,
+    "sheet": 192,
+    "side": "full",
+    "intro": "A clock starts chiming in a new flat, and a week later you barely notice it.",
+    "body": [
+      "Imagine several resting states. The same jolt dislodges the system from some of them. In others, the system returns to where it started after each jolt.",
+      "Repeated disturbances can therefore select states resistant to that particular disturbance. Ashby explores how this could account for habituation, the dwindling response to a familiar stimulus. A different stimulus may still produce a large response."
+    ],
+    "question": "Would a chime at a new pitch bring the response back?",
+    "answer": "A response to the new pitch would support selective habituation. Silence could also reflect fatigue or hearing loss, so a second test is needed."
+  },
+  {
+    "title": "Learning in parallel or in sequence",
+    "page": 192,
+    "sheet": 200,
+    "side": "full",
+    "intro": "A camera’s exposure setting changes the image a second device must learn to classify.",
+    "body": [
+      "Independent devices can each settle on a working adjustment without disturbing the others. A one-way chain adds a complication. Each upstream adjustment changes the conditions faced downstream.",
+      "The classifier may have to adapt repeatedly while the camera adjusts. Provided the classifier sends nothing back, the camera can keep its own progress. The direction of influence tells us which gains are secure."
+    ],
+    "question": "Which device would you adjust first if you had only a minute?",
+    "answer": "Stabilise exposure first. With a fixed input distribution, time spent adjusting the classifier has a better chance of remaining useful."
+  },
+  {
+    "title": "Sharing a setting across tasks",
+    "page": 205,
+    "sheet": 213,
+    "side": "full",
+    "intro": "One microphone feeds two different sound systems on alternate nights.",
+    "body": [
+      "Suppose each sound system can feed back into the microphone and cause a squeal. Lowering the shared gain may cure the problem in one room while making the other too quiet.",
+      "In Ashby’s multistable arrangement, groups of units interact at different times. A shared setting survives repeated switches only if it keeps each recurring combination within its limits."
+    ],
+    "question": "What if the two rooms have no acceptable gain setting in common?",
+    "answer": "One shared value cannot work. A useful extension is a switch that selects a separate saved gain for each room, provided the system can recognise the room."
+  },
+  {
+    "title": "Knowing when to change tactics",
+    "page": 218,
+    "sheet": 226,
+    "side": "full",
+    "intro": "A robot spends its whole battery trying slightly different routes through a locked door.",
+    "body": [
+      "An attempt can fail in two ways. The robot may miss its destination, or the search for a route may take too long. Each failure can trigger a different kind of adjustment.",
+      "A timer could switch the search from approaches to this door to a choice among exits. This extra regulation changes which possibilities the robot tries, leaving the detailed steering problem to another loop."
+    ],
+    "question": "How soon should the robot give up on a door that sometimes opens?",
+    "answer": "Compare the expected cost of waiting another minute with the cost of reaching the next exit. A nearly empty battery changes how much uncertainty the robot can tolerate."
+  },
+  {
+    "title": "How learning extends inheritance",
+    "page": 231,
+    "sheet": 239,
+    "side": "full",
+    "intro": "A young bird can inherit a capacity to learn where food is plentiful in a particular year.",
+    "body": [
+      "A pattern persists when the processes at work tend to preserve it. Ashby asks how repeated selection over many generations could favour organisms able to make further adjustments within a lifetime.",
+      "A bird’s inheritance can supply a way to learn from successful foraging. Local experience then supplies the details, such as which trees are bearing fruit this week."
+    ],
+    "question": "When would a fixed feeding route outperform a learned one?",
+    "answer": "A reliable food source and a costly search favour the fixed route. Rapid changes in the environment can reverse that advantage."
+  },
+  {
+    "title": "A state that predicts the next",
+    "page": 241,
+    "sheet": 248,
+    "side": "full",
+    "intro": "Two identical position readings can describe a lift travelling up and a lift travelling down.",
+    "body": [
+      "In a state-determined model, the same state under the same conditions must lead to the same future after a specified interval. A description that leaves two possible futures needs another look.",
+      "For the lift, adding velocity helps. A longer prediction may also need the selected floor and the controller’s braking rule. The test is whether repeated preparations give the same trajectory."
+    ],
+    "question": "Could you merge all upward journeys into one state and still predict the next stop?",
+    "answer": "Only if all upward journeys lead to the same next stop. Otherwise two trips in the proposed state would have different successors."
+  },
+  {
+    "title": "Will a small error grow?",
+    "page": 253,
+    "sheet": 260,
+    "side": "full",
+    "intro": "A vibrating ruler may cross its resting position dozens of times while its swings shrink.",
+    "body": [
+      "For a linear system in continuous time, each mode has a number called an eigenvalue. Its real part tells you whether the motion in that mode decays or grows.",
+      "If all real parts are negative, small departures from equilibrium die away. An oscillation can still occur along the way. A single mode with a positive real part makes the equilibrium unstable."
+    ],
+    "question": "Which measurements would distinguish shrinking swings from swings of constant size?",
+    "answer": "Compare successive maxima on the same side of the resting point. A falling sequence indicates damping. Counting crossings alone misses that distinction."
+  },
+  {
+    "title": "Turning a setting into an input",
+    "page": 262,
+    "sheet": 269,
+    "side": "full",
+    "intro": "A motor runs at a fixed supply voltage until someone connects a variable power source.",
+    "body": [
+      "For each fixed voltage, the motor follows a particular rule for how its speed changes. Together these rules form a family indexed by the voltage.",
+      "Now let a second device set that voltage continuously. The output of one device supplies a parameter of the other. Writing down both rules shows how to model the joined system and where feedback could enter."
+    ],
+    "question": "What extra connection would let the motor influence its own supply?",
+    "answer": "Feed a measurement of speed back to the voltage controller. The sign, gain and delay of that connection determine how a small speed change affects the next one."
+  },
+  {
+    "title": "Testing the limits of independence",
+    "page": 272,
+    "sheet": 279,
+    "side": "full",
+    "intro": "A float rises in a tank, but the pump waits until the water reaches a mark.",
+    "body": [
+      "Compare two trials that start at slightly different water levels. While both remain below the switch point, the pump can follow exactly the same course in both trials.",
+      "That agreement establishes independence only for the changes and times tested. Extend the observation until one float trips the switch and the two pump histories diverge. The threshold turns a hidden connection into a measurable effect."
+    ],
+    "question": "Where would you start the floats to reveal the connection quickly?",
+    "answer": "Place the two floats on opposite sides of the switching threshold. Then repeat farther away to find the range in which the connection is silent."
+  }
+]
