@@ -250,10 +250,6 @@
   .about-hero { min-height: calc(100svh - 6.5rem); display: grid; grid-template-columns: 1.1fr .7fr; gap: clamp(3rem, 8vw, 9rem); align-items: center; padding-block: clamp(4rem, 8vw, 8rem); }
   .about-copy h1 { max-width: 13ch; margin-top: 2rem; font-size: clamp(3.4rem, 7vw, 7.5rem); line-height: .88; letter-spacing: -.07em; }
   .about-lead { max-width: 40rem; margin-top: 2rem; color: var(--muted); font-size: 1.15rem; }
-  .portrait-frame { position: relative; }
-  .portrait-frame::before { content: ''; position: absolute; inset: -1rem 1rem 1rem -1rem; z-index: -1; border: 1px solid var(--sun); }
-  .portrait-frame img { width: 100%; height: auto; }
-  .portrait-frame figcaption { margin-top: .65rem; color: var(--muted); font-size: .63rem; letter-spacing: .08em; text-transform: uppercase; }
   .about-body { display: grid; grid-template-columns: .35fr 1fr; gap: 3rem; padding-block: clamp(5rem, 10vw, 10rem); border-top: 1px solid var(--line); }
   .about-prose { max-width: 58rem; }
   .about-prose p { color: color-mix(in oklch, var(--text) 82%, var(--muted)); font-size: clamp(1.15rem, 2.2vw, 1.7rem); line-height: 1.55; letter-spacing: -.02em; }

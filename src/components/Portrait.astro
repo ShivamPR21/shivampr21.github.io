@@ -1,0 +1,151 @@
+<figure class="portrait-frame">
+  <div class="portrait-window">
+    <img src="/shivam-pandey.jpg" alt="Shivam Pandey on a terrace overlooking wooded hills" width="721" height="1280" draggable="false" />
+    <button class="portrait-handle" type="button" hidden
+      aria-label="Reset portrait position. Drag or use arrow keys to move the photo."
+      title="Drag to move · Click to reset">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2v20M2 12h20M8.5 5.5 12 2l3.5 3.5M8.5 18.5 12 22l3.5-3.5M5.5 8.5 2 12l3.5 3.5M18.5 8.5 22 12l-3.5 3.5" />
+      </svg>
+    </button>
+  </div>
+  <figcaption>Shivam Pandey / Research Engineer</figcaption>
+</figure>
+
+<style>
+  .portrait-frame { --ratio: 4 / 5; position: relative; isolation: isolate; }
+  .portrait-frame::before {
+    content: '';
+    position: absolute;
+    top: -1rem;
+    left: -1rem;
+    width: 100%;
+    aspect-ratio: var(--ratio);
+    z-index: -1;
+    border: 1px solid var(--sun);
+  }
+  .portrait-window {
+    --pan-x: 33%;
+    --pan-y: 70%;
+    position: relative;
+    aspect-ratio: var(--ratio);
+    overflow: hidden;
+    background: var(--surface);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  /* Equal and opposite percentages keep the crop proportional at any frame size. */
+  img {
+    position: absolute;
+    width: 150%;
+    max-width: none;
+    height: auto;
+    left: var(--pan-x);
+    top: var(--pan-y);
+    translate: calc(0% - var(--pan-x)) calc(0% - var(--pan-y));
+    pointer-events: none;
+  }
+  .portrait-window.ready { cursor: grab; touch-action: pan-y pinch-zoom; }
+  .portrait-window.dragging { cursor: grabbing; }
+  .portrait-handle {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    width: 2.875rem;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid color-mix(in oklch, var(--sun) 60%, transparent);
+    border-radius: 50%;
+    color: var(--sun);
+    background: color-mix(in oklch, var(--ink) 84%, transparent);
+    backdrop-filter: blur(8px);
+    cursor: inherit;
+    touch-action: pinch-zoom;
+  }
+  .portrait-handle svg { margin: auto; pointer-events: none; }
+  .portrait-handle:is(:hover, :focus-visible), .dragging .portrait-handle {
+    background: var(--sun);
+    color: var(--ink);
+  }
+  figcaption { margin-top: .65rem; color: var(--muted); font-size: .63rem; letter-spacing: .08em; text-transform: uppercase; }
+  @media (prefers-reduced-motion: no-preference) {
+    .portrait-window { animation: settle .85s cubic-bezier(.2,.8,.2,1); }
+    .portrait-window:not(.dragging) img { transition: left .32s ease-out, top .32s ease-out, translate .32s ease-out; }
+    .portrait-handle { transition: background-color .2s, color .2s; }
+    .portrait-frame::before { transition: translate .4s ease-out; }
+    .portrait-frame:is(:hover, :focus-within)::before { translate: .35rem .35rem; }
+  }
+  @keyframes settle {
+    from { opacity: .5; translate: 0 1rem; }
+  }
+</style>
+
+<script>
+  const frame = document.querySelector<HTMLElement>('.portrait-window')!;
+  const photo = frame.querySelector('img')!;
+  const handle = frame.querySelector('button')!;
+  const style = getComputedStyle(frame);
+  const homeX = parseFloat(style.getPropertyValue('--pan-x'));
+  const homeY = parseFloat(style.getPropertyValue('--pan-y'));
+  let x = homeX, y = homeY;
+  const clamp = (value: number) => Math.max(0, Math.min(100, value));
+
+  function position(nextX: number, nextY: number) {
+    x = clamp(nextX);
+    y = clamp(nextY);
+    frame.style.setProperty('--pan-x', x + '%');
+    frame.style.setProperty('--pan-y', y + '%');
+  }
+
+  let dragged = false;
+  frame.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const capture = event.target === handle ? handle : frame;
+    capture.setPointerCapture(event.pointerId);
+    const startX = x, startY = y;
+    const rangeX = photo.offsetWidth - frame.clientWidth;
+    const rangeY = photo.offsetHeight - frame.clientHeight;
+    dragged = false;
+
+    function move(e: PointerEvent) {
+      if (e.pointerId !== event.pointerId) return;
+      const dx = e.clientX - event.clientX, dy = e.clientY - event.clientY;
+      if (!dragged && Math.hypot(dx, dy) < 4) return;
+      // Leave vertical swipes outside the handle to the page.
+      if (!dragged && capture === frame && e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx)) return;
+      dragged = true;
+      frame.classList.add('dragging');
+      position(startX - dx * 100 / rangeX, startY - dy * 100 / rangeY);
+    }
+
+    frame.addEventListener('pointermove', move);
+    capture.addEventListener('lostpointercapture', () => {
+      frame.removeEventListener('pointermove', move);
+      frame.classList.remove('dragging');
+    }, { once: true });
+  });
+
+  frame.addEventListener('click', (event) => {
+    if (dragged && event.detail !== 0) return;
+    if (event.target === handle) return position(homeX, homeY);
+    // A single tap can bring a point towards the centre without dragging.
+    const box = frame.getBoundingClientRect();
+    position(
+      x + (event.clientX - box.left - box.width / 2) * 100 / (photo.offsetWidth - box.width),
+      y + (event.clientY - box.top - box.height / 2) * 100 / (photo.offsetHeight - box.height),
+    );
+  });
+  handle.addEventListener('keydown', (event) => {
+    switch (event.key) {
+      case 'ArrowLeft': position(x + 8, y); break;
+      case 'ArrowRight': position(x - 8, y); break;
+      case 'ArrowUp': position(x, y + 5); break;
+      case 'ArrowDown': position(x, y - 5); break;
+      case 'Home': position(homeX, homeY); break;
+      default: return;
+    }
+    event.preventDefault();
+  });
+  handle.hidden = false;
+  frame.classList.add('ready');
+</script>
