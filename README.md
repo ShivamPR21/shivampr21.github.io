@@ -18,7 +18,7 @@ Astro emits the complete site to `dist/`. A push to `main` deploys that director
 [Upload photos to the personal folder](https://github.com/ShivamPR21/shivampr21.github.io/upload/main/personal) and commit to `main`. GitHub Pages rebuilds the board and homepage cover automatically. For a local checkout, add the files directly under `personal/`, then commit and push them.
 
 - Use JPEG, PNG, WebP or AVIF files. Export HEIC photos as JPEG first.
-- The board sorts filenames in descending order with numeric sorting. Names like `003.jpg`, `002.jpg` and `001.jpg` put the highest number on the homepage. The About portrait stays independent.
+- The board sorts filenames in descending order with numeric sorting. Use the next number for each upload. The homepage shows the first four photos in a stack. About starts with the terrace portrait and lets visitors flip through the entire album. The previews preserve each photo’s proportions.
 - Only add photos you want to share publicly. The viewer links to the original files, which can include location metadata. Removing a photo from the folder and pushing again removes it from the board. Copies can remain in Git history.
 
 ## Publish a note
