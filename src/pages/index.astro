@@ -1,5 +1,7 @@
 ---
 import Nameplate from '../components/home/Nameplate.astro';
+import { Image } from 'astro:assets';
+import { photos } from '../lib/photos';
 import HotHits from '../components/home/HotHits.astro';
 import NewUpdates from '../components/home/NewUpdates.astro';
 import { updates } from '../lib/home-feed';
@@ -15,7 +17,15 @@ const latestPosts = (await getCollection('writing', ({ data }) => !data.draft)).
 ---
 
 <BaseLayout>
-  <Nameplate site="personal"/>
+  <div class="home-heading shell">
+    <Nameplate site="personal"/>
+    {photos.length > 0 && (
+      <a class="album-cover" href="/life/" aria-label="Life in full swing — open my photo album">
+        <Image src={photos[0].image} alt="" width={380} loading="eager" style={{objectPosition: photos[0].focus}} />
+        <span>Life in full swing <span aria-hidden="true">↗</span></span>
+      </a>
+    )}
+  </div>
   <HotHits site="personal" items={items}/>
   <NewUpdates site="personal" items={items}/>
   <section id="policy-field" class="hero shell">
@@ -79,6 +89,28 @@ const latestPosts = (await getCollection('writing', ({ data }) => !data.draft)).
 </BaseLayout>
 
 <style is:global>
+  .home-heading {display:flex;align-items:center;gap:clamp(1.5rem,3vw,3rem);border-bottom:1px solid var(--line)}
+  .home-heading .nameplate {flex:1;min-width:0;width:100%;border-bottom:0}
+  .album-cover {
+    display:grid;width:clamp(8.6rem,12vw,11.25rem);margin:1rem .5rem 1rem 0;padding:.35rem;
+    background:var(--text);color:var(--ink);text-decoration:none;rotate:4deg;
+    box-shadow:0 .4rem 1.4rem #0005;transition:rotate .3s,scale .3s;
+  }
+  .album-cover img {width:100%;height:auto;aspect-ratio:1.42;object-fit:cover}
+  .album-cover > span {display:flex;justify-content:space-between;align-items:center;gap:.35rem;padding:.45rem .25rem 0;font:italic 500 clamp(.93rem,1.22vw,1.18rem)/1 var(--font-editorial)}
+  .album-cover span span {font:600 .8rem/1 var(--font-sans)}
+  .album-cover:is(:hover,:focus-visible) {rotate:0deg;scale:1.045}
+  @media(max-width:720px) {
+    .home-heading {display:block}
+    .album-cover {
+      display:flex;align-items:center;gap:.85rem;margin:0 0 .85rem;padding:0 .25rem;width:100%;rotate:none;
+      background:none;color:var(--text);box-shadow:none;
+    }
+    .album-cover img {width:4.7rem;border:.2rem solid var(--text);rotate:-4deg}
+    .album-cover > span {flex:1;padding:0;font-size:1.35rem}
+    .album-cover span span {color:var(--sun);font-size:1.05rem}
+    .album-cover:is(:hover,:focus-visible) {scale:1}
+  }
   #policy-field {border-top:1px solid var(--line);min-height:0;padding-block:clamp(2.5rem,4.1vw,4.5rem);gap:clamp(2rem,4vw,4rem);grid-template-columns:1fr 1fr}
   #policy-field h2 {font-size:clamp(3.45rem,5.52vw,5.4rem);letter-spacing:-.055em;line-height:.97;word-spacing:.015em;margin-top:1.4rem}
   #policy-field h2 {font-weight:630}

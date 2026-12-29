@@ -1,3 +1,6 @@
+---
+import { photos } from '../lib/photos';
+---
 <figure class="portrait-frame">
   <div class="portrait-window">
     <img src="/shivam-pandey.jpg" alt="Shivam Pandey on a terrace overlooking wooded hills" width="721" height="1280" draggable="false" />
@@ -9,7 +12,10 @@
       </svg>
     </button>
   </div>
-  <figcaption>Shivam Pandey / Research Engineer</figcaption>
+  <figcaption>
+    Shivam Pandey
+    {photos.length > 0 && <a href="/life/">Life in full swing <span aria-hidden="true">↗</span></a>}
+  </figcaption>
 </figure>
 
 <style>
@@ -67,7 +73,9 @@
     background: var(--sun);
     color: var(--ink);
   }
-  figcaption { margin-top: .65rem; color: var(--muted); font-size: .63rem; letter-spacing: .08em; text-transform: uppercase; }
+  figcaption { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: .65rem; color: var(--muted); font-size: .63rem; letter-spacing: .08em; text-transform: uppercase; }
+  figcaption a { padding-block: .25rem; color: var(--sun); text-decoration: none; }
+  figcaption a:hover { text-decoration: underline; text-underline-offset: .25rem; }
   @media (prefers-reduced-motion: no-preference) {
     .portrait-window { animation: settle .85s cubic-bezier(.2,.8,.2,1); }
     .portrait-window:not(.dragging) img { transition: left .32s ease-out, top .32s ease-out, translate .32s ease-out; }
