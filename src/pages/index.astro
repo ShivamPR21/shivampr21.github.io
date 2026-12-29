@@ -88,6 +88,8 @@ const latestPosts = (await getCollection('writing', ({ data }) => !data.draft)).
   </section>
 </BaseLayout>
 
+<script>import '../scripts/home/photo-cover';</script>
+
 <style is:global>
   .home-heading {display:flex;align-items:center;gap:clamp(1.5rem,3vw,3rem);border-bottom:1px solid var(--line)}
   .home-heading .nameplate {flex:1;min-width:0;width:100%;border-bottom:0}

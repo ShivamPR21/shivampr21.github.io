@@ -1,10 +1,11 @@
 ---
 import { getImage } from 'astro:assets';
 import { photos } from '../lib/photos';
+import { coverRatio, coverSize, placement, slots } from '../lib/photo-stack';
 
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
-const ratio = compact ? 1.32 : .88;
+const ratio = compact ? coverRatio : .88;
 const Print = compact ? 'span' : 'button';
 
 // Keep the portrait independent of the journal's cover and avoid showing it twice.
@@ -13,52 +14,31 @@ const portrait = {
   alt: 'Shivam Pandey on a terrace overlooking wooded hills',
 };
 const selection = compact
-  ? photos.slice(0, 4)
+  ? photos
   : [portrait, ...photos.filter(p => p.name !== '001.jpg')];
 
-const slots = [
-  { angle: 4, size: .88, x: .08, y: .26 },
-  { angle: -13, size: .69, x: -.92, y: -.78 },
-  { angle: 11, size: .82, x: .88, y: .86 },
-  { angle: 15, size: .67, x: .9, y: -.84 },
-  { angle: -6, size: .84, x: -.86, y: -.54 },
-  { angle: -10, size: .68, x: -.9, y: .93 },
-];
-
-// Fit the rotated paper rectangle, then scatter it within the space left over.
-function placement(index: number, aspect: number) {
-  const { angle, size, x, y } = slots[index % slots.length];
-  const radians = Math.abs(angle) * Math.PI / 180;
-  const cos = Math.cos(radians), sin = Math.sin(radians);
-  const edge = .035;
-  const height = (1 / aspect + 3 * edge) / (1 + 2 * edge);
-  const boundsW = cos + height * sin;
-  const boundsH = (sin + height * cos) * ratio;
-  const width = size / Math.max(boundsW, boundsH);
-  return {
-    width: width * 100 + '%',
-    left: (50 + x * (1 - width * boundsW) * 50) + '%',
-    top: (50 + y * (1 - width * boundsH) * 50) + '%',
-    rotate: angle + 'deg',
-    'z-index': slots.length - index,
-    '--edge': 100 * edge / (1 + 2 * edge) + '%',
-  };
-}
-
-const prints = await Promise.all(selection.map(async ({image, alt}, index) => {
+const previews = await Promise.all(selection.map(async ({image, alt}) => {
   const { width, height } = image ?? { width: 721, height: 1280 };
   const src = image
     ? (await getImage({ src: image, width: Math.min(compact ? 360 : 800, width) })).src
     : '/shivam-pandey.jpg';
-  return { src, alt, width, height, style: placement(index, width / height) };
+  return { src, alt, width, height };
 }));
+const choices = compact
+  ? [...new Map(previews.map(({ src, width, height }) => [src, { src, width, height }])).values()]
+  : undefined;
+const prints = choices ? choices.slice(0, coverSize) : previews;
 ---
 
-<span class:list={['photo-stack', { compact }]} style={{ aspectRatio: ratio }}>
-  {prints.map(({ src, alt, width, height, style }, index) => (
-    <Print class="photo-print" style={style} type={compact ? undefined : 'button'} hidden={index >= slots.length}
+<span class:list={['photo-stack', { compact }]} style={{ aspectRatio: ratio }} data-previews={choices && JSON.stringify(choices)}>
+  {prints.map(({ src, width, height }, index) => (
+    <Print class="photo-print" style={placement(index, width / height, ratio)} type={compact ? undefined : 'button'} hidden={index >= slots.length}
       title={compact ? undefined : 'Drag to move · Tap to shuffle'}>
-      <span class="paper"><img {src} {width} {height} alt={compact ? '' : alt} draggable="false" loading={index >= slots.length ? 'lazy' : 'eager'} /></span>
+      <span class="paper">
+        {compact
+          ? <noscript><img {src} {width} {height} alt="" /></noscript>
+          : <img {src} {width} {height} alt={previews[index].alt} draggable="false" loading={index >= slots.length ? 'lazy' : 'eager'} />}
+      </span>
     </Print>
   ))}
 </span>
@@ -80,16 +60,17 @@ const prints = await Promise.all(selection.map(async ({image, alt}, index) => {
     padding: 0;
     background: transparent;
     border: 0;
+    transition-property: none;
     box-shadow: 0 .2rem .35rem #0003, 0 .7rem 1.5rem #0005;
   }
-  .paper {
+  .paper:has(img) {
     display: block;
     background: var(--text);
     padding: var(--edge);
     padding-bottom: calc(2 * var(--edge));
     pointer-events: none;
   }
-  img { width: 100%; height: auto; object-fit: contain; }
+  .paper :global(img) { width: 100%; height: auto; object-fit: contain; }
   button { cursor: grab; touch-action: pan-y pinch-zoom; }
   button.dragging { cursor: grabbing; }
   button:focus-visible { z-index: 10 !important; }
