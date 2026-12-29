@@ -252,7 +252,7 @@
   .about-lead { max-width: 40rem; margin-top: 2rem; color: var(--muted); font-size: 1.15rem; }
   .portrait-frame { position: relative; }
   .portrait-frame::before { content: ''; position: absolute; inset: -1rem 1rem 1rem -1rem; z-index: -1; border: 1px solid var(--sun); }
-  .portrait-frame img { width: 100%; max-height: 42rem; object-fit: cover; object-position: center 25%; filter: saturate(.72) contrast(1.08); }
+  .portrait-frame img { width: 100%; height: auto; }
   .portrait-frame figcaption { margin-top: .65rem; color: var(--muted); font-size: .63rem; letter-spacing: .08em; text-transform: uppercase; }
   .about-body { display: grid; grid-template-columns: .35fr 1fr; gap: 3rem; padding-block: clamp(5rem, 10vw, 10rem); border-top: 1px solid var(--line); }
   .about-prose { max-width: 58rem; }
@@ -346,7 +346,7 @@
   .post-open { grid-column: 3; grid-row: 1 / 3; }
   .article-head h1 { font-size: clamp(3rem, 14vw, 5rem); }
   .article-toc { display: none; }
-  .about-copy h1 { font-size: clamp(3.2rem, 15vw, 5.5rem); }
+  .about-copy h1 { font-size: clamp(2.5rem, 13.5vw, 5.5rem); }
   .portrait-frame { width: calc(100% - 1rem); }
   .contact-panel { gap: 2rem; padding: 1.5rem; }
   .machine-hero h1 { font-size: clamp(4rem, 20vw, 7rem); }
