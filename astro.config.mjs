@@ -17,7 +17,7 @@ export default defineConfig({
       rehypePlugins: [rehypeKatex],
     }),
     shikiConfig: {
-      theme: 'github-dark-high-contrast',
+      theme: 'github-light-high-contrast',
       wrap: true,
     },
   },

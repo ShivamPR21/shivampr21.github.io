@@ -9,6 +9,7 @@ const tabs = section.querySelector<HTMLElement>('.update-tabs')!;
 const controls = section.querySelector<HTMLElement>('.update-controls')!;
 const pause = document.getElementById('update-pause')!;
 const feed = section.dataset.feed;
+const narrow = matchMedia('(max-width: 760px)');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let rows = Array.from(list.querySelectorAll<HTMLElement>('[data-update]'));
 let slides: HTMLElement[] = [];
@@ -53,15 +54,17 @@ function show(index:number, manual = false) {
 
 function render() {
   const selected = rows.filter(row => filter === 'all' || row.dataset.update === filter);
-  slides = expanded ? [] : selected.slice(0,3);
+  const visible = expanded ? selected : selected.slice(0,3);
   // Always represent both sites in the combined spotlight, even on busy release days.
   if (!expanded && feed && filter === 'all') {
-    const other = selected.find(row => row.dataset.update !== slides[0]?.dataset.update);
-    if (other && !slides.includes(other)) slides[2] = other;
+    const other = selected.find(row => row.dataset.update !== visible[0]?.dataset.update);
+    if (other && !visible.includes(other)) visible[2] = other;
   }
-  list.classList.toggle('feature',!expanded);
+  // Wide layouts show the same three picks side by side, with no automatic motion.
+  slides = narrow.matches && !expanded ? visible : [];
+  list.classList.toggle('feature',slides.length > 0);
   for (const row of rows) {
-    row.hidden = !(expanded ? selected : slides).includes(row);
+    row.hidden = !visible.includes(row);
     row.inert = false;
     const title = row.querySelector('h3')!;
     title.classList.toggle('long',title.textContent!.length > 33);
@@ -69,7 +72,8 @@ function render() {
   for (const button of filters.querySelectorAll('button')) {
     button.setAttribute('aria-pressed',String(button.dataset.filter === filter));
   }
-  expand.hidden = selected.length < 2;
+  expand.hidden = selected.length <= (narrow.matches ? 1 : 3);
+  if (expand.hidden) expanded = false;
   expand.setAttribute('aria-expanded',String(expanded));
   expand.querySelector('span')!.textContent = expanded ? 'Show featured' : 'View all (' + selected.length + ')';
   controls.hidden = tabs.hidden = slides.length < 2;
@@ -87,7 +91,9 @@ function render() {
     return button;
   }));
   show(0,interacted);
+  if (!slides.length && interacted) status.textContent = `Showing ${visible.length} of ${selected.length} updates`;
 }
+narrow.onchange = render;
 section.addEventListener('click',() => {interacted = true;},{capture:true});
 for (const button of filters.querySelectorAll('button')) {
   button.onclick = () => { filter = button.dataset.filter!; expanded = false; render(); };
@@ -110,7 +116,7 @@ list.addEventListener('focusout',() => queueMicrotask(playback));
 list.addEventListener('pointerenter',e => {hovering=e.pointerType === 'mouse'; playback();});
 list.addEventListener('pointerleave',() => {hovering=false; playback();});
 list.addEventListener('touchstart',e => {
-  touch = !expanded && e.touches.length === 1 ? e.touches[0] : undefined;
+  touch = slides.length > 1 && e.touches.length === 1 ? e.touches[0] : undefined;
   playback();
 },{passive:true});
 list.addEventListener('touchcancel',() => { touch = undefined; playback(); });

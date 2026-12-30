@@ -11,11 +11,11 @@ const nav = [
 ---
 <header class="site-header">
   <a class="identity" href="/" aria-label="Immortal Machine, home">
-    <span class="identity-mark" aria-hidden="true">IM</span>
-    <span class="identity-copy">Immortal Machine<small>A technical publication</small></span>
+    <img src="/favicon.svg" width="36" height="36" alt=""/>
+    <span class="identity-copy">Immortal Machine</span>
   </a>
   <nav aria-label="Primary navigation">
     {nav.map((item) => <a href={item.href} aria-current={item.href === '/writing/' && currentPath.startsWith('/writing/') ? 'page' : undefined}>{item.label}</a>)}
   </nav>
-  <a class="im-link" href={`${PERSONAL_ORIGIN}/about/`} aria-label="About Shivam Pandey">Shivam Pandey <span aria-hidden="true">↗</span></a>
+  <a class="im-link" href={`${PERSONAL_ORIGIN}/about/`} aria-label="ShivamPR21, personal site">ShivamPR21 <span aria-hidden="true">↗</span></a>
 </header>

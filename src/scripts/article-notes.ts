@@ -24,14 +24,6 @@ function attachNotes(root: HTMLElement) {
     section.add(new Option(heading.textContent?.trim() || heading.id, heading.id));
   }
 
-  // Allow for a second row of links on small screens or with enlarged text.
-  const nav = document.querySelector('.site-header nav');
-  if (nav && 'ResizeObserver' in window) {
-    new ResizeObserver(() => {
-      trigger.style.setProperty('--nav-height', nav.getBoundingClientRect().height + 'px');
-    }).observe(nav);
-  }
-
   function readingPosition() {
     const line = Math.min(220, window.innerHeight / 3);
     let anchor = '';

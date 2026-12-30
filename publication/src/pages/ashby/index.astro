@@ -33,6 +33,12 @@ const paths = [
   <head>
     <meta charset="utf-8"/>
     {!import.meta.env.DEV && <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; font-src 'self' blob: data:; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"/>}
+    <!-- Chromium checks the incoming page's opt-in before external stylesheets may be ready. -->
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
     <title>Reading Ashby and Wiener · Immortal Machine</title>
     <meta name="description" content="Explore An Introduction to Cybernetics, Design for a Brain and God &amp; Golem, Inc. with chapter guides, interactive experiments and a local reading notebook."/>

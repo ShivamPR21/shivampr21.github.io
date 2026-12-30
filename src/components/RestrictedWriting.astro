@@ -142,11 +142,10 @@ const published = new Intl.DateTimeFormat('en-GB', {
   .article-head { padding-bottom: clamp(2rem, 4vw, 3rem); }
   .article-head h1, .prose { overflow-wrap: anywhere; }
   .access { max-width: 75rem; margin-inline: auto; padding-top: 2rem; border-top: 1px solid var(--line); }
-  .access h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.035em; }
+  .access h2 { font: 500 clamp(1.7rem, 3vw, 2.25rem)/1.1 var(--font-editorial); letter-spacing: -.035em; }
   .access p { margin-top: .8rem; max-width: 52ch; color: var(--muted); }
   .access :global([data-qr-unlock]) {
-    --paper: #11080b;
-    --ink: var(--sun);
+    --ink: var(--text);
     --accent: var(--coral);
     --sans: var(--font-sans);
   }
@@ -160,7 +159,7 @@ const published = new Intl.DateTimeFormat('en-GB', {
     top: 0;
     z-index: 2;
     gap: .5rem;
-    background: var(--ink);
+    background: var(--paper);
     padding-block: .7rem;
     border-block: 1px solid var(--line);
     color: var(--muted);
@@ -174,7 +173,7 @@ const published = new Intl.DateTimeFormat('en-GB', {
     background: transparent;
     font-weight: 700;
   }
-  .lock-bar button:hover { color: var(--lime); }
+  .lock-bar button:hover { color: var(--teal); }
   .prose { margin-top: 2rem; scroll-margin-top: 6rem; }
   .prose > :global(:first-child) { margin-top: 0; }
 </style>

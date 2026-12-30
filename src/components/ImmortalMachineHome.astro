@@ -3,7 +3,7 @@ import Nameplate from './home/Nameplate.astro';
 import HotHits from './home/HotHits.astro';
 import NewUpdates from './home/NewUpdates.astro';
 import PublicationMasthead from './home/PublicationMasthead.astro';
-import { updates } from '../lib/home-feed';
+import { origins, updates } from '../lib/home-feed';
 import { getCollection } from 'astro:content';
 import { isPublicationPost, postHref, type SiteTarget } from '../lib/publication';
 interface Props { target?: SiteTarget; }
@@ -18,17 +18,11 @@ const items = await updates();
   <HotHits site={target} items={items}/>
   <NewUpdates site={target} items={items}/>
   <PublicationMasthead />
-</> : <section class="machine-hero shell">
-  <div class="machine-symbol" aria-hidden="true"><span></span><span></span><span></span></div>
-  <p class="machine-overline">A technical publication by Shivam Pandey</p>
-  <h1>IMMORTAL<br/><em>MACHINE</em></h1>
-  <p class="machine-deck">Notes on machines that learn useful models of the world—and the objectives, representations, actions, and systems that determine what persists.</p>
-  <div class="machine-meta"><span>Essays</span><span>Experiments</span><span>Implementations</span><span>Research series</span></div>
-</section>}
+</> : <Nameplate site="publication" readingRoom={origins.publication + '/ashby/'} />}
 
-{target === 'personal' && <section class="machine-manifesto shell">
-  <p class="section-index">Editorial position</p>
-  <div><h2>Show the mechanism.<br/>Keep the uncertainty.</h2><p>How does a machine learn a useful model of the world? Follow a question from a page of cybernetics to a working experiment, then into the mathematics and code that make it run.</p></div>
+{target === 'personal' && <section class="machine-manifesto shell" id="research">
+  <p class="section-index">Research question</p>
+  <div><h2>Which signals guide<br/><em>a decision?</em></h2><p>Two policies can earn the same reward for different reasons. Remove a familiar cue and one may fail. Which features did each policy learn to rely on, and how do those choices hold up when the world changes?</p></div>
 </section>}
 
 {target === 'publication' && <section class="machine-archive shell" id="reading-room" aria-labelledby="reading-title">

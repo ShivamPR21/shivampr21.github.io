@@ -32,8 +32,8 @@ function paths() {
   const ca = Math.cos(angle), sa = Math.sin(angle);
   const ct = Math.cos(tilt), st = Math.sin(tilt);
   const ink = bg.createLinearGradient(60,300,570,90);
-  ink.addColorStop(0,'#ff5624'); ink.addColorStop(.39,'#ff8338');
-  ink.addColorStop(.69,'#ffbf47'); ink.addColorStop(1,'#ffe991');
+  ink.addColorStop(0,'#a93913'); ink.addColorStop(.39,'#cd501c');
+  ink.addColorStop(.69,'#2e7773'); ink.addColorStop(1,'#164548');
   bg.strokeStyle=ink;
   bg.lineWidth=.84;
   for (let i=0; i<points.length; i++) {
@@ -55,7 +55,7 @@ function sparks() {
   fg.clearRect(0,0,660,390);
   for (const offset of [740,4420,8440,11700]) {
     const end = Math.floor(distance+offset) % xy.length;
-    const color = end < 7100 ? '#ffaf47' : '#fff9c0';
+    const color = end < 7100 ? '#aa350c' : '#174848';
     fg.strokeStyle=color;
     fg.lineWidth=1.65;
     for (let j=0; j<7; j++) {
@@ -66,10 +66,8 @@ function sparks() {
     }
     const [px,py] = xy[end];
     fg.globalAlpha=1;
-    const glow = fg.createRadialGradient(px,py,1,px,py,16);
-    glow.addColorStop(0,color); glow.addColorStop(1,'#ff751000');
-    fg.fillStyle=glow; fg.beginPath(); fg.arc(px,py,16,0,Math.PI*2); fg.fill();
-    fg.fillStyle='#fffae5'; fg.beginPath(); fg.arc(px,py,3.25,0,Math.PI*2); fg.fill();
+    fg.fillStyle='#faf7ef'; fg.beginPath(); fg.arc(px,py,5.2,0,Math.PI*2); fg.fill();
+    fg.fillStyle=color; fg.beginPath(); fg.arc(px,py,3.8,0,Math.PI*2); fg.fill();
   }
 }
 function animate(t: number) {

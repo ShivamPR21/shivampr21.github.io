@@ -5,6 +5,12 @@
 
   if (diagramBlocks.length > 0) {
     const { default: mermaid } = await import('mermaid');
+    const theme = getComputedStyle(diagramBlocks[0]);
+    const color = (name: string) => theme.getPropertyValue('--' + name).trim();
+    const paper = color('paper');
+    const text = color('text');
+    const accent = color('sun');
+    const teal = color('teal');
 
     mermaid.initialize({
       startOnLoad: false,
@@ -21,23 +27,23 @@
         useMaxWidth: false,
       },
       themeVariables: {
-        background: '#1c0e12',
-        primaryColor: '#2a1516',
-        primaryTextColor: '#fff6e7',
-        primaryBorderColor: '#ffb52f',
-        secondaryColor: '#32191a',
-        secondaryTextColor: '#fff6e7',
-        secondaryBorderColor: '#ff6644',
-        tertiaryColor: '#211014',
-        tertiaryTextColor: '#fff6e7',
-        tertiaryBorderColor: '#6d4038',
-        lineColor: '#df9a38',
-        textColor: '#fff6e7',
-        mainBkg: '#2a1516',
-        nodeBorder: '#ffb52f',
-        clusterBkg: '#1a0d11',
-        clusterBorder: '#ff6644',
-        edgeLabelBackground: '#11080b',
+        background: paper,
+        primaryColor: paper,
+        primaryTextColor: text,
+        primaryBorderColor: accent,
+        secondaryColor: color('soft'),
+        secondaryTextColor: text,
+        secondaryBorderColor: teal,
+        tertiaryColor: color('surface'),
+        tertiaryTextColor: text,
+        tertiaryBorderColor: color('muted'),
+        lineColor: teal,
+        textColor: text,
+        mainBkg: paper,
+        nodeBorder: accent,
+        clusterBkg: color('soft'),
+        clusterBorder: teal,
+        edgeLabelBackground: paper,
         fontFamily: 'Manrope Variable, system-ui, sans-serif',
         fontSize: '14px',
       },

@@ -1,9 +1,9 @@
-<section class="im-masthead shell" aria-labelledby="publication-title">
+<section class="im-masthead shell" id="research" aria-labelledby="publication-title">
   <div class="im-title">
-    <p class="im-byline">A technical publication by Shivam Pandey</p>
-    <h2 id="publication-title">Show the mechanism.<br/><em>Keep the uncertainty.</em></h2>
-    <p class="im-intro">Essays, experiments and code on how machines learn, adapt and act.</p>
-    <a href="/ashby/" class="enter-room">Explore the reading room <span aria-hidden="true">↗</span></a>
+    <p class="im-byline">Research question</p>
+    <h2 id="publication-title">Which signals guide<br/><em>a decision?</em></h2>
+    <p class="im-intro">Two policies can earn the same reward for different reasons. Remove a familiar cue and one may fail. Which features did each policy learn to rely on, and how do those choices hold up when the world changes?</p>
+    <a href="#foundations" class="enter-room">Mathematical foundations <span aria-hidden="true">↗</span></a>
   </div>
   <figure class="attractor" aria-labelledby="lorenz-label">
     <div class="lorenz-stage" aria-hidden="true">
@@ -26,7 +26,7 @@
   .im-masthead {border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:3vw;padding-block:clamp(1.85rem,2.7vw,3rem)}
   .im-title {padding-block:1.15rem}
   .im-byline {font:650 clamp(.62rem,.85vw,.75rem)/1.4 var(--font-sans);letter-spacing:.125em;text-transform:uppercase;color:var(--sun)}
-  h2 {font-size:clamp(2.15rem,4.3vw,4.1rem);font-weight:600;letter-spacing:-.062em;line-height:1.02;margin:1.55rem 0 1.45rem -.055em}
+  h2 {font-size:clamp(2.15rem,4.3vw,4.1rem);font-weight:445;letter-spacing:-.045em;line-height:1.02;margin:1.55rem 0 1.45rem -.055em}
   h2 em {display:inline-block;font-family:var(--font-editorial);font-weight:440;font-size:1.015em;letter-spacing:-.058em;color:var(--coral);transform:translateY(.07em)}
   .im-intro {color:var(--muted);font-size:clamp(1rem,1.5vw,1.32rem);max-width:38ch;line-height:1.55;text-wrap:pretty}
   .enter-room {display:inline-flex;align-items:center;gap:.75rem;margin-top:1.15rem;text-decoration:none;color:var(--text);font-size:.9rem;font-weight:650}
@@ -34,8 +34,8 @@
   .enter-room:hover {color:var(--sun)}
   .enter-room:hover span {transform:translate(3px,-3px)}
   .attractor {position:relative;min-width:0}
-  .lorenz-stage {position:relative;aspect-ratio:660/390;isolation:isolate;color:#916348;cursor:crosshair;touch-action:pan-y}
-  .lorenz-stage::before {content:'';position:absolute;inset:-4%;z-index:-1;background:radial-gradient(circle,#f693643c .72px,transparent 1px) center / 15px 15px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 76%)}
+  .lorenz-stage {position:relative;aspect-ratio:660/390;isolation:isolate;color:var(--muted);cursor:crosshair;touch-action:pan-y}
+  .lorenz-stage::before {content:'';position:absolute;inset:-4%;z-index:-1;background:radial-gradient(circle,#8054374d .72px,transparent 1px) center / 15px 15px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 76%)}
   .lorenz-stage>* {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   figcaption {display:flex;justify-content:center;align-items:center;gap:.8rem;font:500 .65rem/1.2 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--muted)}
   figcaption span {color:var(--coral)}
