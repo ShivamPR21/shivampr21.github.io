@@ -28,29 +28,39 @@ import planet from '../../assets/ringed-planet.webp';
   <dialog aria-labelledby="chart-title">
     <div class="chart-head">
       <div>
-        <p class="section-index">Navigation simulation</p>
+        <p class="section-index" data-clock>Discovery simulation</p>
         <h2 id="chart-title">Star chart <em>001</em></h2>
       </div>
-      <button type="button" data-switch>Control room ↗</button>
+      <div class="views" role="group" aria-label="Simulation view">
+        <button type="button" data-view="chart">Star chart</button>
+        <button type="button" data-view="earth">Earth</button>
+        <button type="button" data-view="room">Control room</button>
+      </div>
       <button type="button" class="close" aria-label="Close simulation" autofocus>
         <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 4 14 14M18 4 4 18"/></svg>
       </button>
     </div>
-    <div class="viewport">
+    <div class="viewport space">
       <canvas data-map aria-label="Simulated star chart. Click to set a destination or use the arrow keys to move the crosshair and Enter to set a course." tabindex="0"></canvas>
       <div class="scales" role="group" aria-label="Map scale">
         <button type="button" data-scale aria-pressed="true">System</button>
         <button type="button" data-scale aria-pressed="false">Sector</button>
         <button type="button" data-scale aria-pressed="false">Galaxy</button>
+        <button type="button" data-scale aria-pressed="false">All galaxies</button>
       </div>
+      <select data-galaxy aria-label="Focus galaxy" hidden></select>
       <span class="survey" data-survey></span>
     </div>
+    <div class="viewport ground" hidden>
+      <canvas data-earth aria-label="Simulated city and wilderness survey. Choose a drone or robot below to track it."></canvas>
+    </div>
     <section class="control-room" hidden>
-      <button type="button" class="station" title="Open the star chart" aria-label="Open the star chart on the navigation display">
-        <Image src={room} alt="A research engineer monitoring an evolving flight control graph and a telescope feed" widths={[720, 1240, 1672]} sizes="(max-width: 820px) 100vw, 62vw" quality={91} loading="lazy" />
+      <div class="station">
+        <Image src={room} alt="A research engineer monitoring a live control graph, an Earth survey and a telescope feed" widths={[720, 1240, 1672]} sizes="(max-width: 820px) 100vw, 62vw" quality={91} loading="lazy" />
         <canvas width="1672" height="941" data-display aria-hidden="true"></canvas>
-        <span>Open star chart ↗</span>
-      </button>
+        <button type="button" data-open-space aria-label="Open the star chart on the navigation display"><span>Open star chart ↗</span></button>
+        <button type="button" data-open-ground aria-label="Expand the Earth survey on the monitor" title="Open Earth survey"></button>
+      </div>
       <div class="instruments">
         <div class="machine-heading">
           <h3>TheMachine</h3>
@@ -59,7 +69,7 @@ import planet from '../../assets/ringed-planet.webp';
         <dl class="readouts">
           <div><dt>In flight</dt><dd data-active-count>0</dd></div>
           <div><dt>Surveyed</dt><dd data-arrivals>0</dd></div>
-          <div><dt>Departed</dt><dd data-departures>0</dd></div>
+          <div><dt>Returned</dt><dd data-completed>0</dd></div>
         </dl>
         <div class="scope">
           <div class="scope-head"><span data-lead></span><span data-state></span></div>
@@ -69,18 +79,36 @@ import planet from '../../assets/ringed-planet.webp';
           </svg>
           <div class="values"><span>Thrust <b data-thrust></b></span><span>Speed <b data-speed></b></span></div>
         </div>
-        <label class="toggle">Automatic launches <input type="checkbox" checked data-auto/></label>
+        <button type="button" data-feed>
+          <span>Earth survey ↗</span>
+          <span data-source></span>
+        </button>
+        <div class="dispatch"><button type="button" data-launch>Launch ship ↗</button><label class="toggle">Auto-launch <input type="checkbox" checked data-auto/></label></div>
         <p role="status" data-message></p>
       </div>
     </section>
     <div class="map-footer">
-      <p><strong>Autonomous fleet</strong> <span>Choose a destination on the map. Ships steer around each other and gravity wells.</span></p>
+      <p><strong role="status">Autonomous fleet</strong><span>Choose a ship or launch from base, then tap an object.</span></p>
       <div class="options">
-        <button type="button" data-launch>Launch ship ↗</button>
-        <button type="button" class="button button--primary" data-route>New course <span aria-hidden="true">↗</span></button>
+        <select data-ship aria-label="Command ship"></select>
+        <select data-unit hidden aria-label="Track Earth unit">
+          <option value="D-01">D-01 · City drone</option>
+          <option value="D-02">D-02 · Wild drone</option>
+          <option value="R-01">R-01 · City robot</option>
+          <option value="R-02">R-02 · Wild robot</option>
+        </select>
+        <button type="button" class="button button--primary" data-route>Set target <span aria-hidden="true">↗</span></button>
         <button type="button" data-pause>Pause</button>
       </div>
     </div>
+    <form popover data-orders aria-label="Assign a destination">
+      <h3>Set <em>target</em></h3>
+      <label>Mission<select data-order-ship></select></label>
+      <label>Destination<select data-object></select></label>
+      <label hidden>Star number · 1 to 32,768<input type="number" min="1" max="32768" step="1" value="1" data-star-id /></label>
+      <p data-order-note role="status"></p>
+      <div><button type="button" data-cancel>Cancel</button><button type="submit">Set course ↗</button></div>
+    </form>
   </dialog>
 </figure>
 
@@ -174,17 +202,19 @@ import planet from '../../assets/ringed-planet.webp';
   .enter-room {position:absolute;bottom:1.4rem;right:clamp(1.2rem,5.5vw,6rem);gap:.7rem;background:#123e3bf5;color:#fff9e8;border:1px solid #f6ecc79e;border-radius:.4rem;padding:.8rem 1rem;font-size:.76rem;box-shadow:0 1px 10px #24190b29}
   .enter-room:hover {background:#174d49}
   .enter-room svg {color:#ffc075}
-  .chart-head [data-switch] {margin-left:auto;color:var(--teal);min-height:2.6rem;text-decoration:underline;text-underline-offset:.34em;text-decoration-color:var(--line)}
-  .chart-head [data-switch]:hover {color:var(--sun)}
-  dialog[data-inside] {height:fit-content}
-  dialog[data-inside] .viewport,dialog:not([data-inside]) [data-launch],dialog[data-inside] [data-route] {display:none}
+  dialog[data-panel=room] {height:fit-content}
+
   .control-room {display:grid;grid-template-columns:minmax(0,2.2fr) minmax(19.4rem,1fr);background:#103436;color:#fffaf0;min-height:0}
   .station {position:relative;display:block;overflow:hidden;isolation:isolate;min-height:20rem;outline-offset:-4px}
   .station :is(img,canvas) {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .station [data-display] {pointer-events:none}
   .station span {position:absolute;bottom:1rem;left:1rem;font-size:.78rem;color:#fff9ed;background:#102c2ed6;border:1px solid #fff3;border-radius:.32rem;padding:.6rem .85rem;opacity:0;transition:opacity .25s}
-  .station:hover span,.station:focus-visible span {opacity:1}
-  .instruments {padding:clamp(1.1rem,2vw,1.75rem);display:flex;flex-direction:column;justify-content:center;gap:1.32rem}
+  .station button {position:absolute;outline-offset:-3px}
+  .station [data-open-space] {inset:0}
+  .station [data-open-ground] {transform:rotate(-1.8deg)}
+  .station [data-open-ground]:is(:focus-visible,:hover) {outline:2px solid #fff3b1;outline-offset:1px}
+  .station button:is(:hover,:focus-visible) span {opacity:1}
+  .instruments {padding:clamp(1.1rem,2vw,1.75rem);display:flex;flex-direction:column;justify-content:center;gap:1rem}
   .machine-heading,.toggle,.scope-head,.values {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
   .machine-heading h3 {font-size:1.85rem;letter-spacing:-.045em;font-weight:470}
   .machine-heading span,.readouts dt,.scope-head {font:500 .64rem/1.3 var(--font-mono);text-transform:uppercase;letter-spacing:.075em}
@@ -202,7 +232,7 @@ import planet from '../../assets/ringed-planet.webp';
   .toggle input::after {content:'';background:var(--paper);position:absolute;border-radius:50%;width:.94rem;height:.94rem;top:.17rem;left:.17rem}
   .toggle input:checked {background:#f6b963}
   .toggle input:checked::after {left:auto;right:.17rem;background:#123436}
-  [data-message] {color:#c1ded4;font-size:.76rem;min-height:2.7em;line-height:1.45}
+  [data-message] {color:#c1ded4;font-size:.76rem;min-height:2.9em;line-height:1.45}
   [data-launch] {background:var(--teal);color:var(--paper);padding:.76rem 1.05rem;border-radius:.28rem}
   [data-launch]:hover {background:var(--text)}
   @media(max-width:960px) {
@@ -213,7 +243,7 @@ import planet from '../../assets/ringed-planet.webp';
     .enter-room {right:3%;padding:.72rem .9rem;bottom:1.1rem}
   }
   @media(max-width:820px) {
-    dialog[data-inside] {width:100vw;height:100dvh;border-radius:0;grid-template-rows:auto minmax(0,1fr) auto}
+    dialog[data-panel=room] {width:100vw;height:100dvh;border-radius:0;grid-template-rows:auto minmax(0,1fr) auto}
     .control-room {display:block;overflow-y:auto}
     .station {width:100%;aspect-ratio:16/9;min-height:0}
     .instruments {padding:1.2rem 5vw}
@@ -222,7 +252,6 @@ import planet from '../../assets/ringed-planet.webp';
     [data-message] {min-height:1.6em}
     .readouts dt {font-size:.62rem}
     .chart-head {gap:.75rem}
-    .chart-head [data-switch] {font-size:.76rem}
     .chart-head .section-index {font-size:.56rem}
     .chart-head h2 {font-size:clamp(1.52rem,6.6vw,2.35rem)}
     .close {width:2.3rem;height:2.3rem;flex-shrink:0}
@@ -248,9 +277,102 @@ import planet from '../../assets/ringed-planet.webp';
     .map-footer {flex-wrap:wrap;justify-content:center;gap:.25rem .8rem}
   }
   @media(max-height:600px) and (min-width:640px) {
-    dialog[data-inside] {height:100dvh;grid-template-rows:auto minmax(0,1fr) auto}
+    dialog[data-panel=room] {height:100dvh;grid-template-rows:auto minmax(0,1fr) auto}
     .control-room {overflow:auto;display:grid;grid-template-columns:1.7fr minmax(17rem,1fr)}
     .station {position:sticky;top:0;width:100%;height:100%;min-height:0}
     .instruments {gap:.55rem;padding:.8rem 1rem}
+  }
+  .views {display:flex;gap:.22rem;align-items:center;margin-left:auto;border:1px solid var(--line);padding:.23rem;border-radius:.42rem}
+  .views button {color:var(--teal);padding:.78rem 1.12rem;border-radius:.27rem}
+  .views button[aria-pressed=false]:hover {color:var(--sun)}
+  .views [aria-pressed=true] {background:var(--teal);color:var(--paper)}
+  .chart-head .section-index {letter-spacing:.08em;font-size:.64rem}
+  .chart-head {gap:.9rem}
+  .options button {white-space:nowrap}
+  .map-footer p {font-variant-numeric:tabular-nums;font-size:.83rem}
+  .map-footer strong {margin-bottom:.15rem;font-size:.92rem}
+  .options {gap:.8rem}
+  select {cursor:pointer;min-height:2.78rem;border:1px solid var(--line);background:var(--paper);color:var(--teal);font:600 .8rem var(--font-mono);border-radius:.3rem;padding:.35rem .66rem}
+  [data-galaxy] {position:absolute;left:1.5rem;top:4.25rem;background:#faf7efe8;font-size:.77rem;min-height:2.32rem}
+  [data-feed] {flex-direction:column;gap:.38rem;align-items:stretch;color:#fff8e3;padding:.75rem .9rem;border:1px solid #9de7d14a;background:#194448;text-align:left;border-radius:.25rem}
+  [data-feed]:hover {border-color:#ffc875}
+  [data-source] {font:500 .68rem/1.5 var(--font-mono);color:#b9ebdd}
+  .control-room {overflow:auto}
+  .station {position:sticky;top:0}
+  @media(max-width:900px) {
+    .views button {font-size:.75rem;padding:.68rem .75rem}
+    .chart-head .section-index {font-size:.58rem}
+    .map-footer,.chart-head {padding:.87rem 1rem}
+    .map-footer p {font-size:.76rem}
+    .options {gap:.44rem}
+    .survey {right:.8rem;font-size:.67rem}
+    .scales,[data-galaxy] {left:.8rem}
+    .scales button {padding:.55rem .64rem}
+  }
+  @media(max-width:720px) {
+    .chart-head {display:grid;grid-template-columns:1fr auto;gap:.8rem}
+    .views {grid-row:2;grid-column:1/-1;width:100%;margin:0}
+    .views button {flex:1;padding:.65rem 0}
+    .chart-head .section-index {font-size:.55rem;letter-spacing:.05em}
+    .chart-head h2 {font-size:1.82rem}
+    .map-footer strong {font-size:.84rem}
+    .map-footer .options {justify-content:space-between}
+    .options select,.options button {font-size:.75rem;min-height:2.6rem;padding-inline:.56rem}
+    dialog [data-pause] {min-width:3rem}
+    .station {position:relative}
+    .map-footer .options {min-width:0}
+    [data-ship] {width:min(43vw,11.4rem);min-width:0;flex:1}
+    dialog[data-panel=room] .map-footer p {display:none}
+    .options [data-route] {gap:.4rem}
+    .survey {width:max-content;max-width:96%;text-align:center;white-space:normal}
+    .map-footer {min-width:0}
+    .scales,.survey {left:50%;right:auto}
+    [data-galaxy] {top:3.9rem;left:50%;transform:translateX(-50%);min-height:2rem}
+    .survey {padding:.45rem .55rem}
+    .scales button {padding-inline:.55rem;font-size:.7rem}
+  }
+  @media(max-width:370px) {
+    .map-footer {padding:.7rem .6rem}
+    .options select,.options button {font-size:.68rem;padding-inline:.34rem}
+    .options {gap:.24rem}
+    [data-route] span {display:none}
+  }
+  @media(max-height:560px) {
+    .chart-head {display:flex;gap:.45rem;padding:.45rem .72rem}
+    .views {width:auto;margin-left:auto}
+    .views button {white-space:nowrap;padding:.62rem .73rem}
+    .chart-head h2 {font-size:1.45rem}
+    .map-footer {padding:.32rem .78rem}
+    .map-footer p span {display:none}
+    .map-footer strong {font-size:.73rem}
+    .scales {left:.5rem;transform:none}
+    [data-galaxy] {top:3.35rem;left:.5rem;transform:none}
+  }
+  @media(max-height:560px) and (max-width:580px) {
+    .chart-head>div:first-child {position:absolute;width:1px;height:1px;overflow:hidden}
+    .views {width:100%}
+    .views button {padding-inline:.28rem}
+    .map-footer {flex-wrap:wrap}
+  }
+  .dispatch {display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+  .dispatch [data-launch] {border:1px solid #9de7d14a;background:transparent;color:#f6cd95;font-size:.75rem;padding:.65rem .8rem}
+  .dispatch [data-launch]:hover {border-color:#ffc875}
+  .toggle {font-size:.77rem}
+  [data-orders] {color:var(--text);background:var(--paper);width:min(23rem,94vw);max-height:96dvh;border-radius:.5rem;box-shadow:0 15px 60px #06232842;border:1px solid var(--line);padding:1.55rem;margin:auto}
+  [data-orders]::backdrop {background:#06182077}
+  [data-orders] h3 {font-size:2.1rem;letter-spacing:-.04em}
+  [data-orders] em {color:var(--sun)}
+  [data-orders] label {font-size:.8rem;font-weight:600;display:grid;gap:.38rem;margin:.85rem 0;color:var(--muted)}
+  [data-orders] :is(input,select) {width:100%;min-width:0;border:1px solid var(--line);border-radius:.28rem;padding:.6rem .8rem;color:var(--teal);font:600 .86rem var(--font-mono);background:#fffdf7}
+  [data-orders] p {font-size:.82rem;color:var(--muted);line-height:1.5}
+  [data-orders] div {display:flex;justify-content:space-between;margin-top:1.3rem}
+  [data-orders] button[type=submit] {padding:.85rem 1.35rem;color:var(--paper);background:var(--teal);border-radius:.28rem}
+  [data-orders] button[type=submit]:hover {background:var(--text)}
+  @media(max-width:450px) {
+    .options [data-unit] {flex:1;min-width:0;width:40vw}
+    .scales button {padding-inline:.52rem}
+    .instruments {gap:.52rem;padding-block:.86rem}
+    .scope svg {height:2.76rem}
+    .readouts {padding-block:.64rem}
   }
 </style>
