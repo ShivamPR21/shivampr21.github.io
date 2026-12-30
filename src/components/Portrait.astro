@@ -26,13 +26,13 @@ import PhotoStack from './PhotoStack.astro';
     border: 1px solid var(--line);
     border-radius: 50%;
     color: var(--sun);
-    background: var(--ink);
+    background: var(--paper);
     cursor: grab;
     touch-action: pinch-zoom;
   }
   .portrait-handle svg { margin: auto; pointer-events: none; }
   .portrait-handle:active { cursor: grabbing; }
-  .portrait-handle:is(:hover, :focus-visible) { background: var(--sun); color: var(--ink); }
+  .portrait-handle:is(:hover, :focus-visible) { background: var(--sun); color: var(--paper); }
   .next-print { padding: .65rem .1rem; color: var(--text); border: none; background: transparent; text-transform: inherit; letter-spacing: inherit; cursor: pointer; touch-action: manipulation; }
   .next-print:hover { color: var(--sun); }
   figcaption { display: flex; align-items: center; gap: .55rem; margin-top: .65rem; color: var(--muted); font-size: .63rem; letter-spacing: .08em; text-transform: uppercase; }

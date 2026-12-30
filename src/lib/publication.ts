@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 export const PERSONAL_ORIGIN = 'https://shivampr21.com';
 export const PUBLICATION_ORIGIN = import.meta.env.PUBLIC_PUBLICATION_ORIGIN || 'https://immortal-machine.github.io';
 export const PUBLICATION_GITHUB = 'https://github.com/Immortal-Machine';
+export const LAB_DESCRIPTION = 'Immortal Machine is an independent research lab studying machine learning, world models and adaptive behaviour. Founded by Shivam Pandey.';
 export const publicationActive = import.meta.env.PUBLIC_PUBLICATION_ACTIVE === 'true';
 
 export type SiteTarget = 'personal' | 'publication';

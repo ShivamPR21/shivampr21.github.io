@@ -1,38 +1,41 @@
+---
+// Keep the engraved paths in the HTML so the plate also works without JavaScript.
+const orbits = Array.from({ length: 30 }, (_, i) => {
+  const phase = i / 29;
+  const lift = Math.sin(Math.PI * phase);
+  return {
+    rx: (310 - 16 * lift).toFixed(1),
+    ry: (60 + 96 * lift ** 2).toFixed(1),
+    transform: `rotate(${(-39 + 64 * phase).toFixed(1)})`,
+    stroke: i < 11 ? '#24605b' : i < 21 ? '#35342f' : '#c64517',
+  };
+});
+---
 <figure class="policy-field" data-policy-field aria-labelledby="policy-field-caption">
   <div class="field-stage">
-    <svg class="field-fallback" viewBox="0 0 800 680" role="img" aria-label="Trajectories moving through a learned representation field">
-      <defs>
-        <radialGradient id="field-glow" cx="50%" cy="45%" r="52%">
-          <stop offset="0" stop-color="#ffb52f" stop-opacity=".28" />
-          <stop offset=".42" stop-color="#ff6644" stop-opacity=".10" />
-          <stop offset="1" stop-color="#ffb52f" stop-opacity="0" />
-        </radialGradient>
-        <filter id="soft-glow"><feGaussianBlur stdDeviation="4" /></filter>
-      </defs>
-      <rect width="800" height="680" fill="url(#field-glow)" />
-      <g fill="none" stroke-linecap="round">
-        <path d="M76 471C220 337 159 160 360 218s214 269 372 84" stroke="#ffb52f" stroke-opacity=".38" />
-        <path d="M47 382c190-51 157-270 380-191s146 273 319 291" stroke="#ffe36e" stroke-opacity=".22" />
-        <path d="M131 573c69-225 287-47 315-302S630 179 749 113" stroke="#ff6644" stroke-opacity=".3" />
+    <svg class="field-fallback" viewBox="-360 -270 720 540" fill="none" role="img" aria-label="Trajectories curving around a central star">
+      <g stroke="currentColor" opacity=".48">
+        <path d="M-328 0H328 M0 -225V225" stroke-dasharray="3 6"/>
+        <circle r="214" stroke-dasharray="2 5"/>
+        <path d="M-334 0h12m-6 -6v12 M322 0h12m-6 -6v12 M-6 -225h12m-6 -6v12 M-6 225h12m-6 -6v12"/>
       </g>
-      <g fill="#fff0b6" filter="url(#soft-glow)">
-        <circle cx="205" cy="343" r="5"/><circle cx="370" cy="220" r="4"/><circle cx="550" cy="330" r="6"/><circle cx="648" cy="248" r="4"/>
+      <g stroke-width="1.05" stroke-opacity=".78">
+        {orbits.map((orbit) => <ellipse {...orbit}/>)}
       </g>
-      <g fill="#fff8e8">
-        <circle cx="205" cy="343" r="2"/><circle cx="370" cy="220" r="2"/><circle cx="550" cy="330" r="2"/><circle cx="648" cy="248" r="2"/>
-      </g>
+      <circle r="49" stroke="#c47824" stroke-width="3" stroke-dasharray="1 5.42"/>
+      <circle r="40" fill="#db5324"/>
+      <path d="M0 -33 Q4 -4 33 0 Q4 4 0 33 Q-4 4 -33 0 Q-4 -4 0 -33Z" fill="var(--paper)"/>
     </svg>
     <canvas aria-hidden="true"></canvas>
-    <div class="field-crosshair" aria-hidden="true"></div>
     <span class="field-label field-label--objective">01 / objective</span>
     <span class="field-label field-label--representation">02 / representation</span>
     <span class="field-label field-label--policy">03 / policy</span>
     <span class="field-label field-label--consequence">04 / consequence</span>
-    <span class="field-status" aria-live="polite">adaptive field</span>
+    <span class="field-status" aria-live="polite">still field</span>
   </div>
   <figcaption id="policy-field-caption">
     <span>Policy field 001</span>
-    <p>Move through the field. Local trajectories reorganise around your intervention.</p>
+    <p>Thirty trajectories orbit a common centre.</p>
   </figcaption>
 </figure>
 

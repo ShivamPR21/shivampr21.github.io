@@ -17,15 +17,14 @@ const latestPosts = (await getCollection('writing', ({ data }) => !data.draft)).
 ---
 
 <BaseLayout>
-  <div class="home-heading shell">
-    <Nameplate site="personal"/>
+  <Nameplate site="personal">
     {photos.length > 0 && (
       <a class="album-cover" href="/life/" aria-label="Life in full swing — open my photo album">
         <PhotoStack compact />
         <span class="album-label">Life in full swing <span aria-hidden="true">↗</span></span>
       </a>
     )}
-  </div>
+  </Nameplate>
   <HotHits site="personal" items={items}/>
   <NewUpdates site="personal" items={items}/>
   <section id="policy-field" class="hero shell">
@@ -81,34 +80,30 @@ const latestPosts = (await getCollection('writing', ({ data }) => !data.draft)).
 
   <section class="machine-invite shell">
     <div class="machine-mini" aria-hidden="true"><span></span></div>
-    <p class="section-index">A publication by Shivam Pandey</p>
-    <h2>IMMORTAL <em>MACHINE</em></h2>
-    <p>Deeper essays, experiments, implementations, and research series—published once, connected back to the personal research practice.</p>
-    <a class="button button--primary" href={publicationHomeHref()}>Enter the publication</a>
+    <p class="section-index">My independent research lab</p>
+    <h2>Immortal <em>Machine</em></h2>
+    <p>At Immortal Machine, I study how machines learn from feedback and use what they learn to make decisions.</p>
+    <a class="button button--primary" href={publicationHomeHref()}>Visit the lab</a>
   </section>
 </BaseLayout>
 
 <script>import '../scripts/home/photo-cover';</script>
 
 <style is:global>
-  .home-heading {display:flex;align-items:center;gap:clamp(1.5rem,3vw,3rem);border-bottom:1px solid var(--line)}
-  .home-heading .nameplate {flex:1;min-width:0;width:100%;border-bottom:0}
-  .album-cover {
-    display:grid;width:clamp(9.5rem,14vw,13.75rem);padding-block:.4rem .8rem;
-    color:var(--text);text-decoration:none;
-  }
-  .album-label {display:flex;justify-content:center;align-items:center;gap:.5rem;font:italic 500 clamp(1.05rem,1.35vw,1.3rem)/1.15 var(--font-editorial)}
+  .album-cover {display:flex;gap:.8rem;align-items:center;color:var(--text);text-decoration:none}
+  .album-cover .photo-stack {width:clamp(4rem,5.6vw,5.5rem)}
+  .album-label {font:italic 500 clamp(1.08rem,1.43vw,1.38rem)/1.15 var(--font-editorial)}
   .album-label span {font:600 .85rem/1 var(--font-sans);color:var(--sun)}
   .album-cover:is(:hover,:focus-visible) .album-label {color:var(--sun)}
-  @media(max-width:720px) {
-    .home-heading {display:block}
-    .album-cover {grid-template-columns:min(30%,7rem) 1fr;align-items:center;gap:.85rem;padding:0 0 .6rem;width:100%}
-    .album-label {justify-content:space-between;font-size:clamp(1.16rem,5.5vw,1.45rem)}
-    .album-label span {font-size:1.05rem}
+  @media(max-width:480px), (min-width:721px) and (max-width:1080px) {
+    .album-cover {gap:.5rem}
+    .album-cover .photo-stack {width:3.5rem;flex-shrink:0}
+    .album-label {max-width:5rem;font-size:1rem}
   }
+  @media(max-width:360px) { .album-cover .photo-stack {width:2.9rem} }
   #policy-field {border-top:1px solid var(--line);min-height:0;padding-block:clamp(2.5rem,4.1vw,4.5rem);gap:clamp(2rem,4vw,4rem);grid-template-columns:1fr 1fr}
   #policy-field h2 {font-size:clamp(3.45rem,5.52vw,5.4rem);letter-spacing:-.055em;line-height:.97;word-spacing:.015em;margin-top:1.4rem}
-  #policy-field h2 {font-weight:630}
+  #policy-field h2 {font-weight:435}
   #policy-field h2 em {color:var(--sun);font-family:var(--font-editorial);font-weight:450;letter-spacing:-.045em}
   #policy-field .hero-intro {font-size:clamp(1rem,1.18vw,1.14rem);margin-top:1.3rem;max-width:49ch}
   #policy-field .hero-actions {margin-top:1.6rem}

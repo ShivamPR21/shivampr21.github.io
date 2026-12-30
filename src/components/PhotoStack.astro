@@ -61,11 +61,11 @@ const prints = choices ? choices.slice(0, coverSize) : previews;
     background: transparent;
     border: 0;
     transition-property: none;
-    box-shadow: 0 .2rem .35rem #0003, 0 .7rem 1.5rem #0005;
+    box-shadow: 0 .2rem .35rem #3f2a1617, 0 .6rem 1.4rem #33211024;
   }
   .paper:has(img) {
     display: block;
-    background: var(--text);
+    background: #fffcf5;
     padding: var(--edge);
     padding-bottom: calc(2 * var(--edge));
     pointer-events: none;
@@ -78,7 +78,7 @@ const prints = choices ? choices.slice(0, coverSize) : previews;
     .photo-stack { animation: settle .65s cubic-bezier(.2,.8,.2,1); }
     .paper { transition: transform .35s ease-out; }
     :global(.album-cover:is(:hover,:focus-visible)) .photo-print:first-child .paper { transform: rotate(-3deg) translateY(-2%); }
-    button:hover, button.dragging { box-shadow: 0 1rem 2rem #0008; }
+    button:hover, button.dragging { box-shadow: 0 1rem 2rem #33211038; }
     @keyframes settle { from { opacity: .4; translate: 0 .6rem; } }
   }
 </style>

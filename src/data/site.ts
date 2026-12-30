@@ -17,7 +17,7 @@ export const researchThemes = [
   },
   {
     index: '03',
-    accent: 'lime',
+    accent: 'teal',
     title: 'Compute → evidence',
     status: 'Established practice',
     description: 'The kernels, distributed systems, and evaluation infrastructure that shorten the distance between a mathematical question and a trustworthy empirical answer.',

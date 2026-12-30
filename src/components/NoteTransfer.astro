@@ -52,26 +52,28 @@ const catalog = Object.fromEntries(await Promise.all(posts.map(async post => {
 <script>import '../scripts/note-transfer';</script>
 <style>
   #note-transfer {
-    --bg:var(--paper,var(--ink-soft));--fg:var(--text,var(--ink));--highlight:var(--sun,var(--accent));
+    --fg:var(--text,var(--ink));--highlight:var(--sun,var(--accent));
     width:min(33rem,100% - 1.5rem);max-width:none;max-height:88dvh;overflow:auto;margin:auto;
-    padding:0 clamp(1rem,4vw,1.65rem) 1rem;color:var(--fg);background:var(--bg);
-    border:1px solid var(--line);font:500 .91rem/1.55 var(--sans,var(--font-sans));overscroll-behavior:contain;
+    padding:0 clamp(1rem,4vw,1.65rem) 1rem;color:var(--fg);background:var(--paper);
+    border:1px solid var(--line);border-radius:.55rem;font:500 .91rem/1.55 var(--sans,var(--font-sans));overscroll-behavior:contain;
   }
   #note-transfer [hidden] {display:none!important}
-  #note-transfer::backdrop {background:rgb(10 7 4 / 70%)}
+  #note-transfer::backdrop {background:rgb(42 35 26 / 42%)}
   .transfer-top,.transfer-actions {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-  .transfer-top {position:sticky;top:0;z-index:1;justify-content:space-between;padding:.85rem 0 .5rem;background:var(--bg)}
-  h2 {font-size:clamp(1.25rem,5vw,1.6rem);letter-spacing:-.04em;line-height:1.15}
+  .transfer-top {position:sticky;top:0;z-index:1;justify-content:space-between;padding:.85rem 0 .5rem;background:var(--paper)}
+  h2 {font:500 clamp(1.55rem,5vw,1.95rem)/1.1 var(--serif,var(--font-editorial));letter-spacing:-.035em}
   #note-transfer button,.file-select {display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
     background:none;color:var(--fg);border:1px solid var(--line);min-height:2.65rem;padding:.45rem .85rem;
     font:inherit;font-weight:700;font-size:.83rem;border-radius:.3rem}
   #note-transfer button:enabled:hover,.file-select:hover {color:var(--highlight);border-color:var(--highlight)}
   #note-transfer #transfer-close {padding:.45rem;border:none;margin-right:-.45rem}
   #note-transfer button:disabled {opacity:.48;cursor:default}
-  #note-transfer button[aria-pressed=true],#note-transfer #notes-import {background:var(--highlight);border-color:var(--highlight);color:var(--bg)}
+  #note-transfer button[aria-pressed=true],#note-transfer #notes-import {background:var(--highlight);border-color:var(--highlight);color:var(--paper)}
+  #note-transfer :is(button[aria-pressed=true],#notes-import):enabled:hover {background:var(--fg);border-color:var(--fg);color:var(--paper)}
   #note-transfer p {margin:.85rem 0;font-size:.86rem;color:var(--muted)}
-  #note-transfer textarea {width:100%;padding:.65rem;margin:.4rem 0 .85rem;background:var(--bg);color:var(--fg);
-    border:1px solid var(--line);resize:vertical;font:inherit;font-size:1rem}
+  #note-transfer textarea {width:100%;padding:.65rem;margin:.4rem 0 .85rem;background:var(--soft);color:var(--fg);
+    border:1px solid color-mix(in srgb,var(--muted) 55%,var(--line));border-radius:.3rem;resize:vertical;font:inherit;font-size:1rem}
+  #note-transfer textarea::placeholder {color:var(--muted)}
   .file-select {position:relative;overflow:hidden}
   .file-select input {position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
   .file-select:focus-within {outline:2px solid var(--highlight);outline-offset:3px}
