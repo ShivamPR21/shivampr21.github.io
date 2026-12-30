@@ -1,7 +1,16 @@
 import { instrumentDisplay } from './instrument-display';
-import type { Fleet } from './fleet';
+import type { Discovery } from './discovery';
+import type { EarthUnit } from './earth';
+import type { Ship } from './fleet';
 
-export function missionControl(dialog: HTMLDialogElement, fleet: Fleet) {
+export const shipName = (id: number) => 'IM–' + String(id).padStart(3, '0');
+export function phase(ship?: Ship) {
+  if (!ship) return 'Ready';
+  return { launch: 'Ascending', survey: 'Outbound', return: 'Returning' }[ship.phase];
+}
+
+export function missionControl(dialog: HTMLDialogElement, world: Discovery, refresh: () => void) {
+  const fleet = world.fleet;
   const display = instrumentDisplay(dialog.querySelector('[data-display]')!, fleet);
   const readout = (name: string) => dialog.querySelector<HTMLElement>('[data-' + name + ']')!;
   const trace = dialog.querySelector<SVGPathElement>('[data-trace]')!;
@@ -9,22 +18,24 @@ export function missionControl(dialog: HTMLDialogElement, fleet: Fleet) {
   const launch = readout('launch');
   const status = readout('message');
   const guidance = readout('guidance');
-  const fields = ['active-count', 'arrivals', 'departures', 'lead', 'state', 'thrust', 'speed'].map(readout);
+  const source = readout('source');
+  const fields = ['active-count', 'arrivals', 'completed', 'lead', 'state', 'thrust', 'speed'].map(readout);
   const history: number[] = [];
-  let last = -1,
-    previousLead = 0;
+  let previous = 0;
   let noteUntil = 0;
 
   function message(text: string) {
     status.textContent = text;
     noteUntil = performance.now() + 3200;
+    world.save();
+    refresh();
   }
   mode.onchange = () => {
     fleet.autoLaunch = mode.checked;
     message(
       mode.checked
         ? 'Launches resume when the corridor clears.'
-        : 'Manual launch enabled. Ships already in flight will continue.',
+        : 'Manual launch enabled. Ships in flight will return home.',
     );
   };
   launch.onclick = () => {
@@ -35,39 +46,31 @@ export function missionControl(dialog: HTMLDialogElement, fleet: Fleet) {
           : 'Waiting for the launch corridor to clear.',
       );
     } else {
-      message('Ship ' + fleet.ships.at(-1)!.id + ' cleared for launch from the hillside hangar.');
+      world.selected = fleet.ships.at(-1)!.id;
+      message(shipName(world.selected) + ' cleared for launch from the hillside hangar.');
     }
-    update(last, guidance.textContent === 'Paused', true);
   };
 
-  function update(time: number, paused: boolean, force = false) {
-    const lead = fleet.ships[0];
-    if ((lead?.id ?? 0) !== previousLead) {
+  return (units: EarthUnit[], paused: boolean) => {
+    const lead = fleet.ships.find((s) => s.id === world.selected);
+    if (world.selected !== previous) {
       history.length = 0;
-      previousLead = lead?.id ?? 0;
+      previous = world.selected;
     }
-    if (time - last >= 0.12) {
-      if (lead) history.push(lead.thrust);
-      if (history.length > 90) history.shift();
-      last = time;
-    } else if (!force) return;
-    if (!dialog.hasAttribute('data-inside')) return;
-    display(time);
+    if (lead && !paused) history.push(lead.thrust);
+    if (history.length > 90) history.shift();
+    const sensor = units.find((u) => u.id === world.sensor)!;
+    display(world.clock.seconds, units, sensor.id);
+    mode.checked = fleet.autoLaunch;
+    source.textContent =
+      sensor.id + ' · ' + sensor.latest + ' · ' + sensor.observations.toLocaleString('en-US') + ' scans';
     guidance.textContent = paused ? 'Paused' : 'Online';
     const values = [
       fleet.ships.length,
       fleet.arrivals,
-      fleet.departures,
-      lead ? 'Lead / IM–' + String(lead.id).padStart(3, '0') : 'No ships',
-      !lead
-        ? 'Standby'
-        : lead.avoiding
-          ? 'Avoiding traffic'
-          : lead.phase === 'launch'
-            ? 'Ascending'
-            : lead.phase === 'exit'
-              ? 'Outbound'
-              : 'Surveying',
+      fleet.completed,
+      shipName(world.selected),
+      lead?.avoiding ? 'Avoiding traffic' : phase(lead),
       lead ? Math.round(100 * lead.thrust) + '%' : '—',
       lead ? Math.hypot(lead.velocity.x, lead.velocity.y).toFixed(1) + ' u/s' : '—',
     ];
@@ -87,10 +90,9 @@ export function missionControl(dialog: HTMLDialogElement, fleet: Fleet) {
       const info = fleet.avoiding
         ? 'Avoidance active on ' + fleet.avoiding + (fleet.avoiding === 1 ? ' ship.' : ' ships.')
         : fleet.autoLaunch
-          ? 'TheMachine launches a ship every four seconds when the corridor is clear.'
-          : 'Automatic launches are off. TheMachine still guides ships in flight.';
+          ? 'TheMachine dispatches ready ships when the corridor clears.'
+          : 'Automatic launches are off. TheMachine guides ships in flight.';
       if (status.textContent !== info) status.textContent = info;
     }
-  }
-  return update;
+  };
 }

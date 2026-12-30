@@ -1,77 +1,129 @@
-import { Fleet, bunker, hullRadius, type Ship } from './fleet';
-import { missionControl } from './mission-control';
-import { giant, moon, ember, star, stars, bodies, destination } from './survey';
+import { encounters } from './encounters';
+import { namedTargets, pickTarget, targetName, targetPosition } from './targets';
+import { bunker, hullRadius, type Ship } from './fleet';
+import { missionControl, phase, shipName } from './mission-control';
+import { giant, moon, ember, star, stars, bodies, galaxies, catalog, nearestGalaxy } from './survey';
+import { Discovery, days } from './discovery';
+import { earthSurvey, createEarthMap } from './earth';
+import { createAtlas, morning } from './atlas';
 import type { Point } from './navigation';
 
 const tau = 2 * Math.PI;
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
 const colours = ['#a43813', '#185452', '#66502f'];
+const format = (n: number) => n.toLocaleString('en-US');
+function write(el: Element, text: string) {
+  if (el.textContent !== text) el.textContent = text;
+}
 
 function startChart(figure: HTMLElement) {
   const sky = figure.querySelector<HTMLCanvasElement>('[data-sky]')!;
   const map = figure.querySelector<HTMLCanvasElement>('[data-map]')!;
+  const earth = figure.querySelector<HTMLCanvasElement>('[data-earth]')!;
   const dialog = figure.querySelector('dialog')!;
   const planet = figure.querySelector<HTMLImageElement>('[data-planet]')!;
   const landscape = figure.querySelector<HTMLImageElement>('.landscape')!;
   const open = figure.querySelector<HTMLButtonElement>('[data-chart-open]')!;
   const count = open.querySelector('small')!;
   const survey = dialog.querySelector<HTMLElement>('[data-survey]')!;
+  const clock = dialog.querySelector<HTMLElement>('[data-clock]')!;
   const label = dialog.querySelector('strong')!;
   const scales = dialog.querySelectorAll<HTMLButtonElement>('[data-scale]');
   const pause = figure.querySelectorAll<HTMLButtonElement>('[data-pause]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!sky.getContext('2d') || !map.getContext('2d')) return;
-  const simulation = new Fleet();
-  const fleet = simulation.ships;
-  const telemetry = missionControl(dialog, simulation);
+  if (!sky.getContext('2d') || !map.getContext('2d') || !earth.getContext('2d')) return;
+
+  let store: Storage | undefined;
+  try {
+    store = window.localStorage;
+  } catch {
+    /* Private browsing */
+  }
+  const world = new Discovery(Date.now(), store);
+  const fleet = world.fleet.ships;
+  let fromBase = false;
+  const telemetry = missionControl(dialog, world, () => {
+    fromBase = false;
+    draw(true);
+  });
+  const groundMap = createEarthMap(earth);
+  const atlas = createAtlas(world);
   const enter = figure.querySelector<HTMLButtonElement>('.enter-room')!;
   const panel = dialog.querySelector<HTMLElement>('.control-room')!;
-  const switcher = dialog.querySelector<HTMLButtonElement>('[data-switch]')!;
+  const views = dialog.querySelectorAll<HTMLButtonElement>('[data-view]');
+  const chooseShip = dialog.querySelector<HTMLSelectElement>('[data-ship]')!;
+  const chooseUnit = dialog.querySelector<HTMLSelectElement>('[data-unit]')!;
+  const galaxy = dialog.querySelector<HTMLSelectElement>('[data-galaxy]')!;
+  galaxies.forEach((g, i) => galaxy.add(new Option(g.name + (i === 0 ? ' · Home' : ''), String(i))));
   const title = dialog.querySelector('h2')!;
   const note = dialog.querySelector('.map-footer p span')!;
-  const instruction = note.textContent;
-  let inside = false;
-  let commanded: { id: number; arrivals: number } | undefined;
+  const instruction = note.textContent!;
   let launchOffset = { x: 0, y: 0 };
-  let feedback = '';
-
+  let feedback = '',
+    feedbackEnd = 0;
   let paused = motion.matches,
     visible = false;
   let frame = 0,
     last = 0,
-    time = 0,
-    mapped = 0,
-    zoom = 1,
-    desiredZoom = 1;
+    time = world.clock.seconds,
+    lastReadout = -1,
+    scale = 0,
+    zoom = 1;
   let width = 0,
     height = 0,
     unit = 1,
     left = 0,
     top = 0;
   let cursor: Point | undefined;
+  const lock = (p: Point) =>
+    pickTarget(
+      p,
+      unit,
+      dialog.open ? scale : 0,
+      galaxy.selectedIndex,
+      dialog.open && scale >= 2 ? encounters(time) : [],
+    );
+  chooseShip.add(new Option('From base', '0'));
   let lens: Point;
-  let target: Point | undefined;
   let ctx = sky.getContext('2d')!;
+  const current = () => fleet.find((ship) => ship.id === world.selected);
+  const ground = () => earthSurvey(world.clock.seconds, world.clock.cycle);
 
   function projectMap() {
-    unit = Math.min(width / 370, height / 302) * zoom;
-    left = width / 2 - 180 * unit;
-    top = height / 2 - 100 * unit;
+    const focus = scale === 3 ? { x: 0, y: 0 } : galaxies[galaxy.selectedIndex];
+    if (scale < 2) {
+      unit = Math.min(width / 370, height / 302) * zoom;
+      left = width / 2 - 180 * unit;
+      top = height / 2 - 100 * unit;
+    } else {
+      const available = Math.max(100, height - (width <= 720 ? 132 : 100));
+      unit =
+        scale === 3 ? Math.min(width / 12000, available / 7030) : Math.min(width / 3500, available / 2300);
+      left = width / 2 - focus.x * unit;
+      top = (height + 25) / 2 - focus.y * unit;
+    }
     const dpr = Math.min(devicePixelRatio, 2);
     ctx.setTransform(dpr * unit, 0, 0, dpr * unit, dpr * left, dpr * top);
   }
 
   function resize() {
-    const full = dialog.open && !inside,
-      canvas = full ? map : sky;
+    if (dialog.open && !panel.hidden) {
+      draw(true);
+      return;
+    }
+    const canvas = dialog.open ? (earth.parentElement!.hidden ? map : earth) : sky;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height) return;
     const dpr = Math.min(devicePixelRatio, 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
+    if (canvas === earth) {
+      draw(true);
+      return;
+    }
     ctx = canvas.getContext('2d')!;
-    if (full) {
+    if (canvas === map) {
       projectMap();
     } else {
       // Keep the chart centred on the engraved star through object-fit cropping.
@@ -118,14 +170,8 @@ function startChart(figure: HTMLElement) {
   }
 
   function heavens(full: boolean) {
-    const radius = Math.min(1650, 340 + time * 12);
-    while (mapped < stars.length && stars[mapped].r <= radius) mapped++;
-    const text = mapped.toLocaleString('en-US') + ' stars mapped';
-    if (count.textContent !== text) {
-      count.textContent = text;
-      survey.textContent =
-        mapped.toLocaleString('en-US') + ' / ' + stars.length.toLocaleString('en-US') + ' stars mapped';
-    }
+    const mapped = world.frontier[0];
+    const radius = stars[mapped - 1].r;
     ctx.save();
     if (!full) {
       // Feather the star field into the sky above the headlands.
@@ -276,7 +322,8 @@ function startChart(figure: HTMLElement) {
     }
   }
 
-  function flight(ship: Ship, i: number) {
+  function flight(ship: Ship) {
+    const i = ship.id === world.selected ? 0 : 1 + (ship.id % 2);
     const ink = ship.avoiding ? '#c34c0c' : colours[i % colours.length];
     ctx.save();
     const pixel = 1 / unit;
@@ -287,6 +334,8 @@ function startChart(figure: HTMLElement) {
       ctx.translate(k * launchOffset.x, k * launchOffset.y);
     }
     ctx.strokeStyle = ink;
+    const far = dialog.open && scale >= 2;
+    if (far) ctx.strokeStyle = i === 0 ? '#f6e7c3' : '#abd2d4';
     ctx.globalAlpha = i === 0 ? 0.82 : ship.avoiding ? 0.72 : 0.34;
     ctx.lineWidth = (i === 0 ? 1.15 : 0.85) * pixel;
     ctx.setLineDash([4 * pixel, 3 * pixel]);
@@ -304,9 +353,29 @@ function startChart(figure: HTMLElement) {
       ctx.stroke();
     }
     ctx.globalAlpha = 1;
+    if (far && scale === 3 && Math.hypot(ship.at.x - star.x, ship.at.y - star.y) * unit < 20) {
+      ctx.restore();
+      return;
+    }
     ctx.translate(ship.at.x, ship.at.y);
     ctx.rotate(ship.heading);
     if (dialog.open && zoom < 0.5) {
+      if (far) {
+        ctx.scale(pixel, pixel);
+        ctx.fillStyle = i === 0 ? '#f8f2d8' : '#a1d3d6';
+        ctx.strokeStyle = '#09141e';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(i === 0 ? 7 : 5, 0);
+        ctx.lineTo(-5, -3.4);
+        ctx.lineTo(-3, 0);
+        ctx.lineTo(-5, 3.4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
       circle({ x: 0, y: 0 }, Math.max(3, pixel * (i === 0 ? 2.65 : 1.6)), ink);
       if (i === 0) rim({ x: 0, y: 0 }, 6 * pixel, '#ba3e1a', pixel);
       ctx.restore();
@@ -364,14 +433,85 @@ function startChart(figure: HTMLElement) {
     circle(p, 2.1 / unit, colour);
   }
 
-  function draw() {
-    const full = dialog.open && !inside;
-    telemetry(time, paused);
-    if (inside) return;
+  function readouts() {
+    const selected = current();
+    const active = world.fleet.roster[world.selected - 1];
+    const { day, reset } = world.clock;
+    const date = new Date(reset).toUTCString().slice(5, 16);
+    write(clock, 'Day ' + day + ' / ' + days + ' · Resets ' + date + ' UTC');
+    if (!earth.parentElement!.hidden) {
+      chooseUnit.value = world.sensor;
+      return;
+    }
+    while (chooseShip.length > world.fleet.roster.length + 1) chooseShip.remove(chooseShip.length - 1);
+    for (const [i, entry] of world.fleet.roster.entries()) {
+      const status = entry.next ? 'Queued' : phase(fleet.find((s) => s.id === entry.id));
+      const text = shipName(entry.id) + ' · ' + status;
+      if (!chooseShip.options[i + 1]) chooseShip.add(new Option(text, String(entry.id)));
+      else write(chooseShip.options[i + 1], text);
+    }
+    chooseShip.value = String(fromBase ? 0 : world.selected);
+    const n = active?.missions ?? 0;
+    const missions = n + ' round trip' + (n === 1 ? '' : 's');
+    if (!panel.hidden) {
+      write(label, 'Interstellar operations');
+      write(note, 'TheMachine guides each flight and receives scans from all four Earth explorers.');
+      return;
+    }
+    const location = active?.next
+      ? 'Next stop · ' + targetName(active.nextId, active.next)
+      : !selected
+        ? 'Ready at the hangar'
+        : selected.phase === 'return'
+          ? 'Returning home'
+          : 'En route to ' + targetName(selected.targetId, selected.target);
+    write(
+      label,
+      performance.now() < feedbackEnd
+        ? feedback
+        : fromBase
+          ? 'New mission from the hangar'
+          : location + ' · ' + missions,
+    );
+    write(note, paused ? 'Tap an object, then press Play to fly.' : instruction);
+    const detail = scale === 2;
+    const total = detail ? galaxies[galaxy.selectedIndex].stars.length : catalog.length;
+    const known = detail ? world.counts[galaxy.selectedIndex] : world.mapped;
+    const delta = !detail && world.sinceVisit ? ' · +' + format(world.sinceVisit) + ' since last visit' : '';
+    write(survey, format(known) + ' / ' + format(total) + ' stars mapped' + delta);
+  }
+
+  function draw(force = false) {
+    time = world.clock.seconds;
+    const full = dialog.open;
+    write(count, format(world.mapped) + ' stars mapped');
+    const update = force || time < lastReadout || time - lastReadout >= 0.125;
+    if (full && update) {
+      lastReadout = time;
+      readouts();
+    }
+    if (full && !panel.hidden) {
+      if (update) telemetry(ground(), paused);
+      return;
+    }
+    if (full && !earth.parentElement!.hidden) {
+      const sensors = ground();
+      groundMap(sensors, world.sensor);
+      if (update) {
+        const u = sensors.find((s) => s.id === world.sensor)!;
+        write(label, u.station + ' · ' + u.speed.toFixed(1) + ' m/s · ' + format(u.observations) + ' scans');
+        write(note, 'Sent to TheMachine · ' + u.latest);
+      }
+      return;
+    }
     ctx.clearRect(-left / unit, -top / unit, width / unit, height / unit);
-    heavens(full);
-    if (!full) telescope();
-    worlds(full);
+    const far = full && scale >= 2;
+    if (far) atlas(ctx, scale === 3 ? -1 : galaxy.selectedIndex, unit, left, top, encounters(time));
+    else {
+      heavens(full);
+      if (!full) telescope();
+      worlds(full);
+    }
     if (full && zoom === 1 && width > 530) {
       ctx.font = '600 ' + 11 / unit + 'px monospace';
       ctx.textAlign = 'center';
@@ -387,52 +527,62 @@ function startChart(figure: HTMLElement) {
         ctx.fillText(['RINGED GIANT', 'MORNING STAR', 'RED MOON', 'ICE MOON'][i], b.x, b.y + b.r + 14 / unit);
       });
     }
-    if (full) {
-      const summary =
-        feedback ||
-        fleet.length +
-          (fleet.length === 1 ? ' ship' : ' ships') +
-          ' in flight · ' +
-          simulation.departures +
-          ' departed';
-      if (label.textContent !== summary) label.textContent = summary;
-    }
-    hangar();
+    if (!far) hangar();
     ctx.save();
     if (!full) {
-      // Off-system courses disappear beyond the sky, before reaching the cliff.
       ctx.beginPath();
       ctx.rect(-30, -40, 404, 300);
-      // On narrow screens the hatch lies further down the hillside.
       ctx.rect(bunker.x - 95, 160, 165 + launchOffset.x, 105 + Math.max(0, launchOffset.y));
       ctx.clip();
     }
-    fleet.forEach(flight);
-    if (target) marker(target, colours[0]);
+    const selected = current();
+    for (const ship of fleet) if (ship !== selected) flight(ship);
+    if (selected) {
+      flight(selected);
+      if (
+        full &&
+        !fromBase &&
+        !(scale === 3 && Math.hypot(selected.target.x - star.x, selected.target.y - star.y) * unit < 21)
+      )
+        marker(selected.target, far ? '#b1eee3' : colours[0]);
+    }
+    const next = world.fleet.roster[world.selected - 1]?.next;
+    if (full && next) marker(next, far ? '#90cfc9' : colours[1]);
     ctx.restore();
+    if (far && (scale === 3 || galaxy.selectedIndex === 0)) {
+      ctx.save();
+      ctx.translate(star.x, star.y);
+      ctx.scale(1 / unit, 1 / unit);
+      morning(ctx, 0, 0, width < 670 || height < 350 ? 16 : 31, time);
+      ctx.restore();
+    }
     if (cursor) {
-      marker(cursor, '#155d5a');
+      marker(cursor, far ? '#bee0e5' : '#155d5a');
+      if (full) {
+        const id = lock(cursor);
+        if (id) {
+          const name = targetName(id, cursor);
+          ctx.save();
+          ctx.setTransform(map.width / width, 0, 0, map.height / height, 0, 0);
+          ctx.font = '600 12px monospace';
+          const span = ctx.measureText(name).width + 18;
+          const x = clamp(cursor.x * unit + left - span / 2, 4, width - span - 4);
+          const y = clamp(cursor.y * unit + top - 43, 4, height - 26);
+          ctx.fillStyle = far ? '#d7e5ea' : '#153e3f';
+          ctx.fillRect(x, y, span, 23);
+          ctx.fillStyle = far ? '#132939' : '#fffdf6';
+          ctx.textAlign = 'left';
+          ctx.fillText(name, x + 9, y + 15);
+          ctx.restore();
+        }
+      }
     }
   }
 
   function tick(now: number) {
-    const dt = Math.min(0.075, (now - last) / 1000);
-    if (dt >= 0.03) {
+    if (now - last >= 30) {
       last = now;
-      if (dialog.open && zoom !== desiredZoom) {
-        // Interpolate magnification on a log scale so both ends feel continuous.
-        zoom *= (desiredZoom / zoom) ** (1 - Math.exp(-dt * 9));
-        if (Math.abs(zoom - desiredZoom) < 0.001) zoom = desiredZoom;
-        projectMap();
-      }
-      time += dt;
-      simulation.step(dt);
-      if (commanded && (fleet[0]?.id !== commanded.id || fleet[0].arrivals > commanded.arrivals)) {
-        feedback = fleet[0]?.id === commanded.id ? 'Destination reached' : 'Ship departed for deep space';
-        target = undefined;
-        commanded = undefined;
-      } else if (!commanded && fleet.length && feedback.startsWith('No ships')) feedback = '';
-
+      world.update(Date.now());
       draw();
     }
     frame = requestAnimationFrame(tick);
@@ -440,12 +590,6 @@ function startChart(figure: HTMLElement) {
 
   function refresh() {
     cancelAnimationFrame(frame);
-    if (paused && dialog.open && zoom !== desiredZoom) {
-      zoom = desiredZoom;
-      projectMap();
-      draw();
-    }
-    telemetry(time, paused, true);
     sky.toggleAttribute('data-playing', !paused);
     pause[0].title = paused ? 'Play star chart' : 'Pause star chart';
     pause[0].setAttribute('aria-label', pause[0].title);
@@ -454,32 +598,59 @@ function startChart(figure: HTMLElement) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
     }
+    draw(true);
+  }
+
+  function selectShip(id: number) {
+    fromBase = id === 0;
+    if (id) world.selected = id;
+    feedbackEnd = 0;
+    world.save();
+    draw(true);
   }
 
   function course(p: Point) {
-    if (simulation.route(p)) {
-      target = destination(p);
-      commanded = { id: fleet[0].id, arrivals: fleet[0].arrivals };
-      feedback = paused ? 'Course set · Press Play to launch' : 'Course set · Lead ship en route';
-    } else feedback = 'No ships in flight · Launch from the control room';
-    cursor = undefined;
-    draw();
+    const id = lock(p);
+    const point = id ? (targetPosition(id, time) ?? p) : p;
+    command(point, id, fromBase ? 0 : world.selected);
   }
-
   function setScale(i: number) {
-    desiredZoom = [1, 0.34, 0.1][i];
-    if (paused || motion.matches) zoom = desiredZoom;
+    scale = i;
+    zoom = [1, 0.34, 0.1, 0.025][i];
+    galaxy.hidden = i !== 2;
     scales.forEach((el, k) => el.setAttribute('aria-pressed', String(i === k)));
     cursor = undefined;
     resize();
+    if (!paused && !motion.matches)
+      map.animate(
+        [
+          { opacity: 0.65, transform: 'scale(1.04)' },
+          { opacity: 1, transform: 'scale(1)' },
+        ],
+        { duration: 240, easing: 'ease-out' },
+      );
+    draw(true);
   }
 
+  galaxy.onchange = () => setScale(2);
+  chooseShip.onchange = () => selectShip(Number(chooseShip.value));
+  chooseUnit.onchange = () => {
+    world.sensor = chooseUnit.value;
+    world.save();
+    draw(true);
+  };
+  earth.onclick = (e) => {
+    const distance = (u: Point) => Math.hypot(e.offsetX - u.x * width, e.offsetY - u.y * height);
+    const unit = ground().reduce((a, b) => (distance(a) < distance(b) ? a : b));
+    chooseUnit.value = unit.id;
+    chooseUnit.dispatchEvent(new Event('change'));
+  };
   scales.forEach((el, i) => (el.onclick = () => setScale(i)));
   for (const canvas of [sky, map]) {
     const point = (e: MouseEvent) => ({ x: (e.offsetX - left) / unit, y: (e.offsetY - top) / unit });
     canvas.onpointermove = (e) => {
       const p = point(e);
-      cursor = canvas === map || (p.x > 12 && p.x < 325 && p.y > 4 && p.y < 183) ? destination(p) : undefined;
+      cursor = canvas === map || (p.x > 12 && p.x < 325 && p.y > 4 && p.y < 183) ? p : undefined;
       if (paused) draw();
     };
     canvas.onpointerleave = () => {
@@ -490,11 +661,18 @@ function startChart(figure: HTMLElement) {
       const p = point(e);
       if (canvas === sky && (e.offsetX > lens.x * unit + left - 16 || p.y > 183)) enter.click();
       else if (canvas === sky && (p.x < 12 || p.y < 4)) open.click();
-      else course(p);
+      else {
+        const near =
+          canvas === map &&
+          scale < 2 &&
+          fleet.find((s) => Math.hypot(s.at.x - p.x, s.at.y - p.y) * unit < Math.max(9, hullRadius * unit));
+        if (near) selectShip(near.id);
+        else course(p);
+      }
     };
   }
   map.onkeydown = (e) => {
-    const p = cursor ?? { x: 233, y: 134 };
+    const p = cursor ?? { x: (width / 2 - left) / unit, y: (height / 2 - top) / unit };
     if (e.key === 'Enter' || e.key === ' ') course(p);
     else if (e.key.startsWith('Arrow')) {
       const dx = Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft');
@@ -507,67 +685,165 @@ function startChart(figure: HTMLElement) {
     } else return;
     e.preventDefault();
   };
+  const orders = dialog.querySelector<HTMLFormElement>('[data-orders]')!;
+  const object = orders.querySelector<HTMLSelectElement>('[data-object]')!;
+  const orderShip = orders.querySelector<HTMLSelectElement>('[data-order-ship]')!;
+  const number = orders.querySelector<HTMLInputElement>('[data-star-id]')!;
+  const explain = orders.querySelector<HTMLElement>('[data-order-note]')!;
+  for (const t of namedTargets) {
+    object.add(new Option(t.name + ' · ' + t.group, t.id));
+  }
+  object.add(new Option('Star by catalogue number', 'catalog'));
+  object.value = 'home-1';
+  function destinationId() {
+    return object.value === 'catalog' ? 'sun-' + (Number(number.value) - 1) : object.value;
+  }
+  function describe() {
+    number.parentElement!.hidden = object.value !== 'catalog';
+    const p = targetPosition(destinationId(), time);
+    const place = p ? targetName(destinationId(), p) : 'this target';
+    write(
+      explain,
+      (orderShip.value === '0'
+        ? 'Dispatch a ship from the hangar to '
+        : 'Send ' + shipName(Number(orderShip.value)) + ' to ') +
+        place +
+        '. The ship returns home after its survey.',
+    );
+  }
+  object.onchange = describe;
+  orderShip.onchange = describe;
+  number.oninput = describe;
+  function command(p: Point, objectId: string | undefined, id: number) {
+    const craft =
+      id === 0
+        ? world.fleet.launchTo(p, objectId)
+        : world.fleet.schedule(p, id, objectId, true)
+          ? id
+          : undefined;
+    if (!craft) {
+      feedback = 'Fleet at capacity · Select an existing ship';
+      feedbackEnd = performance.now() + 3600;
+      write(explain, feedback);
+      draw(true);
+      return false;
+    }
+    fromBase = false;
+    world.selected = craft;
+    feedback =
+      shipName(craft) +
+      ' → ' +
+      targetName(objectId, p) +
+      (world.fleet.roster[craft - 1].next ? ' · Queued' : ' · Course set');
+    feedbackEnd = performance.now() + 2600;
+    cursor = undefined;
+    world.save();
+    draw(true);
+    return true;
+  }
   dialog.querySelector<HTMLButtonElement>('[data-route]')!.onclick = () => {
-    course({ x: 180 + ((Math.random() - 0.5) * 283) / zoom, y: 90 + ((Math.random() - 0.5) * 140) / zoom });
+    for (const [i, t] of namedTargets.entries())
+      write(object.options[i], t.name + ' · ' + t.group + (world.visited.has(t.id) ? ' ✓' : ''));
+    orderShip.replaceChildren();
+    orderShip.add(new Option('Launch from base', '0'));
+    for (const ship of world.fleet.roster) {
+      const active = fleet.find((s) => s.id === ship.id);
+      orderShip.add(
+        new Option(
+          (active ? 'Redirect ' : 'Dispatch ') + shipName(ship.id) + ' · ' + phase(active),
+          String(ship.id),
+        ),
+      );
+    }
+    orderShip.value = String(fromBase ? 0 : world.selected);
+    describe();
+    orders.showPopover();
   };
-  function showPanel(room: boolean) {
-    inside = room;
+  orders.querySelector<HTMLButtonElement>('[data-cancel]')!.onclick = () => orders.hidePopover();
+  orders.onsubmit = (e) => {
+    e.preventDefault();
+    const id = destinationId();
+    const p = targetPosition(id, time);
+    if (!p || !command(p, id, Number(orderShip.value))) return;
+    orders.hidePopover();
+    if (dialog.dataset.panel !== 'chart') showPanel('chart');
+    if (id.startsWith('home-')) setScale(0);
+    else if (id.startsWith('rogue-') || id.startsWith('core-')) setScale(3);
+    else {
+      galaxy.selectedIndex = galaxies.indexOf(nearestGalaxy(p));
+      setScale(2);
+    }
+    map.focus();
+  };
+  function showPanel(view: string) {
+    const room = view === 'room',
+      ground = view === 'earth';
+    cursor = undefined;
+    dialog.dataset.panel = view;
     panel.hidden = !room;
-    dialog.toggleAttribute('data-inside', room);
-    title.firstChild!.textContent = room ? 'Control ' : 'Star chart ';
-    title.querySelector('em')!.textContent = room ? 'room' : '001';
-    switcher.textContent = room ? 'Star chart ↗' : 'Control room ↗';
-    note.textContent = room
-      ? 'The display connects sensor data to steering and thrust. Open the star chart to redirect the lead ship.'
-      : instruction;
+    map.parentElement!.hidden = room || ground;
+    earth.parentElement!.hidden = !ground;
+    chooseShip.hidden = ground;
+    chooseUnit.hidden = !ground;
+    views.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+    title.firstChild!.textContent = room ? 'Control ' : ground ? 'Earth ' : 'Star chart ';
+    title.querySelector('em')!.textContent = room ? 'room' : ground ? 'survey' : '001';
     if (!dialog.open) {
       (room ? enter : open).focus({ preventScroll: true });
       dialog.showModal();
     }
-    if (room) {
-      label.textContent = 'Interstellar operations';
-      panel.scrollTop = 0;
-      telemetry(time, paused, true);
-    } else {
-      if (commanded)
-        feedback = paused ? 'Course set · Press Play to launch' : 'Course set · Lead ship en route';
-      else feedback = '';
-      resize();
-    }
+    panel.scrollTop = 0;
+    resize();
     refresh();
   }
   enter.hidden = false;
-  enter.onclick = () => showPanel(true);
-  open.onclick = () => showPanel(false);
-  switcher.onclick = () => showPanel(!inside);
-  panel.querySelector<HTMLButtonElement>('.station')!.onclick = () => {
-    showPanel(false);
+  enter.onclick = () => showPanel('room');
+  open.onclick = () => showPanel('chart');
+  views.forEach((button) => (button.onclick = () => showPanel(button.dataset.view!)));
+  const monitor = panel.querySelector<HTMLCanvasElement>('[data-display]')!;
+  const liveFeed = panel.querySelector<HTMLButtonElement>('[data-open-ground]')!;
+  // Keep the Earth pane clickable through the illustration's cover crop.
+  new ResizeObserver(() => {
+    if (!monitor.clientWidth) return;
+    const cover = Math.max(monitor.clientWidth / monitor.width, monitor.clientHeight / monitor.height);
+    const [ax, ay] = getComputedStyle(monitor)
+      .objectPosition.split(' ')
+      .map((v) => parseFloat(v) / 100);
+    liveFeed.style.left = (monitor.clientWidth - cover * monitor.width) * ax + cover * 731 + 'px';
+    liveFeed.style.top = (monitor.clientHeight - cover * monitor.height) * ay + cover * 436 + 'px';
+    liveFeed.style.width = 261 * cover + 'px';
+    liveFeed.style.height = 143 * cover + 'px';
+  }).observe(monitor);
+  liveFeed.onclick = panel.querySelector<HTMLButtonElement>('[data-feed]')!.onclick = () => {
+    showPanel('earth');
+    chooseUnit.focus();
+  };
+  panel.querySelector<HTMLButtonElement>('[data-open-space]')!.onclick = () => {
+    showPanel('chart');
     map.focus();
   };
   dialog.querySelector<HTMLButtonElement>('.close')!.onclick = () => dialog.close();
   dialog.onclose = () => {
-    inside = false;
-    dialog.removeAttribute('data-inside');
+    if (orders.matches(':popover-open')) orders.hidePopover();
     panel.hidden = true;
     cursor = undefined;
+    world.save();
     resize();
     refresh();
   };
-  pause.forEach(
-    (button) =>
-      (button.onclick = () => {
-        paused = !paused;
-        if (target)
-          feedback = paused ? 'Course set · Press Play to launch' : 'Course set · Lead ship en route';
-        refresh();
-        draw();
-      }),
-  );
-  motion.onchange = () => {
-    paused = motion.matches;
+  function setPaused(value: boolean) {
+    if (paused && !value) world.update(Date.now(), true);
+    paused = value;
     refresh();
-  };
-  document.addEventListener('visibilitychange', refresh);
+  }
+  pause.forEach((button) => (button.onclick = () => setPaused(!paused)));
+  motion.onchange = () => setPaused(motion.matches);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) world.save();
+    refresh();
+  });
+  window.addEventListener('pagehide', () => world.save());
+  window.addEventListener('pageshow', refresh);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     refresh();
@@ -575,7 +851,8 @@ function startChart(figure: HTMLElement) {
   const observer = new ResizeObserver(resize);
   observer.observe(sky);
   observer.observe(map);
-  planet.addEventListener('load', draw);
+  observer.observe(earth);
+  planet.addEventListener('load', () => draw(true));
   figure.querySelector('figcaption')!.hidden = false;
   figure.dataset.ready = '';
   resize();
