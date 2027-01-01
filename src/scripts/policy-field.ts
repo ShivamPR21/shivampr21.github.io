@@ -151,7 +151,7 @@ for (const root of fields) {
     });
     const concurrency = navigator.hardwareConcurrency || 4;
     const particles = innerWidth < 720 ? 480 : concurrency >= 8 ? 1500 : 900;
-    fieldStatus.textContent = reduced ? 'WebGPU / still field' : `WebGPU / ${particles.toLocaleString()} agents`;
+    fieldStatus.textContent = reduced ? 'WebGPU / still field' : `WebGPU / ${particles.toLocaleString('en-US', { notation: 'compact' })} agents`;
     root.classList.add('is-gpu');
 
     const stop = animate((time) => {
